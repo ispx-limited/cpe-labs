@@ -338,3 +338,19 @@ func NewError(msgID string, code uint32, msg string) *usp.Msg {
 		}}},
 	}
 }
+
+// NewRegister builds the Register a USP Service sends its Broker
+// (TR-369 1.3): one registration per data model path the Service
+// provides, all or nothing.
+func NewRegister(msgID string, paths []string) *usp.Msg {
+	regs := make([]*usp.Register_RegistrationPath, 0, len(paths))
+	for _, p := range paths {
+		regs = append(regs, &usp.Register_RegistrationPath{Path: p})
+	}
+	return &usp.Msg{
+		Header: &usp.Header{MsgId: msgID, MsgType: usp.Header_REGISTER},
+		Body: &usp.Body{MsgBody: &usp.Body_Request{Request: &usp.Request{
+			ReqType: &usp.Request_Register{Register: &usp.Register{AllowPartial: false, RegPaths: regs}},
+		}}},
+	}
+}

@@ -1,0 +1,82 @@
+# oriel-home: lighting and heating for the household, from Oriel, a
+# fictional smart-home vendor. The app adds Device.X_ORIEL_Home. with
+# two lights and a thermostat whose temperature drifts.
+#
+# Two ways to run it. On a simulated CPE it is a manifest like
+# home-hub.yaml: install it by URL and cpe-sim grafts the objects into
+# the device. On a gateway that runs containers it is the data model of
+# a real app: built into an image with Dockerfile.usp-service, the
+# container registers these objects with the gateway's USP Broker and
+# serves them, and a Controller reaches them through the gateway's own
+# agent. See docs/guides/usp-services.md.
+app:
+  name: oriel-home
+  version: 1.0.0
+  vendor: Oriel
+  description: Oriel Home, lighting and heating for the household
+  executionUnit: oriel-home
+
+parameters:
+  - path: Device.X_ORIEL_Home.LightNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.X_ORIEL_Home.ThermostatNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+
+objects:
+  - path: Device.X_ORIEL_Home.Light
+    instances: 2
+    parameters:
+      - path: Name
+        value: "Light {i}"
+        writable: true
+      - path: Room
+        value: "Zone {i}"
+        writable: true
+      - path: On
+        type: xsd:boolean
+        value: "false"
+        writable: true
+      - path: Brightness
+        type: xsd:unsignedInt
+        value: "70"
+        writable: true
+      - path: Color
+        value: "#ffd27f"
+        writable: true
+      - path: LastSet
+        type: xsd:dateTime
+        value: "2026-01-01T00:00:00Z"
+
+  - path: Device.X_ORIEL_Home.Thermostat
+    instances: 1
+    parameters:
+      - path: Name
+        value: "Heating"
+        writable: true
+      - path: Mode
+        value: "Auto"
+        writable: true
+      - path: Setpoint
+        type: xsd:int
+        value: "20"
+        writable: true
+      - path: Temperature
+        type: xsd:int
+        value: "19"
+      - path: Schedule
+        value: "06:30-08:30,17:00-22:30"
+        writable: true
+
+generators:
+  - path: Device.X_ORIEL_Home.Thermostat.1.Temperature
+    type: drift
+    interval: 60s
+    min: 17
+    max: 23
+    stepMax: 1
+  - path: Device.X_ORIEL_Home.Light.1.On
+    type: enum
+    interval: 300s
+    values: ["true", "false"]
