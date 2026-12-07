@@ -4,10 +4,16 @@ A gateway that runs containers runs third-party apps, and an app usually
 has something to show for itself: lights, a thermostat, a probe's
 readings. TR-369 (USP 1.3) gives such an app a way to add that to the
 gateway's data model. The app runs a small USP agent of its own, a USP
-Service, connects to the gateway's USP Broker over a Unix domain socket
-and registers the objects it provides. From then on a Controller reads,
-writes and subscribes to them through the gateway's own agent as though
-the gateway had always had them.
+Service, connects to the gateway's USP Broker and registers the objects
+it provides. From then on a Controller reads, writes and subscribes to
+them through the gateway's own agent as though the gateway had always
+had them.
+
+The connection is inside the device. TR-369 describes the Unix Domain
+Socket MTP for it and recommends well-known Broker socket paths,
+`/var/run/usp/broker_agent_path` and `/var/run/usp/broker_controller_path`,
+while allowing a gateway its own; prplOS uses those paths. `usp-service`
+speaks that MTP, so it reaches a Broker that offers one.
 
 `usp-service` is that half of an app, driven by an app manifest. It loads
 a manifest (the same `parameters`, `objects` and `generators` syntax as
