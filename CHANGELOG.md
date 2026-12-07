@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.0](https://github.com/ispx-limited/cpe-labs/compare/v0.12.1...v0.13.0) (2026-12-07)
+
+
+### Added
+
+* **harness:** an emulated prplOS gateway, real firmware under QEMU, for testing app installs end to end ([#86](https://github.com/ispx-limited/cpe-labs/issues/86)) ([4333b5f](https://github.com/ispx-limited/cpe-labs/commit/4333b5f3145eb9fc0f6f19cc8a9823b5f83f3d75))
+
+
+### Fixed
+
+* **cwmp:** ChangeDUState reads each operation from a typed Operations element, as cwmp-1-2.xsd and real CPEs do ([#87](https://github.com/ispx-limited/cpe-labs/issues/87)) ([b22a73b](https://github.com/ispx-limited/cpe-labs/commit/b22a73bf67443bc3d86cdd1d3622fb982834e17c))
+
 ## [0.12.1](https://github.com/ispx-limited/cpe-labs/compare/v0.12.0...v0.12.1) (2026-11-05)
 
 
