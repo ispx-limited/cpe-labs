@@ -494,10 +494,17 @@ func HandleGetSupportedDM(tree *paramtree.Tree, msgID string, req *usp.GetSuppor
 // supportedObjects walks the tree beneath a path and groups the parameters it
 // finds under the object that holds them, which is the shape GetSupportedDM
 // reports.
+//
+// GetSupportedDM describes the schema, not the instances (TR-369 A.4 Supported
+// Data Model): a table's rows are one object, Device.WiFi.SSID.{i}., however
+// many the device holds today. A USP Broker builds its view of a Service's data
+// model from this answer and cannot place an instance path in it, so every
+// instance number becomes {i} and the rows of a table report once.
 func supportedObjects(tree *paramtree.Tree, root string, req *usp.GetSupportedDM) ([]*usp.GetSupportedDMResp_SupportedObjectResult, error) {
 	type objectInfo struct {
-		params  []*usp.GetSupportedDMResp_SupportedParamResult
-		anyRead bool
+		params []*usp.GetSupportedDMResp_SupportedParamResult
+		seen   map[string]bool
+		multi  bool
 	}
 	byObject := map[string]*objectInfo{}
 	order := []string{}
@@ -508,25 +515,23 @@ func supportedObjects(tree *paramtree.Tree, root string, req *usp.GetSupportedDM
 	}
 	err := tree.Walk(root, depth, func(path string, v paramtree.Value) error {
 		objPath, leaf := splitLeaf(path)
-		info := byObject[objPath]
+		schema := schemaPath(objPath)
+		info := byObject[schema]
 		if info == nil {
-			info = &objectInfo{}
-			byObject[objPath] = info
-			order = append(order, objPath)
+			info = &objectInfo{seen: map[string]bool{}, multi: isMultiInstancePath(objPath)}
+			byObject[schema] = info
+			order = append(order, schema)
 		}
-		if req.GetReturnParams() {
+		if req.GetReturnParams() && !info.seen[leaf] {
+			info.seen[leaf] = true
 			info.params = append(info.params, &usp.GetSupportedDMResp_SupportedParamResult{
 				ParamName: leaf,
 				Access:    paramAccess(v.Writable),
 				ValueType: paramValueType(v.Type),
-				// A simulator does not maintain per-parameter value-change
-				// subscriptions yet, so it reports the honest answer rather
-				// than advertising a capability it will not honour.
-				ValueChange: usp.GetSupportedDMResp_VALUE_CHANGE_WILL_IGNORE,
+				// The tree observer reports every change to a subscribed
+				// parameter, so any of them can be subscribed to.
+				ValueChange: usp.GetSupportedDMResp_VALUE_CHANGE_ALLOWED,
 			})
-		}
-		if !v.Writable {
-			info.anyRead = true
 		}
 		return nil
 	})
@@ -541,11 +546,22 @@ func supportedObjects(tree *paramtree.Tree, root string, req *usp.GetSupportedDM
 		out = append(out, &usp.GetSupportedDMResp_SupportedObjectResult{
 			SupportedObjPath: objPath,
 			Access:           usp.GetSupportedDMResp_OBJ_READ_ONLY,
-			IsMultiInstance:  isMultiInstancePath(objPath),
+			IsMultiInstance:  info.multi,
 			SupportedParams:  info.params,
 		})
 	}
 	return out, nil
+}
+
+// schemaPath replaces every instance number in an object path with {i}.
+func schemaPath(objPath string) string {
+	segs := strings.Split(objPath, ".")
+	for i, s := range segs {
+		if isInstanceNumber(s) {
+			segs[i] = "{i}"
+		}
+	}
+	return strings.Join(segs, ".")
 }
 
 // isMultiInstancePath reports whether an object path names an instance of a

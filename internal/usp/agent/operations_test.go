@@ -212,6 +212,37 @@ func TestHandleGetSupportedDMReportsTypesAndAccess(t *testing.T) {
 	}
 }
 
+func TestHandleGetSupportedDMReportsTheSchemaNotTheInstances(t *testing.T) {
+	tree := paramtree.New()
+	for _, p := range []string{"Device.X_EXAMPLE_App.Light.1.On", "Device.X_EXAMPLE_App.Light.2.On", "Device.X_EXAMPLE_App.LightNumberOfEntries"} {
+		if err := tree.Mount(p, paramtree.NewLeaf(paramtree.Value{Type: paramtree.TypeString, Raw: "x", Writable: true})); err != nil {
+			t.Fatal(err)
+		}
+	}
+	resp := HandleGetSupportedDM(tree, "dm2", &usp.GetSupportedDM{
+		ObjPaths:     []string{"Device.X_EXAMPLE_App."},
+		ReturnParams: true,
+	})
+	objs := resp.GetBody().GetResponse().GetGetSupportedDmResp().GetReqObjResults()[0].GetSupportedObjs()
+	got := map[string]*usp.GetSupportedDMResp_SupportedObjectResult{}
+	for _, o := range objs {
+		got[o.GetSupportedObjPath()] = o
+	}
+	if len(got) != 2 {
+		t.Fatalf("want the singleton and one table, got %v", got)
+	}
+	table := got["Device.X_EXAMPLE_App.Light.{i}."]
+	if table == nil || !table.GetIsMultiInstance() || len(table.GetSupportedParams()) != 1 {
+		t.Fatalf("table = %+v", table)
+	}
+	if p := table.GetSupportedParams()[0]; p.GetValueChange() != usp.GetSupportedDMResp_VALUE_CHANGE_ALLOWED {
+		t.Errorf("value_change = %v, want VALUE_CHANGE_ALLOWED", p.GetValueChange())
+	}
+	if single := got["Device.X_EXAMPLE_App."]; single == nil || single.GetIsMultiInstance() {
+		t.Fatalf("singleton = %+v", single)
+	}
+}
+
 func TestIsMultiInstancePath(t *testing.T) {
 	for path, want := range map[string]bool{
 		"Device.WiFi.SSID.1.":     true,
