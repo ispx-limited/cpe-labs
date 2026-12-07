@@ -12,7 +12,7 @@ than what the protocol allows:
 
 - An app vendor checking that their container installs, starts and
   reports through an ACS before they touch a lab unit.
-- An ACS checking its software module flow (`InstallDU`, the
+- An ACS checking its USP software module flow (`InstallDU`, the
   `DeploymentUnit` and `ExecutionUnit` tables, `DUStateChange!`)
   against an agent nobody wrote for it.
 - Onboarding, discovery and fault handling against a TR-181 tree that
@@ -191,6 +191,13 @@ a gateway:
   stack and the mesh agent run against two emulated radios and the
   `WiFi` tree is populated. There is no RF: no neighbours, no
   interference, no stations unless you create them.
+- **Apps install over USP, not TR-069.** This build's TR-069 client
+  answers a schema-valid `ChangeDUState` (one `Operations` element per
+  operation, typed by `xsi:type`) with 9003 "Operations is mandatory":
+  it looks for a namespace-qualified `cwmp:Operations`, which
+  `cwmp-1-2.xsd` does not use. Sent that way instead, the request gets
+  past the parser and fails with 9002 when the client hands it to the
+  container runtime. The same runtime installs and starts apps over USP.
 - **Connection requests do not reach the device.** It sits behind
   QEMU's user-mode NAT, so a TR-069 ACS reaches it on the periodic
   inform only. USP is unaffected, since the agent holds its own broker
