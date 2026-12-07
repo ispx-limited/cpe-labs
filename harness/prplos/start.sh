@@ -167,8 +167,14 @@ EOF
     # X_VANTIVA-COM_PreConnectTimeout defaults to ten minutes), so the
     # Controller is told about the device with an OnBoardRequest as
     # soon as the broker accepts it.
+    # Sent twice: the first one at boot has been seen to vanish with the
+    # broker connection reported up, and a device the Controller never
+    # heard of stays invisible. A second OnBoardRequest for a device it
+    # already knows changes nothing.
     for _ in $(seq 1 60); do
         if dev "obuspa -c get Device.MQTT.Client.1.Status" 20 2>/dev/null | grep -q "=> Connected"; then
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            sleep 20
             dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
             log "OnBoardRequest sent"
             break

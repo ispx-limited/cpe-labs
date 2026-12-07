@@ -47,7 +47,35 @@ def read_until_done(s, deadline):
     return buf, None
 
 
+# The console's line editor truncates a line at about 500 characters, so
+# a longer command is sent as a heredoc of short pieces and rejoined on
+# the device. A piece that continues the line before it starts with the
+# marker; every other piece starts a new line of the command.
+PIECE = 120
+CONT = "@@+"
+
+
+def stage(command):
+    pieces = []
+    for line in command.split("\n"):
+        chunks = [line[i : i + PIECE] for i in range(0, len(line), PIECE)] or [""]
+        pieces.append(chunks[0])
+        pieces.extend(CONT + c for c in chunks[1:])
+    body = "\n".join(pieces)
+    join = (
+        "awk '{if (substr($0,1,3)==\"%s\") printf \"%%s\", substr($0,4); "
+        "else {if (NR>1) printf \"\\n\"; printf \"%%s\", $0}} END {printf \"\\n\"}' "
+        "/tmp/.prplctl.in > /tmp/.prplctl.sh" % CONT
+    )
+    return "cat > /tmp/.prplctl.in <<'PRPLCTL_CMD'\n%s\nPRPLCTL_CMD\n%s\n. /tmp/.prplctl.sh" % (body, join)
+
+
 def run(s, command, timeout):
+    if len(command) > PIECE or "\n" in command:
+        command = stage(command)
+    # Ctrl-C clears a line a previous client left half typed.
+    s.sendall(b"\x03")
+    time.sleep(0.2)
     # The marker is split in the command text so the echoed line never
     # matches; only the printf output does.
     wrapped = "{ %s\n} 2>&1; printf '\\n__PRPLCTL_%%s__ %%d\\n' DONE $?\n" % command
