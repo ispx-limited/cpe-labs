@@ -1,0 +1,181 @@
+#!/bin/bash
+# Boots prplOS under QEMU and points it at an ACS. The device is real
+# firmware; everything here only drives its console, the way an
+# installer would on a bench unit.
+set -euo pipefail
+
+STATE=/var/lib/prplos
+RUN=/run/prplos
+LOG=/var/log/prplos
+mkdir -p "$STATE" "$RUN" "$LOG"
+export PRPLOS_CONSOLE="$RUN/console.sock"
+
+log() { echo "prplos-harness: $*"; }
+dev() { prplctl run "$1" "${2:-60}"; }
+
+# A disk of its own per state directory, grown so the overlay has room
+# for container images. Built once: a restart with the same volume is
+# the same device, a fresh volume is a factory-new one.
+DISK="$STATE/disk.img"
+if [ ! -f "$DISK" ]; then
+    cp --sparse=always /opt/prplos/prplos.img "$DISK"
+    truncate -s "${DISK_SIZE:-4G}" "$DISK"
+    sgdisk -e "$DISK" >/dev/null
+    parted -s "$DISK" resizepart 2 100%
+fi
+
+# prplOS takes its serial number and OUI from the LAN MAC
+# (52:54:00:12:34:56 reports OUI 525400, serial SN525400123456), and
+# its model from SMBIOS, so identity is set on the virtual hardware.
+LAN_MAC="${MAC:-52:54:00:12:34:56}"
+WAN_MAC=$(python3 -c 'import sys; m=int(sys.argv[1].replace(":",""),16)+1; print(":".join("%02x"%((m>>s)&255) for s in range(40,-1,-8)))' "$LAN_MAC")
+SMBIOS=()
+if [ -n "${MANUFACTURER:-}${MODEL_NAME:-}" ]; then
+    SMBIOS=(-smbios "type=1,manufacturer=${MANUFACTURER:-prplOS},product=${MODEL_NAME:-prplOS}")
+fi
+
+ACCEL=(-accel kvm -cpu host)
+if [ ! -w /dev/kvm ]; then
+    log "/dev/kvm not available, falling back to software emulation (slow)"
+    ACCEL=(-accel tcg)
+fi
+
+# eth0 is the LAN and eth1 the WAN on the x86 image. The WAN reaches
+# the container's own network through QEMU user networking, so the ACS
+# and broker are addressed exactly as from any other container.
+qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
+    -display none -monitor none -nodefaults \
+    -chardev "socket,id=con,path=$PRPLOS_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
+    -serial chardev:con \
+    "${SMBIOS[@]}" \
+    -drive "file=$DISK,id=d0,if=none,format=raw" -device ide-hd,drive=d0,bus=ide.0 \
+    -netdev user,id=lan,net=10.0.2.0/24 -device "e1000,netdev=lan,mac=$LAN_MAC" \
+    -netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10 -device "e1000,netdev=wan,mac=$WAN_MAC" &
+QEMU=$!
+trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
+
+until [ -f "$LOG/console.log" ]; do sleep 0.2; done
+tail -n +1 -F "$LOG/console.log" &
+
+log "waiting for the console"
+prplctl wait "${BOOT_TIMEOUT:-300}"
+# Services keep starting after the shell is up; the data model is
+# ready when its management objects answer.
+until dev "ubus-cli 'ManagementServer.EnableCWMP?' | grep -q EnableCWMP=" 10 >/dev/null 2>&1; do sleep 2; done
+
+# Containers run unprivileged with one mapped uid and gid, and LXC
+# 5.0.3 mounts their /dev/pts with gid=5, which that mapping cannot
+# express, so every container fails to start. No ptys means no devpts
+# mount. Apps that need a pty inside their container will not run here.
+dev "sed -i -e 's/^lxc.pty.max = .*/lxc.pty.max = 0/' -e 's/^lxc.tty.max = .*/lxc.tty.max = 0/' /etc/amx/cthulhu-lxc/default.conf && /etc/init.d/cthulhu restart" 60 >/dev/null
+
+# The device's resolver drops answers in private ranges (DNS rebinding
+# protection), which is every address on a container network. The
+# networks this container sits on are the lab, so they are excepted and
+# the rest of the protection stays.
+for net in $(ip -4 -o addr show scope global | awk '{print $4}'); do
+    cidr=$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_interface(sys.argv[1]).network)' "$net")
+    dev "ubus-cli 'DNS.X_PRPLWARE-COM_RebindProtection.IPExceptions.+{Address=\"$cidr\"}'" >/dev/null
+done
+
+# The image puller only speaks HTTPS, so a lab registry has a
+# certificate and, usually, a self-signed one. The setting is read-only
+# in the data model and taken from the defaults at service start.
+if [ "${REGISTRY_INSECURE:-}" = "1" ]; then
+    dev "sed -i 's/parameter CertificateVerification = 1;/parameter CertificateVerification = 0;/' /etc/amx/rlyeh/rlyeh_defaults.odl && /etc/init.d/rlyeh restart" 60 >/dev/null
+    log "registry TLS certificates are not verified"
+fi
+
+if [ -n "${ACS_URL:-}" ]; then
+    # This build's TR-069 client never reads its own DNS answers (they
+    # sit in the socket's receive queue until it times out), so a
+    # plain-HTTP ACS is given to it by address. HTTPS keeps the name,
+    # since the certificate is checked against it.
+    CWMP_URL=$(python3 - "$ACS_URL" <<'PY'
+import ipaddress, socket, sys, urllib.parse
+u = urllib.parse.urlsplit(sys.argv[1])
+host = u.hostname or ""
+try:
+    ipaddress.ip_address(host)
+    print(sys.argv[1])
+except ValueError:
+    if u.scheme != "http":
+        print(sys.argv[1])
+    else:
+        addr = socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
+        netloc = addr + (":%d" % u.port if u.port else "")
+        print(urllib.parse.urlunsplit(u._replace(netloc=netloc)))
+PY
+)
+    dev "ubus-cli 'ManagementServer.URL=\"$CWMP_URL\"'" >/dev/null
+    dev "ubus-cli 'ManagementServer.Username=\"${ACS_USERNAME:-}\"'" >/dev/null
+    dev "ubus-cli 'ManagementServer.Password=\"${ACS_PASSWORD:-}\"'" >/dev/null
+    dev "ubus-cli 'ManagementServer.PeriodicInformInterval=${INFORM_INTERVAL:-60}'" >/dev/null
+    dev "ubus-cli 'ManagementServer.PeriodicInformEnable=1'" >/dev/null
+    dev "ubus-cli 'ManagementServer.EnableCWMP=1'" >/dev/null
+    log "CWMP pointed at $CWMP_URL"
+else
+    dev "ubus-cli 'ManagementServer.EnableCWMP=0'" >/dev/null
+fi
+
+if [ -n "${USP_BROKER:-}" ]; then
+    OUI=$(dev "ubus-cli 'DeviceInfo.ManufacturerOUI?'" | sed -n 's/.*="\(.*\)"/\1/p')
+    SERIAL=$(dev "ubus-cli 'DeviceInfo.SerialNumber?'" | sed -n 's/.*="\(.*\)"/\1/p')
+    EID="${USP_ENDPOINT_ID:-os::$OUI-$SERIAL}"
+    CONTROLLER="${USP_CONTROLLER_ID:-self::controller}"
+    # obuspa reads its reset file only into an empty database, so the
+    # shipped file is rewritten and the database dropped. Its broker
+    # sockets for USP Services stay; the STOMP test controller goes.
+    dev "[ -f /etc/config/obuspa_param_reset.txt.orig ] || cp /etc/config/obuspa_param_reset.txt /etc/config/obuspa_param_reset.txt.orig" >/dev/null
+    dev "grep -vE 'STOMP|^Device.LocalAgent.EndpointID|^Device.LocalAgent.MTP.1.Protocol|^Device.LocalAgent.Controller.1.MTP.1.Protocol|^Device.LocalAgent.Controller.1.EndpointID' /etc/config/obuspa_param_reset.txt.orig > /tmp/obuspa_rest.txt" >/dev/null
+    prplctl put /tmp/obuspa_usp.txt <<EOF
+Device.MQTT.Client.1.Alias "controller"
+Device.MQTT.Client.1.Enable "true"
+Device.MQTT.Client.1.BrokerAddress "$USP_BROKER"
+Device.MQTT.Client.1.BrokerPort "${USP_BROKER_PORT:-1883}"
+Device.MQTT.Client.1.ProtocolVersion "${USP_MQTT_VERSION:-3.1.1}"
+Device.MQTT.Client.1.TransportProtocol "TCP/IP"
+Device.MQTT.Client.1.ClientID ""
+Device.MQTT.Client.1.KeepAliveTime "60"
+Device.MQTT.Client.1.Username "${USP_MQTT_USERNAME:-$EID}"
+Device.MQTT.Client.1.Password "${USP_MQTT_PASSWORD:-}"
+EOF
+    prplctl put /tmp/obuspa_tail.txt <<EOF
+Device.LocalAgent.EndpointID "$EID"
+Device.LocalAgent.MTP.1.Protocol "MQTT"
+Device.LocalAgent.MTP.1.MQTT.Reference "Device.MQTT.Client.1"
+Device.LocalAgent.MTP.1.MQTT.ResponseTopicConfigured "usp/v1/agent/$EID"
+Device.LocalAgent.Controller.1.EndpointID "$CONTROLLER"
+Device.LocalAgent.Controller.1.MTP.1.Protocol "MQTT"
+Device.LocalAgent.Controller.1.MTP.1.MQTT.Reference "Device.MQTT.Client.1"
+Device.LocalAgent.Controller.1.MTP.1.MQTT.Topic "usp/v1/controller/$EID"
+Device.LocalAgent.Controller.1.BootParameter.1.Enable "true"
+Device.LocalAgent.Controller.1.BootParameter.1.ParameterName "Device.LocalAgent.EndpointID"
+Device.LocalAgent.Subscription.1.Alias "boot"
+Device.LocalAgent.Subscription.1.Enable "true"
+Device.LocalAgent.Subscription.1.ID "default-boot-event"
+Device.LocalAgent.Subscription.1.Recipient "Device.LocalAgent.Controller.1"
+Device.LocalAgent.Subscription.1.NotifType "Event"
+Device.LocalAgent.Subscription.1.ReferenceList "Device.Boot!"
+Device.LocalAgent.Subscription.1.NotifRetry "true"
+Device.LocalAgent.Subscription.1.Persistent "true"
+EOF
+    dev "cat /tmp/obuspa_usp.txt /tmp/obuspa_rest.txt /tmp/obuspa_tail.txt > /etc/config/obuspa_param_reset.txt && rm /tmp/obuspa_*.txt" >/dev/null
+    dev "/etc/init.d/obuspa stop; rm -f /etc/obuspa.db; /etc/init.d/obuspa start" 60 >/dev/null
+    log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
+    # This agent holds its Boot! back after a restart (its
+    # X_VANTIVA-COM_PreConnectTimeout defaults to ten minutes), so the
+    # Controller is told about the device with an OnBoardRequest as
+    # soon as the broker accepts it.
+    for _ in $(seq 1 60); do
+        if dev "obuspa -c get Device.MQTT.Client.1.Status" 20 2>/dev/null | grep -q "=> Connected"; then
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            log "OnBoardRequest sent"
+            break
+        fi
+        sleep 5
+    done
+fi
+
+log "ready"
+wait $QEMU
