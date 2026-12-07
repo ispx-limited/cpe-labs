@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Run shell commands on the prplOS console over QEMU's serial socket.
+
+prplctl wait [SECONDS]        block until the console answers
+prplctl run COMMAND [SECONDS] run COMMAND, print its output, exit with its status
+prplctl put PATH              write stdin to PATH on the device
+
+The console is the only way in that needs no network setup on the
+device, so everything the harness configures goes through it. One
+client at a time: QEMU's socket accepts a single connection, so callers
+serialise on a lock file.
+"""
+
+import fcntl
+import os
+import re
+import socket
+import sys
+import time
+
+SOCK = os.environ.get("PRPLOS_CONSOLE", "/run/prplos/console.sock")
+LOCK = SOCK + ".lock"
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+DONE = re.compile(rb"__PRPLCTL_DONE__ (\d+)")
+
+
+def connect():
+    s = socket.socket(socket.AF_UNIX)
+    s.connect(SOCK)
+    s.settimeout(0.3)
+    return s
+
+
+def read_until_done(s, deadline):
+    buf = b""
+    while time.time() < deadline:
+        try:
+            chunk = s.recv(65536)
+        except socket.timeout:
+            continue
+        if not chunk:
+            break
+        buf += chunk
+        m = DONE.search(buf)
+        if m:
+            return buf, int(m.group(1))
+    return buf, None
+
+
+def run(s, command, timeout):
+    # The marker is split in the command text so the echoed line never
+    # matches; only the printf output does.
+    wrapped = "{ %s\n} 2>&1; printf '\\n__PRPLCTL_%%s__ %%d\\n' DONE $?\n" % command
+    s.sendall(wrapped.encode())
+    buf, rc = read_until_done(s, time.time() + timeout)
+    text = ANSI.sub("", buf.decode(errors="replace"))
+    if rc is None:
+        return text, None
+    body = text[: text.rfind("__PRPLCTL_DONE__")]
+    # Drop the console's echo of the command, which ends with the printf.
+    echo_end = body.rfind("DONE $?")
+    if echo_end >= 0:
+        body = body[body.find("\n", echo_end) + 1 :]
+    return body.strip("\r\n"), rc
+
+
+def wait(timeout):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            s = connect()
+        except OSError:
+            time.sleep(1)
+            continue
+        with s:
+            # OpenWrt's console asks for Enter before it starts a shell.
+            s.sendall(b"\n")
+            time.sleep(0.5)
+            _, rc = run(s, "true", 5)
+            if rc == 0:
+                return True
+        time.sleep(2)
+    return False
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    verb = sys.argv[1]
+    with open(LOCK, "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if verb == "wait":
+            timeout = float(sys.argv[2]) if len(sys.argv) > 2 else 300
+            if wait(timeout):
+                return 0
+            print("prplctl: console did not answer", file=sys.stderr)
+            return 1
+        if verb == "run" and len(sys.argv) >= 3:
+            timeout = float(sys.argv[3]) if len(sys.argv) > 3 else 60
+            with connect() as s:
+                out, rc = run(s, sys.argv[2], timeout)
+            if out:
+                print(out)
+            if rc is None:
+                print("prplctl: timed out", file=sys.stderr)
+                return 124
+            return rc
+        if verb == "put" and len(sys.argv) == 3:
+            data = sys.stdin.read()
+            if "\nPRPLCTL_EOF\n" in "\n" + data:
+                print("prplctl: input contains the heredoc terminator", file=sys.stderr)
+                return 2
+            command = "cat > '%s' <<'PRPLCTL_EOF'\n%s\nPRPLCTL_EOF" % (sys.argv[2], data.rstrip("\n"))
+            with connect() as s:
+                out, rc = run(s, command, 30)
+            if rc != 0:
+                print(out, file=sys.stderr)
+                return rc or 124
+            return 0
+    print(__doc__.strip(), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
