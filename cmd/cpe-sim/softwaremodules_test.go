@@ -16,7 +16,7 @@ import (
 )
 
 const duStateChangeCompleteResponseEnvelope = `<?xml version="1.0"?>
-<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cwmp="urn:dslforum-org:cwmp-1-1">
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cwmp="urn:dslforum-org:cwmp-1-1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <soapenv:Header><cwmp:ID soapenv:mustUnderstand="1">dusc-1</cwmp:ID></soapenv:Header>
   <soapenv:Body>
     <cwmp:DUStateChangeCompleteResponse/>
@@ -29,14 +29,12 @@ func changeDUStateInstallEnvelope(commandKey, url, uuid string) string {
   <soapenv:Header><cwmp:ID soapenv:mustUnderstand="1">acs-du</cwmp:ID></soapenv:Header>
   <soapenv:Body>
     <cwmp:ChangeDUState>
-      <Operations soap-enc:arrayType="cwmp:OperationStruct[1]">
-        <InstallOpStruct>
-          <URL>%s</URL>
-          <UUID>%s</UUID>
-          <Username/>
-          <Password/>
-          <ExecutionEnvRef/>
-        </InstallOpStruct>
+      <Operations xsi:type="cwmp:InstallOpStruct">
+        <URL>%s</URL>
+        <UUID>%s</UUID>
+        <Username/>
+        <Password/>
+        <ExecutionEnvRef/>
       </Operations>
       <CommandKey>%s</CommandKey>
     </cwmp:ChangeDUState>

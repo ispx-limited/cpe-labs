@@ -13,26 +13,24 @@ func TestChangeDUStateDecodesEveryOperation(t *testing.T) {
 	var got handlers.DUStateRequest
 	h := handlers.NewChangeDUState(func(r handlers.DUStateRequest) { got = r })
 	req := `<ChangeDUState>
-  <Operations soap-enc:arrayType="cwmp:OperationStruct[3]">
-    <InstallOpStruct>
-      <URL>http://apps.example/home-hub-1.yaml</URL>
-      <UUID>11111111-2222-5333-8444-555555555555</UUID>
-      <Username>u</Username>
-      <Password>p</Password>
-      <ExecutionEnvRef>Device.SoftwareModules.ExecEnv.1</ExecutionEnvRef>
-    </InstallOpStruct>
-    <UpdateOpStruct>
-      <UUID>11111111-2222-5333-8444-555555555556</UUID>
-      <Version>1.0.0</Version>
-      <URL>http://apps.example/other-2.yaml</URL>
-      <Username/>
-      <Password/>
-    </UpdateOpStruct>
-    <UninstallOpStruct>
-      <UUID>11111111-2222-5333-8444-555555555557</UUID>
-      <Version/>
-      <ExecutionEnvRef/>
-    </UninstallOpStruct>
+  <Operations xsi:type="cwmp:InstallOpStruct">
+    <URL>http://apps.example/home-hub-1.yaml</URL>
+    <UUID>11111111-2222-5333-8444-555555555555</UUID>
+    <Username>u</Username>
+    <Password>p</Password>
+    <ExecutionEnvRef>Device.SoftwareModules.ExecEnv.1</ExecutionEnvRef>
+  </Operations>
+  <Operations xsi:type="cwmp:UpdateOpStruct">
+    <UUID>11111111-2222-5333-8444-555555555556</UUID>
+    <Version>1.0.0</Version>
+    <URL>http://apps.example/other-2.yaml</URL>
+    <Username/>
+    <Password/>
+  </Operations>
+  <Operations xsi:type="cwmp:UninstallOpStruct">
+    <UUID>11111111-2222-5333-8444-555555555557</UUID>
+    <Version/>
+    <ExecutionEnvRef/>
   </Operations>
   <CommandKey>batch-1</CommandKey>
 </ChangeDUState>`
@@ -61,9 +59,14 @@ func TestChangeDUStateDecodesEveryOperation(t *testing.T) {
 func TestChangeDUStateFaults(t *testing.T) {
 	t.Parallel()
 	cases := map[string]string{
-		"no operations":     `<ChangeDUState><Operations/><CommandKey>k</CommandKey></ChangeDUState>`,
-		"install no url":    `<ChangeDUState><Operations><InstallOpStruct><UUID>x</UUID></InstallOpStruct></Operations></ChangeDUState>`,
-		"uninstall no uuid": `<ChangeDUState><Operations><UninstallOpStruct><Version>1</Version></UninstallOpStruct></Operations></ChangeDUState>`,
+		"no operations":     `<ChangeDUState><CommandKey>k</CommandKey></ChangeDUState>`,
+		"untyped operation": `<ChangeDUState><Operations><UUID>x</UUID></Operations></ChangeDUState>`,
+		"unknown type":      `<ChangeDUState><Operations xsi:type="cwmp:SideloadOpStruct"><UUID>x</UUID></Operations></ChangeDUState>`,
+		"install no url":    `<ChangeDUState><Operations xsi:type="cwmp:InstallOpStruct"><UUID>x</UUID></Operations></ChangeDUState>`,
+		"uninstall no uuid": `<ChangeDUState><Operations xsi:type="cwmp:UninstallOpStruct"><Version>1</Version></Operations></ChangeDUState>`,
+		// A SOAP array of bare op structs is not in cwmp-1-2.xsd; a
+		// conformant CPE finds no typed operation in it.
+		"array of bare structs": `<ChangeDUState><Operations soap-enc:arrayType="cwmp:OperationStruct[1]"><InstallOpStruct><URL>http://a</URL></InstallOpStruct></Operations></ChangeDUState>`,
 	}
 	for name, req := range cases {
 		t.Run(name, func(t *testing.T) {
