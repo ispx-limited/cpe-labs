@@ -106,6 +106,11 @@ insists on:
   `registry.lab`.
 - **`linux/amd64`**, since this is an x86-64 gateway.
 
+An app that adds to the gateway's data model registers it with the
+gateway's USP Broker as a USP Service; [USP Services](usp-services.md)
+packages an app manifest that way and shows the install that gives the
+container the Broker's socket.
+
 Make the entrypoint a file in the image. A `CMD` that ran a shell
 one-liner through `sh -c` exited with status 2 as soon as it started,
 where the same loop in a script runs.

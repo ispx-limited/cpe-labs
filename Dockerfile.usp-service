@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1.7
+#
+# An app manifest packaged as a container that runs it as a TR-369 USP
+# Service. See docs/guides/usp-services.md.
+#
+#   docker build -f Dockerfile.usp-service \
+#     --build-arg MANIFEST=apps/oriel-home.yaml -t oriel-home:1.0.0 .
+
+FROM golang:1.25-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/usp-service ./cmd/usp-service
+
+# Root inside the container, not distroless's nonroot: a gateway runs
+# the container in a user namespace that maps only its root, and an
+# unmapped uid cannot start.
+FROM gcr.io/distroless/static-debian12
+ARG MANIFEST
+COPY --from=build /out/usp-service /usr/local/bin/usp-service
+COPY ${MANIFEST} /app/manifest.yaml
+ENTRYPOINT ["/usr/local/bin/usp-service"]

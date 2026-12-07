@@ -43,6 +43,23 @@ type Config struct {
 	// told the command failed.
 	Operate OperateFunc
 	Logger  *slog.Logger
+
+	// Register makes the runner a USP Service (TR-369 Appendix I.1):
+	// instead of introducing itself as a device with OnBoardRequest and
+	// Boot!, it registers these data model paths with the USP Broker it
+	// is connected to, which then forwards Controllers' requests for
+	// them. ControllerID may be empty; the Broker's endpoint id comes
+	// from the transport's handshake (see ServiceTransport).
+	Register []string
+}
+
+// ServiceTransport is the extra a transport offers a USP Service: a
+// call after each handshake naming the Broker. The Service registers
+// again every time, since a Broker forgets its Services when the
+// connection drops.
+type ServiceTransport interface {
+	Transport
+	OnConnect(fn func(brokerEndpointID string))
 }
 
 // Runner is one simulated USP agent.
@@ -59,6 +76,11 @@ type Runner struct {
 	// caller can re-offer a change the agent could not deliver when it
 	// happened. Assigned once, before Run starts observing.
 	notifier *notifier
+
+	// controller is the endpoint records are addressed to: the
+	// configured Controller, or for a USP Service the Broker learned at
+	// handshake.
+	controller atomic.Value
 }
 
 // NewRunner validates config and returns a runner.
@@ -72,7 +94,11 @@ func NewRunner(cfg Config) (*Runner, error) {
 	if cfg.Identity.EndpointID == "" {
 		return nil, fmt.Errorf("usp/agent: endpoint id is required")
 	}
-	if cfg.ControllerID == "" {
+	if len(cfg.Register) > 0 {
+		if _, ok := cfg.Transport.(ServiceTransport); !ok {
+			return nil, fmt.Errorf("usp/agent: a USP Service needs a transport that reports its Broker")
+		}
+	} else if cfg.ControllerID == "" {
 		return nil, fmt.Errorf("usp/agent: controller id is required")
 	}
 	if cfg.BootSubscriptionID == "" {
@@ -81,18 +107,24 @@ func NewRunner(cfg Config) (*Runner, error) {
 	if cfg.Logger == nil {
 		cfg.Logger = slog.Default()
 	}
-	return &Runner{cfg: cfg, log: cfg.Logger}, nil
+	r := &Runner{cfg: cfg, log: cfg.Logger}
+	r.controller.Store(cfg.ControllerID)
+	return r, nil
 }
+
+func (r *Runner) controllerID() string { return r.controller.Load().(string) }
 
 // Run connects the transport, announces the agent, and serves requests until
 // ctx is cancelled.
 func (r *Runner) Run(ctx context.Context) error {
 	r.cfg.Transport.OnRecord(r.handleRecord)
+	service := len(r.cfg.Register) > 0
 
 	// Device.LocalAgent has to exist before the controller's first Add:
 	// without the Controller row it cannot name a notify recipient, and
 	// without the Subscription table it concludes the agent does not support
-	// subscriptions at all.
+	// subscriptions at all. A USP Service gets its Controller row once the
+	// Broker has said who it is.
 	if err := EnsureLocalAgent(r.cfg.Tree, r.cfg.Identity.EndpointID, r.cfg.ControllerID); err != nil {
 		r.log.Warn("usp/agent: could not mount Device.LocalAgent, subscriptions are disabled",
 			"err", err.Error())
@@ -107,15 +139,20 @@ func (r *Runner) Run(ctx context.Context) error {
 		defer r.cancelObserver()
 	}
 
-	// Device.BulkData likewise: the capability parameters a controller
-	// surveys and the Profile table it writes sampled-telemetry profiles
-	// into. The collector that pushes their reports runs for the life of
-	// the agent.
-	if err := EnsureBulkData(r.cfg.Tree); err != nil {
-		r.log.Warn("usp/agent: could not mount Device.BulkData, bulk data reports are disabled",
-			"err", err.Error())
+	if service {
+		r.cfg.Transport.(ServiceTransport).OnConnect(r.registerWith)
 	} else {
-		go r.runBulkData(ctx)
+		// Device.BulkData likewise: the capability parameters a controller
+		// surveys and the Profile table it writes sampled-telemetry profiles
+		// into. The collector that pushes their reports runs for the life of
+		// the agent. A USP Service has none: the Broker's own agent does
+		// bulk data for the whole device.
+		if err := EnsureBulkData(r.cfg.Tree); err != nil {
+			r.log.Warn("usp/agent: could not mount Device.BulkData, bulk data reports are disabled",
+				"err", err.Error())
+		} else {
+			go r.runBulkData(ctx)
+		}
 	}
 
 	if err := r.cfg.Transport.Connect(ctx); err != nil {
@@ -123,16 +160,35 @@ func (r *Runner) Run(ctx context.Context) error {
 	}
 	defer r.cfg.Transport.Disconnect()
 
-	if err := r.announce(); err != nil {
-		// Announcing is best-effort: a controller that is not listening yet
-		// should not stop the agent, which will be re-announced on reconnect
-		// by a real fleet's next boot anyway.
-		r.log.Warn("usp/agent: announce failed",
-			"endpoint_id", r.cfg.Identity.EndpointID, "err", err.Error())
+	if !service {
+		if err := r.announce(); err != nil {
+			// Announcing is best-effort: a controller that is not listening yet
+			// should not stop the agent, which will be re-announced on reconnect
+			// by a real fleet's next boot anyway.
+			r.log.Warn("usp/agent: announce failed",
+				"endpoint_id", r.cfg.Identity.EndpointID, "err", err.Error())
+		}
 	}
 
 	<-ctx.Done()
 	return nil
+}
+
+// registerWith addresses the Broker and registers the Service's paths
+// with it. Called after every handshake.
+func (r *Runner) registerWith(broker string) {
+	r.controller.Store(broker)
+	if err := EnsureLocalAgent(r.cfg.Tree, r.cfg.Identity.EndpointID, broker); err != nil {
+		r.log.Warn("usp/agent: could not record the Broker as a controller", "err", err.Error())
+	}
+	if err := r.send(NewRegister(r.nextMsgID("register"), r.cfg.Register)); err != nil {
+		r.log.Warn("usp/agent: register failed", "broker_endpoint_id", broker, "err", err.Error())
+		return
+	}
+	r.log.Info("usp/agent: sent Register",
+		"endpoint_id", r.cfg.Identity.EndpointID,
+		"broker_endpoint_id", broker,
+		"paths", r.cfg.Register)
 }
 
 // announce sends OnBoardRequest followed by Boot!.
@@ -279,6 +335,15 @@ func (r *Runner) handleRecord(payload []byte) {
 	msgID := msg.GetHeader().GetMsgId()
 	req := msg.GetBody().GetRequest()
 	if req == nil {
+		if rr := msg.GetBody().GetResponse().GetRegisterResp(); rr != nil {
+			r.logRegisterResp(rr)
+			return
+		}
+		if e := msg.GetBody().GetError(); e != nil {
+			r.log.Warn("usp/agent: error from controller",
+				"msg_id", msgID, "err_code", e.GetErrCode(), "err_msg", e.GetErrMsg())
+			return
+		}
 		// A response to something we sent. Nothing to do yet: the announce
 		// path does not wait on responses.
 		r.log.Debug("usp/agent: inbound non-request message",
@@ -396,7 +461,7 @@ func (r *Runner) reply(msg *usp.Msg) {
 }
 
 func (r *Runner) send(msg *usp.Msg) error {
-	envelope, err := codec.WrapMessage(msg, r.cfg.Identity.EndpointID, r.cfg.ControllerID)
+	envelope, err := codec.WrapMessage(msg, r.cfg.Identity.EndpointID, r.controllerID())
 	if err != nil {
 		return err
 	}
@@ -407,4 +472,19 @@ func (r *Runner) send(msg *usp.Msg) error {
 // responses on it, so it only has to be unique within this agent.
 func (r *Runner) nextMsgID(kind string) string {
 	return fmt.Sprintf("%s-%s-%d", kind, r.cfg.Identity.SerialNumber, r.msgSeq.Add(1))
+}
+
+// logRegisterResp reports what the Broker made of a Register: each path
+// it accepted, or why it refused one.
+func (r *Runner) logRegisterResp(rr *usp.RegisterResp) {
+	for _, res := range rr.GetRegisteredPathResults() {
+		if f := res.GetOperStatus().GetOperFailure(); f != nil {
+			r.log.Warn("usp/agent: broker refused registration",
+				"path", res.GetRequestedPath(), "err_code", f.GetErrCode(), "err_msg", f.GetErrMsg())
+			continue
+		}
+		r.log.Info("usp/agent: registered with broker",
+			"path", res.GetRequestedPath(),
+			"registered_path", res.GetOperStatus().GetOperSuccess().GetRegisteredPath())
+	}
 }

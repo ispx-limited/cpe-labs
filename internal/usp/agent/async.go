@@ -223,7 +223,7 @@ func (r *Runner) handleOperate(msgID string, req *usp.Operate) *usp.Msg {
 		ObjPath:     async.ObjPath,
 		CommandName: async.CommandName,
 		CommandKey:  req.GetCommandKey(),
-		Originator:  r.cfg.ControllerID,
+		Originator:  r.controllerID(),
 	}
 	go async.Run(op)
 
@@ -246,7 +246,7 @@ func (r *Runner) createRequest(commandPath, commandKey string) (string, error) {
 	}
 	path := RequestTablePath + strconv.Itoa(inst) + "."
 	for leaf, value := range map[string]string{
-		requestParamOriginator: r.cfg.ControllerID,
+		requestParamOriginator: r.controllerID(),
 		requestParamCommand:    commandPath,
 		requestParamCommandKey: commandKey,
 		requestParamStatus:     RequestStatusRequested,
