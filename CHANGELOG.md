@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.14.0](https://github.com/ispx-limited/cpe-labs/compare/v0.13.0...v0.14.0) (2026-12-07)
+
+
+### Added
+
+* **usp:** an app manifest runs as a TR-369 USP Service that registers its data model with a gateway's USP Broker ([#92](https://github.com/ispx-limited/cpe-labs/issues/92)) ([65061cd](https://github.com/ispx-limited/cpe-labs/commit/65061cd2ecb0556a95621558f13d86d203bd34cf))
+
+
+### Fixed
+
+* **harness:** the prplOS harness runs long console commands and onboards reliably ([#90](https://github.com/ispx-limited/cpe-labs/issues/90)) ([0c59f86](https://github.com/ispx-limited/cpe-labs/commit/0c59f86e0215b25a712ea1ae7cf6d5b06c538455))
+* **usp:** GetSupportedDM reports the data model's schema, a table once as {i}, rather than each instance ([#91](https://github.com/ispx-limited/cpe-labs/issues/91)) ([8ec7434](https://github.com/ispx-limited/cpe-labs/commit/8ec7434bf9cf35e3f2a28c45d8b33acbab2c024b))
+
 ## [0.13.0](https://github.com/ispx-limited/cpe-labs/compare/v0.12.1...v0.13.0) (2026-12-07)
 
 
