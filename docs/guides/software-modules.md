@@ -182,7 +182,23 @@ ACS                                          CPE
 ```
 
 One `ChangeDUState` may carry several operations; they run in order and the
-report carries one result each. `UpdateOpStruct` names the unit by UUID (and
+report carries one result each. Each operation is its own `Operations`
+element, typed by `xsi:type` with its fields directly inside, as
+`cwmp-1-2.xsd` defines it:
+
+```xml
+<cwmp:ChangeDUState>
+  <Operations xsi:type="cwmp:InstallOpStruct">
+    <URL>http://apps.example/home-hub.yaml</URL>
+    <UUID>11111111-2222-5333-8444-555555555555</UUID>
+    <Username/><Password/><ExecutionEnvRef/>
+  </Operations>
+  <CommandKey>k1</CommandKey>
+</cwmp:ChangeDUState>
+```
+
+An untyped `Operations`, or a SOAP array of bare `InstallOpStruct`
+elements, faults 9003, as it does on a conformant CPE. `UpdateOpStruct` names the unit by UUID (and
 optionally by version when several are installed) with an optional URL,
 falling back to the one it was installed from; `UninstallOpStruct` names it by
 UUID. The report is queued and retried the way `TransferComplete` is, so a
