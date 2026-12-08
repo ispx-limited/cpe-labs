@@ -65,6 +65,7 @@ nav:
       - USP Agent (TR-369): guides/usp.md
       - icwmp Real Client (TR-069): guides/icwmp.md
       - Emulated Gateway (prplOS): guides/prplos.md
+      - Emulated Gateway (OpenWrt): guides/openwrt.md
       - USP Services: guides/usp-services.md
       - Docker: guides/docker.md
   - Reference:

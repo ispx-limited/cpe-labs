@@ -1,0 +1,54 @@
+--- a/files/etc/swmodd/run.sh
++++ b/files/etc/swmodd/run.sh
+@@ -196,10 +196,28 @@
+ 		json_select ..
+ 	fi
+ 
++	# The USP Broker's sockets, so an app can register its data model
++	# as a USP Service. Added by the cpe-labs harness: swmodd has no
++	# install argument for a host mount.
++	if [ -d /var/run/usp ]; then
++		json_select mounts
++		json_add_object ""
++		json_add_string destination "/run/usp"
++		json_add_string type "bind"
++		json_add_string source "/var/run/usp"
++		json_add_array options
++		json_add_string "" "rbind"
++		json_add_string "" "rw"
++		json_close_array
++		json_close_object
++		json_select ..
++	fi
++
+ 	# update additional capabilities
+ 	json_select linux
+ 	network_ns_updated=0
+ 	json_for_each_item update_network_ns namespaces
++	json_select ..
+ 	json_dump >config.json
+ 
+ 	nginx_hack
+@@ -234,6 +252,12 @@
+ 		INSPECT_OPT="--creds ${LOGIN}"
+ 	fi
+ 
++	# A lab registry with a self-signed certificate. Set by the cpe-labs
++	# harness when REGISTRY_INSECURE=1.
++	if [ -f /etc/swmodd/registry-insecure ]; then
++		OPTS="${OPTS} --src-tls-verify=false"
++	fi
++
+ 	if ! skopeo --command-timeout ${TIMEOUT:-10}m copy ${OPTS} ${REGURL} oci:${NAME}_tmp:latest >/dev/null 2>&1; then
+ 		log "Failed to download image: $?"
+ 		cd -
+@@ -284,7 +308,8 @@
+ PERM=""
+ ENVLIST=""
+ 
+-log "## Runner [$@] ##"
++# The registry login (-l user:password) stays out of the system log.
++log "## Runner [$(echo "$*" | sed 's/-l [^ ]*/-l <login>/')] ##"
+ 
+ while getopts b:n:i:r:l:t:p:e:cuU options
+ do

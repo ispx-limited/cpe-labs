@@ -1,0 +1,7 @@
+#!/bin/sh
+# The resolver drops answers in private ranges (DNS rebinding
+# protection), which is every address on a container network: a lab
+# registry would not resolve. dnsmasq can except a domain but not a
+# network, so in the harness it is off from first boot.
+uci set dhcp.@dnsmasq[0].rebind_protection='0'
+uci commit dhcp

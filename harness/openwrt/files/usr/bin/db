@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stand-in for the iopsys board database tool, which the iopsys init
+# scripts call for the device's identity. It reads the same UCI files
+# under /etc/board-db/config, e.g. db -q get device.deviceinfo.SerialNumber
+exec uci -c /etc/board-db/config "$@"

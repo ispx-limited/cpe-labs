@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stand-in for usleep, which the iopsys init scripts use and OpenWrt's
+# busybox leaves out. Its sleep takes whole seconds, so this rounds up.
+exec sleep $(( (${1:-0} + 999999) / 1000000 ))

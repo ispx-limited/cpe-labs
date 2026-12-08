@@ -102,6 +102,27 @@ nothing in the software modules tables says which objects the app added.
 A Controller that discovers an app's objects from `References` needs
 them from elsewhere, such as its own catalogue of the app.
 
+## On the OpenWrt harness
+
+The [OpenWrt harness](openwrt.md) runs the same image on a second
+gateway stack: obuspa as the USP Broker, swmodd installing the app and
+crun running it. Every container there gets the Broker's sockets at
+`/run/usp`, so the install takes no `HostObject`; it names the
+execution environment by path:
+
+```
+Device.SoftwareModules.InstallDU(
+  URL="docker://registry.lab/oriel/oriel-home:1.0.0",
+  UUID="...",
+  ExecutionEnvRef="Device.SoftwareModules.ExecEnv.1",
+  Username="...", Password="...")
+```
+
+The app registers with obuspa as `proto::oriel-home`, and the gateway's
+agent serves `Device.X_ORIEL_Home.` as on prplOS. swmodd does not
+implement the execution unit's `References`, so here too a Controller
+learns the app's objects from its own catalogue.
+
 ## Limitations
 
 - Commands and events: the manifest has no syntax for them, so a
