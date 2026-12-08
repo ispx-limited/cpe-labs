@@ -1,0 +1,22 @@
+{#- Overrides the theme's seo.html: page titles name the site ("Profiles |
+    cpe-labs docs" rather than "Profiles"), the home page uses its own title,
+    and pages without a description fall back to the site description. -#}
+{%- set docs_name = config.site_name ~ " docs" -%}
+{%- if page.meta.title -%}
+  {%- set page_title = page.meta.title -%}
+{%- elif page.is_homepage -%}
+  {%- set page_title = docs_name -%}
+{%- else -%}
+  {%- set page_title = page.title ~ " | " ~ docs_name -%}
+{%- endif -%}
+{%- set page_description = page.meta.description or config.site_description -%}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description }}">
+{% if page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">
+<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:site_name" content="{{ docs_name }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_description }}">
