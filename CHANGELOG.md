@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/ispx-limited/cpe-labs/compare/v0.14.0...v0.15.0) (2026-12-08)
+
+
+### Added
+
+* **harness:** an OpenWrt gateway with the iopsys TR-069 and TR-369 stack, built in Docker, that installs and runs USP Service apps ([#95](https://github.com/ispx-limited/cpe-labs/issues/95)) ([059cbe4](https://github.com/ispx-limited/cpe-labs/commit/059cbe4cd5271f0e28db50a7d350ca6ad3f3d8f5))
+
 ## [0.14.0](https://github.com/ispx-limited/cpe-labs/compare/v0.13.0...v0.14.0) (2026-12-07)
 
 
