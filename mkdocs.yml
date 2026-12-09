@@ -66,6 +66,7 @@ nav:
       - icwmp Real Client (TR-069): guides/icwmp.md
       - Emulated Gateway (prplOS): guides/prplos.md
       - Emulated Gateway (OpenWrt): guides/openwrt.md
+      - Emulated Gateway (RDK-B): guides/rdkb.md
       - USP Services: guides/usp-services.md
       - Docker: guides/docker.md
   - Reference:
