@@ -1,0 +1,40 @@
+Uninstall copies the unit's uuid and status before freeing the uci context
+
+swmod_du_uninstall read both strings after swmod_uci_fini had freed the
+context that owned them, so the Installed check compared freed memory and
+every uninstall failed with "Package not installed".
+
+diff --git a/src/swmod.c b/src/swmod.c
+index cb63785..e86fa1c 100644
+--- a/src/swmod.c
++++ b/src/swmod.c
+@@ -741,7 +741,8 @@ swmod_du_uninstall(struct ubus_context *ctx, struct ubus_object *obj,
+ 	ExecEnv_t *env = NULL;
+ 	time_t finish;
+ 	PkgInfo pkg;
+-	char *instance = NULL, *uuid = NULL, *status = NULL;
++	char *instance = NULL;
++	char uuid[MAX_LEN_64] = {0}, status[MAX_LEN_32] = {0};
+ 
+ 	memset(&pkg, 0, sizeof(PkgInfo));
+ 	pkg.start = time(NULL);
+@@ -794,15 +795,16 @@ swmod_du_uninstall(struct ubus_context *ctx, struct ubus_object *obj,
+ 			char *du_name = swmod_uci_get_value_by_section(s, "name");
+ 
+ 			if (strcmp(ee_name, env->name) == 0 && strcmp(du_name, pkg.url) == 0) {
+-				uuid = swmod_uci_get_value_by_section(s, "uuid");
+-				status = swmod_uci_get_value_by_section(s, "du_status");
++				/* Copied: the values live in the uci context freed below. */
++				snprintf(uuid, sizeof(uuid), "%s", swmod_uci_get_value_by_section(s, "uuid"));
++				snprintf(status, sizeof(status), "%s", swmod_uci_get_value_by_section(s, "du_status"));
+ 				break;
+ 			}
+ 		}
+ 		swmod_uci_fini(uci_file);
+ 	}
+ 
+-	if (status == NULL || strcmp(status, "Installed") != 0 || uuid == NULL || strlen(uuid) == 0) {
++	if (strcmp(status, "Installed") != 0 || strlen(uuid) == 0) {
+ 		finish = time(NULL);
+ 		snprintf(output, sizeof(output), "Package not installed");
+ 		swmod_send_event_du_state_change(true, 7002, pkg.start, finish, "", "",

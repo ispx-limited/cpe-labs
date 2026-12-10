@@ -20,6 +20,8 @@ image leaves out: `rpcd`, through which swmodd tells the runner about an
 install; `ip-full`, for each container's network namespace; and
 `script-utils`, for the pty the runner starts a container on. Each
 container gets a veth on `br-lan` and a DHCP lease from the gateway.
+The LAN port is an empty virtual hub, so nothing but the gateway hands
+out addresses there, and a container's gateway is also its DNS forwarder.
 
 Every input is pinned in the Dockerfile: the OpenWrt release and the
 SHA-256 of its SDK and Image Builder, and the iopsys feed commit.
@@ -108,6 +110,11 @@ breaks the harness rather than describing a gateway:
   certificate is accepted when `REGISTRY_INSECURE=1`; and the registry
   login is kept out of the system log, where the runner otherwise
   writes it with each install.
+- **swmodd's uninstall**, by a source patch: at the pinned commit it
+  reads the deployment unit's UUID and status after freeing the
+  configuration context that holds them, so its "Installed" check reads
+  freed memory and every `Uninstall()` fails. The patch copies both
+  first.
 - **cgroup v2.** swmodd's legacy cgroups option, on by default, mounts
   a cgroup v1 hierarchy over the kernel's cgroup v2. OpenWrt's kernel
   has no v1 devices controller, so crun could not start a container; the
