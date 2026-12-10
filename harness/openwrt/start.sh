@@ -42,13 +42,16 @@ fi
 
 # eth0 is the LAN and eth1 the WAN. The WAN reaches the container's own
 # network through QEMU user networking, so the ACS and broker are
-# addressed exactly as from any other container.
+# addressed exactly as from any other container. The LAN is an empty
+# hub: on user networking QEMU's own DHCP server answered on the LAN, and
+# apps bridged onto br-lan took its lease (a gateway with no DNS) instead
+# of the gateway's.
 qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
     -display none -monitor none -nodefaults \
     -chardev "socket,id=con,path=$OPENWRT_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
     -serial chardev:con \
     -drive "file=$DISK,id=d0,if=none,format=raw" -device ide-hd,drive=d0,bus=ide.0 \
-    -netdev user,id=lan,net=10.0.2.0/24 -device "e1000,netdev=lan,mac=$LAN_MAC" \
+    -netdev hubport,id=lan,hubid=0 -device "e1000,netdev=lan,mac=$LAN_MAC" \
     -netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10 -device "e1000,netdev=wan,mac=$WAN_MAC" &
 QEMU=$!
 trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT

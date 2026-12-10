@@ -68,7 +68,13 @@ RUN for p in curl bbfdm obuspa icwmp crun skopeo umoci util-linux; do \
 # cgroup v1 hierarchy over the kernel's cgroup v2, and OpenWrt's kernel
 # has no v1 devices controller, so crun could not start a container;
 # on cgroup v2 crun filters devices with eBPF.
+#
+# swmodd's uninstall read the unit's uuid and status from a uci context
+# it had already freed, so every uninstall failed; the source patch in
+# swmodd-uninstall.patch copies them first. OpenWrt applies a package's
+# patches/ to its source at build.
 COPY --chown=build swmodd-run.patch /home/build/
+COPY --chown=build swmodd-uninstall.patch /home/build/feeds/iopsys/swmodd/patches/100-uninstall-use-after-free.patch
 RUN patch -d feeds/iopsys/swmodd -p1 < /home/build/swmodd-run.patch && \
     echo "# CONFIG_SWMODD_LEGACY_CGROUPS is not set" >> .config && make defconfig >/dev/null && \
     make -j"$(nproc)" package/swmodd/compile >/tmp/build-swmodd.log 2>&1 || { tail -50 /tmp/build-swmodd.log; exit 1; }
