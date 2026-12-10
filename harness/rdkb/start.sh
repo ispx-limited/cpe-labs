@@ -120,8 +120,8 @@ if [ -n "${USP_BROKER:-}" ]; then
     CONTROLLER="${USP_CONTROLLER_ID:-self::controller}"
     # obuspa reads its reset file only into an empty database, so the
     # shipped one (a STOMP example) is replaced and the database
-    # dropped. The Broker's sockets for USP Services are not in it and
-    # stay where they are.
+    # dropped. The Broker's two Unix domain sockets, where USP Services
+    # register, are carried over from it.
     rdkctl put /etc/usp-pa/usp_factory_reset.conf <<EOF
 Device.MQTT.Client.1.Alias "controller"
 Device.MQTT.Client.1.Enable "true"
@@ -159,9 +159,34 @@ Device.LocalAgent.Subscription.1.NotifType "Event"
 Device.LocalAgent.Subscription.1.ReferenceList "Device.Boot!"
 Device.LocalAgent.Subscription.1.NotifRetry "true"
 Device.LocalAgent.Subscription.1.Persistent "true"
+Device.UnixDomainSockets.UnixDomainSocket.1.Alias "cpe-1"
+Device.UnixDomainSockets.UnixDomainSocket.1.Mode "Listen"
+Device.UnixDomainSockets.UnixDomainSocket.1.Path "/var/run/usp/broker_controller_path"
+Device.UnixDomainSockets.UnixDomainSocket.2.Alias "cpe-2"
+Device.UnixDomainSockets.UnixDomainSocket.2.Mode "Listen"
+Device.UnixDomainSockets.UnixDomainSocket.2.Path "/var/run/usp/broker_agent_path"
+Device.LocalAgent.MTP.2.Alias "uds"
+Device.LocalAgent.MTP.2.Enable "true"
+Device.LocalAgent.MTP.2.Protocol "UDS"
+Device.LocalAgent.MTP.2.UDS.UnixDomainSocketRef "Device.UnixDomainSockets.UnixDomainSocket.2"
 EOF
     dev "systemctl stop usp-pa; rm -f /nvram/usp-pa.db; systemctl start usp-pa" 60 >/dev/null
     log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
+    # A fresh database has none of the Controller's subscriptions, and a
+    # Controller sets them up when an agent onboards, so the agent says
+    # so once the broker has accepted it. Sent twice, as on the prplOS
+    # harness: a first one sent as the connection comes up can be lost,
+    # and a second for a device the Controller knows changes nothing.
+    for _ in $(seq 1 60); do
+        if dev "obuspa -c get Device.MQTT.Client.1.Status" 20 2>/dev/null | grep -q "=> Connected"; then
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            sleep 20
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            log "OnBoardRequest sent"
+            break
+        fi
+        sleep 5
+    done
 fi
 
 log "ready"

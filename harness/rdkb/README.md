@@ -3,7 +3,8 @@
 RDK-B 2026Q1 on its reference board for Arm virtual machines, built
 here and booted under QEMU, with RDK-B's own TR-069 client, USP agent
 and TR-181 data model pointed at your ACS. It is for testing the TR
-stack and control plane; it has no radios and does not install apps.
+stack and control plane, including app installs as USP Services through
+RDK-B's software module manager; it has no radios.
 
 ```bash
 docker build -t rdkb-build harness/rdkb/build/

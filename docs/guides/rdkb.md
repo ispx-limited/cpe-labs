@@ -5,27 +5,22 @@ its reference board for Arm virtual machines, booted under QEMU inside a
 container. Its TR-069 client, its USP agent and its TR-181 data model
 are the ones RDK-B ships.
 
-It is for the **TR stack and the control plane** only: TR-069 and
-TR-369 sessions, the data model, provisioning, firmware and parameter
-work, and telemetry. It is not a model of an RDK-B gateway's data plane
-or radios, and it does not run apps:
+It is for the **TR stack and the control plane**: TR-069 and TR-369
+sessions, the data model, provisioning, firmware and parameter work,
+telemetry, and installing apps as USP Services. It is not a model of an
+RDK-B gateway's data plane or radios:
 
 - There is no Wi-Fi hardware, so nothing under `Device.WiFi.`
   describes a real radio or client.
 - The LAN, WAN and VLAN managers run, but against two virtual NICs, not
   a switch or a modem.
-- Apps are out of scope. RDK-B lists execution environments under
-  `Device.SoftwareModules.`, but installing apps from an ACS on RDK-B
-  needs its apps framework (`meta-rdk-broadband-apps`), which this
-  image does not include. The
-  [prplOS](prplos.md) and [OpenWrt](openwrt.md) harnesses are the ones
-  for app installs.
 
 | Part | Component | What it does here |
 |------|-----------|-------------------|
 | TR-069 client | `CcspTr069PaSsp` | CWMP sessions with the ACS |
 | TR-369 agent | `obuspa` with RDK's vendor plugin (`usp-pa`) | The USP agent, and the USP Broker on its Unix domain sockets |
 | Data model | `CcspPandMSsp` and the other CCSP components, over `rbus` | Serves TR-181 to both agents |
+| Software modules | `dsm` | `Device.SoftwareModules.`: fetches an app over HTTP and runs it with Dobby |
 | Platform | `hal-platform-generic` | Identity, read from the devicetree |
 
 ## Build
@@ -116,9 +111,50 @@ RDK-B builds for its reference board as published, except:
   the WAN interface on cable gateways; the harness sets it to the WAN
   this board brings up.
 - **The USP agent's factory reset file**, which ships as a STOMP
-  example, is replaced with the MQTT settings above.
+  example, is replaced with the MQTT settings above and the Broker's two
+  Unix domain sockets. The agent then sends an `OnBoardRequest`, since
+  its fresh database holds none of the Controller's subscriptions.
+- **Software module commands.** The USP agent is built with the option
+  RDK's apps layer sets (`INCLUDE_LCM_DATAMODEL`), without which it
+  reads `Device.SoftwareModules.` but never hands `InstallDU()` or
+  `Uninstall()` to `dsm`.
+- **`dsm`, by a patch.** At this revision it never publishes
+  `DUStateChange!`, ignores the UUID an install names, leaves an
+  installed app stopped and refuses to uninstall one that runs. The
+  patch, in `meta-cpe-labs`, makes each behave as TR-181 describes.
 - **`strace`** is added to the image, for looking inside from the
   console.
+
+## Installing apps
+
+RDK-B's software module manager, `dsm`, does not pull images from a
+registry. It fetches a tar of an OCI bundle over HTTP, with
+`config.json` and `rootfs` at its top level, and runs it with Dobby, so
+an app ships to this gateway as its own build. `app-bundle.sh` makes one
+from an app manifest, for 64-bit Arm, with the Broker's sockets mounted
+where the USP Service looks for them:
+
+```bash
+harness/rdkb/app-bundle.sh apps/oriel-home.yaml oriel-home.tar
+```
+
+Serve it over HTTP under a dotted name: `dsm` refuses a URL whose host
+has no domain, such as a bare Docker service name. The execution
+environments are named `default`, `test` and `user`, and an install
+names one:
+
+```
+Device.SoftwareModules.InstallDU(
+  URL="http://apps.lab:8080/oriel-home.tar",
+  UUID="...",
+  ExecutionEnvRef="default")
+```
+
+The deployment unit reports `Installed`, its execution unit starts and
+reports `Active`, and `DUStateChange!` completes the install. The app
+then registers its objects with the Broker like any USP Service (see
+[USP Services](usp-services.md)). `Uninstall()` stops a running app
+before removing it.
 
 ## Authenticating with an ACS
 
@@ -143,7 +179,10 @@ RDK-B keeps a log per component under `/rdklogs/logs/`.
 
 ## Limitations
 
-- **Control plane only**, as above: no radios, no app installs.
+- **No data plane**, as above: no radios, and the network managers run
+  against virtual NICs.
+- **Apps are Arm builds in dsm's format**, a tar served over HTTP, not
+  the registry image the other emulated gateways pull.
 - **Slow to boot.** The CPU is emulated, so a boot takes minutes, and
   the harness is for a handful of devices, not a fleet. cpe-sim is the
   tool for scale.
