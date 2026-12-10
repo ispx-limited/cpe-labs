@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.16.0](https://github.com/ispx-limited/cpe-labs/compare/v0.15.0...v0.16.0) (2026-12-10)
+
+
+### Added
+
+* **harness:** an RDK-B gateway for the TR-069 and TR-369 control plane, with app installs ([#99](https://github.com/ispx-limited/cpe-labs/issues/99)) ([c2c04c5](https://github.com/ispx-limited/cpe-labs/commit/c2c04c559f61dc7e9ebe1f2d230a0e14078de13e))
+
+
+### Fixed
+
+* **harness:** OpenWrt apps can be uninstalled and get the gateway's DHCP and DNS ([#100](https://github.com/ispx-limited/cpe-labs/issues/100)) ([a6fd0a2](https://github.com/ispx-limited/cpe-labs/commit/a6fd0a2328a566d311078f576195aadc49991386))
+
 ## [0.15.0](https://github.com/ispx-limited/cpe-labs/compare/v0.14.0...v0.15.0) (2026-12-08)
 
 
