@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="cmf" fetch="https://code.rdkcentral.com/r/" review="https://code.rdkcentral.com/r/"/>
+  <remote name="github" fetch="https://github.com"/>
+  <remote name="openembedded" fetch="https://git.openembedded.org"/>
+  <remote name="yocto" fetch="https://git.yoctoproject.org/git"/>
+  
+  <default remote="cmf" revision="rdk-next" sync-j="2"/>
+  
+  <project name="kraj/meta-clang" path="meta-clang" remote="github" revision="2942aec8f2c08d491d5703f0adae4c330b80bb55" upstream="kirkstone" dest-branch="kirkstone"/>
+  <project name="meta-lts-mixins" remote="yocto" revision="6baa9afeb88a4a9b4a0e82dd7e3e611438999dbb" dest-branch="kirkstone/rust"/>
+  <project name="rdk/components/generic/rdk-oe/meta-cmf" path="meta-cmf" revision="c0c7783470602fcdd5174110cd955dbe9f248b00" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdk-oe/meta-cmf-broadband" path="meta-cmf-broadband" revision="f49f6fa2bb67af7d13e0594d5e36defff2cc59e8" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdk-oe/meta-cmf-mesh" path="meta-cmf-mesh" revision="d83368b1ec124e45ef3e61cf3acc12abf60780c8" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdk-oe/meta-rdk" path="meta-rdk" revision="cf38ced3d1b629213075d7e012249c856bdb0b59" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdk-oe/meta-rdk-broadband" path="meta-rdk-broadband" revision="008745d7e1aab01624133e8787edc4edd3871712" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdk-oe/meta-rdk-ext" path="meta-rdk-ext" revision="fed4b65061e1ca3d269e58c3923a46ec22c0fa90" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/rdkssa" revision="698fc07ad2772c77a005bda616fbaf64c632d5ed" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/sys_mon_tools/mem_analyser_tools" revision="fb4db2459e4b5b1dbbe4e8582575fc43d55abcc2" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/generic/sys_mon_tools/sys_resource" revision="d332320370379900302daaaa3d181f3b40c5ac9a" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdk/components/opensource/oe/bitbake" path="openembedded-core/bitbake" revision="e9facd828215fee2fa637418bcb81ef65918bed6" upstream="rdk/kirkstone" dest-branch="rdk/kirkstone"/>
+  <project name="rdk/components/opensource/oe/meta-gplv2" path="meta-gplv2" revision="d2f8b5cdb285b72a4ed93450f6703ca27aa42e8a" upstream="kirkstone" dest-branch="kirkstone"/>
+  <project name="rdk/components/opensource/oe/meta-openembedded" path="meta-openembedded" revision="385736c2efb6a75f9aabb762a5c8817a9ced314b" upstream="rdk/kirkstone" dest-branch="rdk/kirkstone"/>
+  <project name="rdk/components/opensource/oe/meta-virtualization" path="meta-virtualization" revision="9482648daf0bb42ff3475e7892542cf99f3b8d48" upstream="rdk/kirkstone" dest-branch="rdk/kirkstone"/>
+  <project name="rdk/components/opensource/oe/openembedded-core" path="openembedded-core" revision="a440810df6473c36805646c48df02d22a1ada0bb" upstream="rdk/kirkstone" dest-branch="rdk/kirkstone"/>
+  <project name="rdkb/components/generic/CcspLogAgent" revision="eef33133c4734928c837a0358236329158eb8725" upstream="rdk-next" dest-branch="rdk-next"/>
+  <project name="rdkcentral/meta-rdk-bsp-arm" path="meta-rdk-bsp-arm" remote="github" revision="bb7189db2e8ac64739d3e4abb5e907085afbf108" upstream="develop" dest-branch="develop"/>
+  <project name="rdkcentral/meta-rdk-wan" path="meta-rdk-wan" remote="github" revision="b98bcbd18361e1ed95b1a72e6bc24506b603b670" upstream="main" dest-branch="main"/>
+  <project name="rdkcentral/rdkb-halif-platform" path="rdkb/components/opensource/ccsp/rdkb-halif-platform" remote="github" revision="e1df08ec473532db47a2e3a5a16832cd2a4060a7" upstream="main" dest-branch="main"/>
+</manifest>

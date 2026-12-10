@@ -1,0 +1,145 @@
+diff --git a/src/rbus/dsm_rbus_provider.cpp b/src/rbus/dsm_rbus_provider.cpp
+index 17a08bd..701cf48 100644
+--- a/src/rbus/dsm_rbus_provider.cpp
++++ b/src/rbus/dsm_rbus_provider.cpp
+@@ -11,6 +11,83 @@
+ #include <vector>
+ #include <mutex>
+ #include <regex>
++#include <map>
++#include <chrono>
++#include <ctime>
++
++// The UUID each InstallDU() asked for, by URL: dsm keys a deployment unit
++// by its URL, but the Controller matches the DUStateChange! that completes
++// an install by the UUID it sent.
++static std::map<std::string, std::string> requested_uuid;
++static std::mutex requested_uuid_lock;
++
++// Publishes TR-181's DUStateChange! for the deployment unit at url, the
++// completion of an install or uninstall.
++static void publish_du_state_change(rbusHandle_t handle, uint32_t inst, const std::string &url,
++                                    const char *operation, const char *state)
++{
++   std::string uuid;
++   {
++      std::lock_guard<std::mutex> lock(requested_uuid_lock);
++      auto it = requested_uuid.find(url);
++      if (it != requested_uuid.end()) uuid = it->second;
++   }
++   std::string ref = std::string("Device.SoftwareModules.DeploymentUnit.") + std::to_string(inst);
++
++   rbusObject_t data;
++   rbusObject_Init(&data, nullptr);
++   auto set_string = [&](const char *name, const std::string &v) {
++      rbusValue_t val;
++      rbusValue_Init(&val);
++      rbusValue_SetString(val, v.c_str());
++      rbusObject_SetValue(data, name, val);
++      rbusValue_Release(val);
++   };
++   char now[32];
++   time_t t = time(nullptr);
++   strftime(now, sizeof(now), "%Y-%m-%dT%H:%M:%SZ", gmtime(&t));
++
++   set_string("UUID", uuid);
++   set_string("DeploymentUnitRef", ref);
++   set_string("Version", "");
++   set_string("CurrentState", state);
++   set_string("Resolved", "true");
++   set_string("ExecutionUnitRefList", "");
++   set_string("StartTime", "0001-01-01T00:00:00Z");
++   set_string("CompleteTime", now);
++   set_string("OperationPerformed", operation);
++   set_string("Fault.FaultCode", "0");
++   set_string("Fault.FaultString", "");
++
++   rbusEvent_t event {};
++   event.name = DEVICE_SM_PREFIX "DUStateChange!";
++   event.type = RBUS_EVENT_GENERAL;
++   event.data = data;
++   rbusError_t rc = rbusEvent_Publish(handle, &event);
++   std::cout << "DUStateChange! " << operation << " " << ref << " " << state << " uuid=" << uuid << " rc=" << (int)rc << std::endl;
++   rbusObject_Release(data);
++}
++
++// Acts on a deployment unit whose state the poll saw change: publishes
++// the DUStateChange! that completes the operation, and starts the
++// deployment unit's execution unit once it is installed, as an install
++// without a requested state does on other TR-181 execution environments.
++static void on_du_state(rbusHandle_t handle, DSMController *dsm, uint32_t inst, const std::string &url,
++                        const std::string &before, const nlohmann::json &du)
++{
++   std::string after = du.value("state", "");
++   if (after == before) return;
++   if (after == "Installed") {
++      publish_du_state_change(handle, inst, url, "Install", "Installed");
++      if (du.contains("eu") && du["eu"].is_string()) {
++         auto params = nlohmann::json::parse("{}", nullptr, false);
++         params["uid"] = du["eu"];
++         dsm->eu_start(params);
++      }
++   } else if (after == "Uninstalled") {
++      publish_du_state_change(handle, inst, url, "Uninstall", "Uninstalled");
++   }
++}
+ 
+ using namespace utility_functions;
+ 
+@@ -145,6 +222,12 @@ void dsm_rbus_provider::installDU(rbusObject_t inParams, rbusMethodAsyncHandle_t
+             else /*use default if argument not given */ {
+                params["ee_name"] = "default";
+             }
++            rbusValue_t uuid_val = rbusObject_GetValue(inParams,"UUID");
++            if (uuid_val != nullptr && rbusValue_GetType(uuid_val)==rbusValueType_t::RBUS_STRING)
++            {
++               std::lock_guard<std::mutex> uuid_lock(requested_uuid_lock);
++               requested_uuid[url] = rbusValue_GetString(uuid_val,nullptr);
++            }
+             //TODO handle other optional parameters (dsm only uses ee and uri currently)
+             std::cout << "dsm_rbus_provider::installDU before du_install" << std::endl;   
+             auto dsm_ret_val = DSM_ref->du_install( params);
+@@ -196,6 +279,25 @@ void dsm_rbus_provider::uninstall(rbusObject_t inParams, rbusMethodAsyncHandle_t
+                std::lock_guard<std::mutex> lock (uninstallDU_Mutex);
+ 
+                //convert the inParams to the json format expected by DSMController
++               // dsm refuses to uninstall a deployment unit whose
++               // execution unit runs, where TR-181's Uninstall() stops
++               // it first. So it is stopped here and given time to stop.
++               auto du = DSM_ref->find_deployment_unit(key);
++               if (du != nullptr) {
++                  auto detail = du->get_detail();
++                  if (detail.contains("eu") && detail["eu"].is_string()) {
++                     std::string eu_uid = detail["eu"];
++                     auto stop = nlohmann::json::parse("{}", nullptr, false);
++                     stop["uid"] = eu_uid;
++                     DSM_ref->eu_stop(stop);
++                     for (int i = 0; i < 100; i++) {
++                        auto eu = DSM_ref->find_execution_unit(eu_uid);
++                        if (eu == nullptr || eu->get_state() != ContainerRuntime::Active) break;
++                        std::this_thread::sleep_for(std::chrono::milliseconds(100));
++                     }
++                  }
++               }
++
+                auto params = nlohmann::json::parse("{}", nullptr, false);
+                params["uuid"] = key;
+                auto dsm_ret_val = DSM_ref->du_uninstall( params);
+@@ -652,7 +754,9 @@ void dsm_rbus_provider::du_update_fn(dsm_rbus_provider *parent)
+             //update individual entries
+             auto json_entry = du_data[i];
+             std::cout << "DU index " << i << ", json_entry " << json_entry.dump().c_str() << " has changed!\n";
++            std::string before = parent->du_cache[url].value("state", "");
+             parent->update_du_entry(url,du_data[i]);
++            on_du_state(parent->rbusHandle, DSM_ref, rbus_du_instance_map[url], url, before, du_data[i]);
+             parent->du_cache[url] = du_data[i]; //cache update
+          }
+       }
+@@ -666,6 +770,7 @@ void dsm_rbus_provider::du_update_fn(dsm_rbus_provider *parent)
+             if(parent->add_du_entry(url2,du_data)) 
+             {
+                parent->du_cache.insert({url2,du_data});
++               on_du_state(parent->rbusHandle, DSM_ref, rbus_du_instance_map[url2], url2, "", du_data);
+             }
+          }
+       }

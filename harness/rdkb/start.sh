@@ -1,0 +1,193 @@
+#!/bin/bash
+# Boots the RDK-B image under QEMU and points its TR-069 client and USP
+# agent at an ACS. The firmware is RDK-B's own; everything here only
+# drives its console, the way an installer would on a bench unit.
+set -euo pipefail
+
+STATE=/var/lib/rdkb
+RUN=/run/rdkb
+LOG=/var/log/rdkb
+mkdir -p "$STATE" "$RUN" "$LOG"
+export RDKB_CONSOLE="$RUN/console.sock"
+
+log() { echo "rdkb-harness: $*"; }
+dev() { rdkctl run "$1" "${2:-60}"; }
+
+# A disk of its own per state directory, layered over the image: a
+# restart with the same volume is the same device, a fresh volume is a
+# factory-new one.
+DISK="$STATE/disk.qcow2"
+if [ ! -f "$DISK" ]; then
+    qemu-img create -q -f qcow2 -F qcow2 -b /opt/rdkb/rdkb.qcow2 "$DISK" "${DISK_SIZE:-4G}"
+fi
+
+# eth0 is the LAN (bridged into brlan0) and eth1 the WAN. RDK-B takes
+# its base MAC from eth0.
+LAN_MAC="${MAC:-52:54:00:12:34:56}"
+WAN_MAC=$(python3 -c 'import sys; m=int(sys.argv[1].replace(":",""),16)+1; print(":".join("%02x"%((m>>s)&255) for s in range(40,-1,-8)))' "$LAN_MAC")
+SERIAL="${SERIAL:-SN$(echo "$LAN_MAC" | tr -d : | tr a-f A-F)}"
+
+# There is no KVM for an Arm guest on an x86 host, so the CPU is
+# emulated, and a boot takes a few minutes.
+qemu-system-aarch64 -M virt -cpu cortex-a57 -smp "${CPUS:-4}" -m "${MEMORY:-2048}" \
+    -bios /opt/rdkb/u-boot.bin \
+    -display none -monitor none -nodefaults \
+    -chardev "socket,id=con,path=$RDKB_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
+    -serial chardev:con \
+    -drive "if=virtio,file=$DISK,format=qcow2" \
+    -netdev user,id=lan,net=10.0.3.0/24 -device "virtio-net-pci,netdev=lan,mac=$LAN_MAC,romfile=" \
+    -netdev user,id=wan -device "virtio-net-pci,netdev=wan,mac=$WAN_MAC,romfile=" &
+QEMU=$!
+trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
+
+until [ -f "$LOG/console.log" ]; do sleep 0.2; done
+tail -n +1 -F "$LOG/console.log" &
+
+log "waiting for the console"
+# Any key during U-Boot's countdown stops the boot at its prompt, so the
+# console is left alone until Linux has logged in on it.
+timeout "${BOOT_TIMEOUT:-600}" sh -c "until grep -q 'login: root' '$LOG/console.log'; do sleep 2; done"
+rdkctl wait 120
+# Kernel audit lines on the console would land in command output.
+dev "dmesg -n 1" >/dev/null
+# Components keep starting after the shell is up; the data model is
+# ready when the USP agent can read it.
+until dev "obuspa -c get Device.DeviceInfo.SoftwareVersion | grep -q '=> .'" 20 >/dev/null 2>&1; do sleep 3; done
+
+# RDK-B's platform layer reads the serial number and model name from
+# the devicetree, and QEMU's virtual board has no serial number. A copy
+# of the devicetree with both set is mounted over it at every boot,
+# before the data model starts, so the identity survives a reboot from
+# the ACS.
+MODEL="${MODEL_NAME:-RDK-B}"
+dev "cat > /usr/bin/cpe-labs-identity <<'ID'
+#!/bin/sh
+mountpoint -q /sys/firmware/devicetree/base && exit 0
+rm -rf /run/cpe-labs-dt && mkdir -p /run/cpe-labs-dt
+cp -a /sys/firmware/devicetree/base/. /run/cpe-labs-dt/ 2>/dev/null
+printf '%s\0' \"\$(cat /nvram/cpe-labs-serial)\" > /run/cpe-labs-dt/serial-number
+printf '%s\0' \"\$(cat /nvram/cpe-labs-model)\" > /run/cpe-labs-dt/model
+mount --bind /run/cpe-labs-dt /sys/firmware/devicetree/base
+ID
+chmod +x /usr/bin/cpe-labs-identity
+cat > /etc/systemd/system/cpe-labs-identity.service <<'UNIT'
+[Unit]
+Description=cpe-labs device identity
+DefaultDependencies=no
+Before=CcspPandMSsp.service usp-pa.service CcspTr069PaSsp.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cpe-labs-identity
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable cpe-labs-identity.service" >/dev/null
+if ! dev "[ \"\$(cat /nvram/cpe-labs-serial 2>/dev/null)\" = '$SERIAL' ] && [ \"\$(cat /nvram/cpe-labs-model 2>/dev/null)\" = '$MODEL' ] && mountpoint -q /sys/firmware/devicetree/base" >/dev/null 2>&1; then
+    dev "printf '%s' '$SERIAL' > /nvram/cpe-labs-serial; printf '%s' '$MODEL' > /nvram/cpe-labs-model; umount /sys/firmware/devicetree/base 2>/dev/null; /usr/bin/cpe-labs-identity && systemctl restart CcspPandMSsp" 120 >/dev/null
+    until dev "obuspa -c get Device.DeviceInfo.SerialNumber | grep -q '=> $SERIAL'" 20 >/dev/null 2>&1; do sleep 3; done
+fi
+OUI=$(dev "obuspa -c get Device.DeviceInfo.ManufacturerOUI" | sed -n 's/.*=> //p')
+log "identity $OUI-$SERIAL, model $MODEL"
+
+# The component that owns a parameter may still be starting, so a
+# set is retried for a minute before the harness gives up.
+setv() {
+    for _ in $(seq 1 12); do
+        dev "dmcli eRT setv $1 $2 '$3' | grep -q succeed" 30 >/dev/null && return 0
+        sleep 5
+    done
+    log "setting $1 failed"; exit 1
+}
+
+if [ -n "${ACS_URL:-}" ]; then
+    setv Device.ManagementServer.URL string "$ACS_URL"
+    setv Device.ManagementServer.Username string "${ACS_USERNAME:-}"
+    setv Device.ManagementServer.Password string "${ACS_PASSWORD:-}"
+    setv Device.ManagementServer.PeriodicInformInterval uint "${INFORM_INTERVAL:-60}"
+    setv Device.ManagementServer.PeriodicInformEnable bool true
+    setv Device.ManagementServer.EnableCWMP bool true
+    # The TR-069 client binds its ACS connection to erouter0, the WAN
+    # interface on cable gateways. This board's WAN is the one the WAN
+    # manager brought up.
+    dev "w=\$(sysevent get current_wan_ifname); grep -q \"<OutboundInterface>\$w<\" /usr/ccsp/tr069pa/ccsp_tr069_pa_cfg.xml || { sed -i \"s#<OutboundInterface>[^<]*</OutboundInterface>#<OutboundInterface>\$w</OutboundInterface>#\" /usr/ccsp/tr069pa/ccsp_tr069_pa_cfg.xml && systemctl restart CcspTr069PaSsp; }" 60 >/dev/null
+    log "CWMP pointed at $ACS_URL"
+else
+    setv Device.ManagementServer.EnableCWMP bool false
+fi
+
+if [ -n "${USP_BROKER:-}" ]; then
+    EID="${USP_ENDPOINT_ID:-os::$OUI-$SERIAL}"
+    CONTROLLER="${USP_CONTROLLER_ID:-self::controller}"
+    # obuspa reads its reset file only into an empty database, so the
+    # shipped one (a STOMP example) is replaced and the database
+    # dropped. The Broker's two Unix domain sockets, where USP Services
+    # register, are carried over from it.
+    rdkctl put /etc/usp-pa/usp_factory_reset.conf <<EOF
+Device.MQTT.Client.1.Alias "controller"
+Device.MQTT.Client.1.Enable "true"
+Device.MQTT.Client.1.BrokerAddress "$USP_BROKER"
+Device.MQTT.Client.1.BrokerPort "${USP_BROKER_PORT:-1883}"
+Device.MQTT.Client.1.ProtocolVersion "${USP_MQTT_VERSION:-3.1.1}"
+Device.MQTT.Client.1.TransportProtocol "TCP/IP"
+Device.MQTT.Client.1.ClientID ""
+Device.MQTT.Client.1.KeepAliveTime "60"
+Device.MQTT.Client.1.Username "${USP_MQTT_USERNAME:-$EID}"
+Device.MQTT.Client.1.Password "${USP_MQTT_PASSWORD:-}"
+Device.LocalAgent.EndpointID "$EID"
+Device.LocalAgent.MTP.1.Alias "controller"
+Device.LocalAgent.MTP.1.Enable "true"
+Device.LocalAgent.MTP.1.Protocol "MQTT"
+Device.LocalAgent.MTP.1.MQTT.Reference "Device.MQTT.Client.1"
+Device.LocalAgent.MTP.1.MQTT.ResponseTopicConfigured "usp/v1/agent/$EID"
+Device.LocalAgent.Controller.1.Alias "controller"
+Device.LocalAgent.Controller.1.Enable "true"
+Device.LocalAgent.Controller.1.EndpointID "$CONTROLLER"
+Device.LocalAgent.Controller.1.AssignedRole "Device.LocalAgent.ControllerTrust.Role.1"
+Device.LocalAgent.Controller.1.PeriodicNotifInterval "600"
+Device.LocalAgent.Controller.1.MTP.1.Alias "controller"
+Device.LocalAgent.Controller.1.MTP.1.Enable "true"
+Device.LocalAgent.Controller.1.MTP.1.Protocol "MQTT"
+Device.LocalAgent.Controller.1.MTP.1.MQTT.Reference "Device.MQTT.Client.1"
+Device.LocalAgent.Controller.1.MTP.1.MQTT.Topic "usp/v1/controller/$EID"
+Device.LocalAgent.Controller.1.BootParameter.1.Enable "true"
+Device.LocalAgent.Controller.1.BootParameter.1.ParameterName "Device.LocalAgent.EndpointID"
+Device.LocalAgent.Subscription.1.Alias "boot"
+Device.LocalAgent.Subscription.1.Enable "true"
+Device.LocalAgent.Subscription.1.ID "default-boot-event"
+Device.LocalAgent.Subscription.1.Recipient "Device.LocalAgent.Controller.1"
+Device.LocalAgent.Subscription.1.NotifType "Event"
+Device.LocalAgent.Subscription.1.ReferenceList "Device.Boot!"
+Device.LocalAgent.Subscription.1.NotifRetry "true"
+Device.LocalAgent.Subscription.1.Persistent "true"
+Device.UnixDomainSockets.UnixDomainSocket.1.Alias "cpe-1"
+Device.UnixDomainSockets.UnixDomainSocket.1.Mode "Listen"
+Device.UnixDomainSockets.UnixDomainSocket.1.Path "/var/run/usp/broker_controller_path"
+Device.UnixDomainSockets.UnixDomainSocket.2.Alias "cpe-2"
+Device.UnixDomainSockets.UnixDomainSocket.2.Mode "Listen"
+Device.UnixDomainSockets.UnixDomainSocket.2.Path "/var/run/usp/broker_agent_path"
+Device.LocalAgent.MTP.2.Alias "uds"
+Device.LocalAgent.MTP.2.Enable "true"
+Device.LocalAgent.MTP.2.Protocol "UDS"
+Device.LocalAgent.MTP.2.UDS.UnixDomainSocketRef "Device.UnixDomainSockets.UnixDomainSocket.2"
+EOF
+    dev "systemctl stop usp-pa; rm -f /nvram/usp-pa.db; systemctl start usp-pa" 60 >/dev/null
+    log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
+    # A fresh database has none of the Controller's subscriptions, and a
+    # Controller sets them up when an agent onboards, so the agent says
+    # so once the broker has accepted it. Sent twice, as on the prplOS
+    # harness: a first one sent as the connection comes up can be lost,
+    # and a second for a device the Controller knows changes nothing.
+    for _ in $(seq 1 60); do
+        if dev "obuspa -c get Device.MQTT.Client.1.Status" 20 2>/dev/null | grep -q "=> Connected"; then
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            sleep 20
+            dev "obuspa -c operate 'Device.LocalAgent.Controller.1.SendOnBoardRequest()'" 30 >/dev/null
+            log "OnBoardRequest sent"
+            break
+        fi
+        sleep 5
+    done
+fi
+
+log "ready"
+wait $QEMU
