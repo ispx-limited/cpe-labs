@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.1](https://github.com/ispx-limited/cpe-labs/compare/v0.16.0...v0.16.1) (2026-12-11)
+
+
+### Fixed
+
+* **harness:** an OpenWrt app gets the settings its install passed ([#103](https://github.com/ispx-limited/cpe-labs/issues/103)) ([775db64](https://github.com/ispx-limited/cpe-labs/commit/775db6440d085931d49358df4c49bc8d1052225c))
+
 ## [0.16.0](https://github.com/ispx-limited/cpe-labs/compare/v0.15.0...v0.16.0) (2026-12-10)
 
 
