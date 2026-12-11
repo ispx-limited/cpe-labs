@@ -1,13 +1,27 @@
 --- a/files/etc/swmodd/run.sh
 +++ b/files/etc/swmodd/run.sh
-@@ -196,10 +196,28 @@
+@@ -133,7 +133,11 @@
+ 	cd "${BUNDLE}/${NAME}"
+ 	if cat config.json |jsonfilter -e '@.linux.namespaces[@.type="network"].path' |grep -q ${NAME}; then
+ 		# If netns already configured and no additional permission bit assigned, exit from here
+-		if [ -z "${PERM}" ]; then
++		# Unless there are environment variables to add: the pull has
++		# already configured the netns by the time an install passes
++		# them, so returning here dropped every EnvVariable of a first
++		# install. Changed by the cpe-labs harness.
++		if [ -z "${PERM}" ] && [ -z "${ENVLIST}" ]; then
+ 			exit 0;
+ 		fi
+ 	fi
+@@ -196,10 +200,29 @@
  		json_select ..
  	fi
  
 +	# The USP Broker's sockets, so an app can register its data model
 +	# as a USP Service. Added by the cpe-labs harness: swmodd has no
-+	# install argument for a host mount.
-+	if [ -d /var/run/usp ]; then
++	# install argument for a host mount. Once only: this function runs
++	# again when an install carries environment variables.
++	if [ -d /var/run/usp ] && ! jsonfilter -i config_orig.json -e '@.mounts[@.destination="/run/usp"].destination' | grep -q usp; then
 +		json_select mounts
 +		json_add_object ""
 +		json_add_string destination "/run/usp"
@@ -29,7 +43,7 @@
  	json_dump >config.json
  
  	nginx_hack
-@@ -234,6 +252,12 @@
+@@ -234,6 +257,12 @@
  		INSPECT_OPT="--creds ${LOGIN}"
  	fi
  
@@ -42,7 +56,7 @@
  	if ! skopeo --command-timeout ${TIMEOUT:-10}m copy ${OPTS} ${REGURL} oci:${NAME}_tmp:latest >/dev/null 2>&1; then
  		log "Failed to download image: $?"
  		cd -
-@@ -284,7 +308,8 @@
+@@ -284,7 +313,8 @@
  PERM=""
  ENVLIST=""
  

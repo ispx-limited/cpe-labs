@@ -84,10 +84,13 @@ Device.SoftwareModules.InstallDU(
 
 swmodd pulls the image with skopeo, so the registry rules are skopeo's:
 HTTPS, with `REGISTRY_INSECURE=1` for a self-signed certificate, and a
-`linux/amd64` image. Each container gets the USP Broker's sockets at
-`/run/usp`, so an app that registers its data model as a
-[USP Service](usp-services.md) needs no install argument for it, unlike
-on prplOS.
+`linux/amd64` image. Settings reach an app as `EnvVariable.{i}.Key`
+and `EnvVariable.{i}.Value`, added to the container's environment.
+A container has no `/etc/resolv.conf` unless its image carries one; its
+default gateway is the DNS forwarder. Each container gets the USP
+Broker's sockets at `/run/usp`, so an app that registers its data model
+as a [USP Service](usp-services.md) needs no install argument for it,
+unlike on prplOS.
 
 The device's state during an install:
 
@@ -109,7 +112,9 @@ breaks the harness rather than describing a gateway:
   Broker's sockets mounted at `/run/usp`; a lab registry's self-signed
   certificate is accepted when `REGISTRY_INSECURE=1`; and the registry
   login is kept out of the system log, where the runner otherwise
-  writes it with each install.
+  writes it with each install. It also applies an install's
+  `EnvVariable`: at the pinned commit the runner returns before adding
+  them on a first install, so the app starts without its settings.
 - **swmodd's uninstall**, by a source patch: at the pinned commit it
   reads the deployment unit's UUID and status after freeing the
   configuration context that holds them, so its "Installed" check reads
