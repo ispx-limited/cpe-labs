@@ -220,9 +220,9 @@ if [ "${HOME_DEVICE:-}" = "1" ]; then
     # Device.Hosts.Host and the DHCPv4 server's Client.Option table)
     # come from what it sends. The default is an Android phone: Android
     # names itself and sends android-dhcp-<version> as its vendor class.
-    VENDOR=()
-    [ -n "${HOME_VENDOR_CLASS-android-dhcp-14}" ] && VENDOR=(-V "${HOME_VENDOR_CLASS-android-dhcp-14}")
-    udhcpc -i lantap -x "hostname:${HOME_NAME:-Pixel-8}" "${VENDOR[@]}" -s /usr/local/lib/prplos/home-lease -b -t 30 -T 3 -A 5 -p /run/prplos/udhcpc.pid >/dev/null 2>&1
+    # -V is always given: without it udhcpc sends its own "udhcp x.y",
+    # and an empty value is how udhcpc is told to send none.
+    udhcpc -i lantap -x "hostname:${HOME_NAME:-Pixel-8}" -V "${HOME_VENDOR_CLASS-android-dhcp-14}" -s /usr/local/lib/prplos/home-lease -b -t 30 -T 3 -A 5 -p /run/prplos/udhcpc.pid >/dev/null 2>&1
     for _ in $(seq 1 60); do
         addr=$(ip -4 -o addr show dev lantap | awk '{print $4}')
         [ -n "$addr" ] && break
