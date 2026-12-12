@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/ispx-limited/cpe-labs/compare/v0.16.1...v0.17.0) (2026-12-12)
+
+
+### Added
+
+* **harness:** a device in the home on the prplOS gateway's LAN, to test what apps do to it ([#106](https://github.com/ispx-limited/cpe-labs/issues/106)) ([68cdfaf](https://github.com/ispx-limited/cpe-labs/commit/68cdfaf2adee7324940e77881fdd6372efc57266))
+
 ## [0.16.1](https://github.com/ispx-limited/cpe-labs/compare/v0.16.0...v0.16.1) (2026-12-11)
 
 
