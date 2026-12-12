@@ -5,6 +5,7 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         qemu-system-x86 qemu-utils gdisk parted iproute2 python3 ca-certificates curl \
+        udhcpc iputils-ping \
     && rm -rf /var/lib/apt/lists/*
 
 # Pinned by version and digest: a moving release would change the
@@ -16,8 +17,9 @@ RUN mkdir -p /opt/prplos && \
       "https://gitlab.com/api/v4/projects/20776235/packages/generic/x86-64/${PRPLOS_VERSION}/prplos-x86-64-generic-squashfs-combined-efi.img" && \
     echo "${PRPLOS_SHA256}  /opt/prplos/prplos.img" | sha256sum -c -
 
-COPY prplctl start.sh /usr/local/bin/
-RUN chmod +x /usr/local/bin/prplctl /usr/local/bin/start.sh
+COPY prplctl start.sh home /usr/local/bin/
+COPY home-lease /usr/local/lib/prplos/home-lease
+RUN chmod +x /usr/local/bin/prplctl /usr/local/bin/start.sh /usr/local/bin/home /usr/local/lib/prplos/home-lease
 
 VOLUME /var/lib/prplos
 ENTRYPOINT ["/usr/local/bin/start.sh"]

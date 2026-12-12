@@ -61,6 +61,10 @@ would; a fresh volume is a factory-new device.
 | `REGISTRY_INSECURE` | `1` stops the device verifying registry TLS certificates, for a lab registry with a self-signed one | unset |
 | `DISK_SIZE` | Size of the device's disk, which bounds how many images it can hold | 4G |
 | `CPUS` / `MEMORY` | vCPUs and MiB of RAM | 2 / 2048 |
+| `HOME_DEVICE` | `1` puts a device on the gateway's LAN: see [A device in the home](#a-device-in-the-home). Needs `--cap-add NET_ADMIN --device /dev/net/tun` | unset |
+| `HOME_MAC` | The home device's MAC address | `02:00:00:00:00:10` |
+| `HOME_NAME` | The host name it sends in DHCP | `Pixel-8` |
+| `HOME_VENDOR_CLASS` | The vendor class it sends in DHCP; empty sends none | `android-dhcp-14` |
 
 Both protocols can be on at once; the device then has a TR-069 session
 and a USP agent over one data model, as a dual-stack gateway would.
@@ -137,6 +141,52 @@ docker run -d --name prplos --network lab --device /dev/kvm \
 
 Then install `docker://registry.lab/probe:1.0.0` through your ACS.
 
+## A device in the home
+
+Without it, the gateway's LAN port is QEMU user networking and nothing
+on it behaves like a device in a home. With `HOME_DEVICE=1` the LAN port
+is a real Ethernet segment with one device on it, which takes a lease
+from the gateway's DHCP server the way a phone does. Anything run with
+`home` is that device: its traffic goes out of the LAN port and is
+routed, filtered and translated by the firmware.
+
+```bash
+docker run -d --name prplos --device /dev/kvm \
+  --cap-add NET_ADMIN --device /dev/net/tun \
+  -e HOME_DEVICE=1 prplos-harness
+
+docker exec prplos home curl -s http://example.com/
+docker exec prplos home ping -c 3 192.168.1.1
+```
+
+`docker logs prplos` shows `home device ... has 192.168.1.2/24 from the
+gateway` once it has a lease. The gateway records it as any device:
+`Device.Hosts.Host` gets its MAC, its address and the host name it sent.
+
+It is what to test against when an app's effect is on the home rather
+than in the data model: an access rule that should block the device, a
+page the home should reach, a filter on its DNS. On prplOS 5.2.1:
+
+- A `Device.Hosts.AccessControl` row with `AccessPolicy` `Deny` blocks
+  the device from the internet at once, as a firewall rule on its MAC,
+  and leaves it the gateway. Under `Deny` a schedule is ignored, as
+  TR-181 says.
+- Under `Allow`, each `Schedule` row is a time the device may be online,
+  and outside every row it is blocked.
+- An app installed with `NetworkConfig` `AccessInterfaces` `Lan` is
+  reachable from the device at its container address. Adding
+  `PortForwarding` (`Interface`, `ExternalPort`, `InternalPort`,
+  `Protocol`) to `NetworkConfig` also makes it reachable at the gateway's
+  own LAN address, which is the one to give people.
+
+The device is a user of the harness container, not a namespace of its
+own, which keeps the privileges it needs to `NET_ADMIN`: `home` runs a
+command as that user, and that user's traffic alone is routed out of
+the LAN port. Names are looked up by the harness container's resolver,
+so lab services resolve by name; the DNS servers the gateway handed out
+are in `/run/prplos/home-resolv.conf`. It is one wired device: no Wi-Fi,
+and nothing is announced over mDNS.
+
 ## The console
 
 `prplctl` runs a command on the device's console from outside it, which
@@ -207,6 +257,8 @@ a gateway:
   QEMU's user-mode NAT, so a TR-069 ACS reaches it on the periodic
   inform only. USP is unaffected, since the agent holds its own broker
   connection.
+- **One device in the home at most**, wired, and only with
+  `HOME_DEVICE=1`. Without it the LAN has no device on it.
 - **Not a hardware test.** The firmware is real; the silicon is not.
   Vendor Wi-Fi drivers, offloads and anything a chipset SDK provides
   are absent, so an app that reads them needs a stand-in here and a
