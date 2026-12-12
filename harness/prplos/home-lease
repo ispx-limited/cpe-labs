@@ -1,0 +1,23 @@
+#!/bin/sh
+# udhcpc's script for the home device (HOME_DEVICE=1). The lease goes on
+# the tap and the gateway's routes into table 100, which only the home
+# device's user is routed by, so the container keeps its own default
+# route. The gateway's DNS servers go where `home` reads them.
+case "$1" in
+    deconfig)
+        ip -4 addr flush dev "$interface"
+        ip route flush table 100 2>/dev/null
+        ;;
+    bound|renew)
+        ip -4 addr flush dev "$interface"
+        ip addr add "$ip/${mask:-24}" dev "$interface"
+        ip route flush table 100 2>/dev/null
+        ip route add "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_interface(sys.argv[1]).network)' "$ip/${mask:-24}")" dev "$interface" src "$ip" table 100
+        for r in $router; do
+            ip route add default via "$r" dev "$interface" src "$ip" table 100
+            break
+        done
+        : > /run/prplos/home-resolv.conf
+        for d in $dns; do echo "nameserver $d" >> /run/prplos/home-resolv.conf; done
+        ;;
+esac

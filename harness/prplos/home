@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs a command as the device on the gateway's LAN (HOME_DEVICE=1). Its
+# traffic goes through the gateway as a phone's would:
+#
+#   docker exec prplos home curl -s http://example.com/
+#   docker exec prplos home ping -c 3 192.168.1.1
+#
+# Names are looked up by this container's resolver, so lab services
+# resolve by name. The DNS servers the gateway handed out are in
+# /run/prplos/home-resolv.conf.
+exec setpriv --reuid=1000 --regid=1000 --clear-groups env HOME=/tmp "$@"

@@ -4,6 +4,8 @@
 # installer would on a bench unit.
 set -euo pipefail
 
+HOME_UID=1000
+
 STATE=/var/lib/prplos
 RUN=/run/prplos
 LOG=/var/log/prplos
@@ -43,13 +45,42 @@ fi
 # eth0 is the LAN and eth1 the WAN on the x86 image. The WAN reaches
 # the container's own network through QEMU user networking, so the ACS
 # and broker are addressed exactly as from any other container.
+#
+# The LAN is QEMU user networking too, unless HOME_DEVICE=1: then it is
+# a real Ethernet segment with one device on it, a network namespace in
+# this container that takes a lease from the gateway like a phone would.
+# That needs NET_ADMIN and /dev/net/tun, given to this container.
+#
+# The LAN is QEMU user networking too, unless HOME_DEVICE=1: then it is
+# a real Ethernet segment, a tap in this container, with one device on
+# it that takes a lease from the gateway the way a phone does. Anything
+# run with `home` is that device: its traffic leaves by the tap, through
+# the gateway's LAN port, and is routed, filtered and translated by the
+# firmware like any device in the home. Only NET_ADMIN and /dev/net/tun
+# are needed, given to this container.
+LAN_NETDEV=(-netdev user,id=lan,net=10.0.2.0/24)
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    if [ ! -c /dev/net/tun ] || ! ip tuntap add dev lantap mode tap 2>/dev/null; then
+        log "HOME_DEVICE=1 needs --cap-add NET_ADMIN --device /dev/net/tun"
+        exit 1
+    fi
+    HOME_MAC="${HOME_MAC:-02:00:00:00:00:10}"
+    ip link set lantap address "$HOME_MAC"
+    ip link set lantap up
+    # The device is a user of this container, not a namespace: whatever
+    # that user sends is routed by table 100, out of the tap. Root and
+    # QEMU keep the container's own routes.
+    ip rule add uidrange "$HOME_UID-$HOME_UID" lookup 100 priority 100
+    ip rule add uidrange "$HOME_UID-$HOME_UID" unreachable priority 101
+    LAN_NETDEV=(-netdev tap,id=lan,ifname=lantap,script=no,downscript=no)
+fi
 qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
     -display none -monitor none -nodefaults \
     -chardev "socket,id=con,path=$PRPLOS_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
     -serial chardev:con \
     "${SMBIOS[@]}" \
     -drive "file=$DISK,id=d0,if=none,format=raw" -device ide-hd,drive=d0,bus=ide.0 \
-    -netdev user,id=lan,net=10.0.2.0/24 -device "e1000,netdev=lan,mac=$LAN_MAC" \
+    "${LAN_NETDEV[@]}" -device "e1000,netdev=lan,mac=$LAN_MAC" \
     -netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10 -device "e1000,netdev=wan,mac=$WAN_MAC" &
 QEMU=$!
 trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
@@ -181,6 +212,27 @@ EOF
         fi
         sleep 5
     done
+fi
+
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    # Renewed for as long as the container runs, as a real device would.
+    # The DHCP options a gateway records about a device (TR-181
+    # Device.Hosts.Host and the DHCPv4 server's Client.Option table)
+    # come from what it sends. The default is an Android phone: Android
+    # names itself and sends android-dhcp-<version> as its vendor class.
+    VENDOR=()
+    [ -n "${HOME_VENDOR_CLASS-android-dhcp-14}" ] && VENDOR=(-V "${HOME_VENDOR_CLASS-android-dhcp-14}")
+    udhcpc -i lantap -x "hostname:${HOME_NAME:-Pixel-8}" "${VENDOR[@]}" -s /usr/local/lib/prplos/home-lease -b -t 30 -T 3 -A 5 -p /run/prplos/udhcpc.pid >/dev/null 2>&1
+    for _ in $(seq 1 60); do
+        addr=$(ip -4 -o addr show dev lantap | awk '{print $4}')
+        [ -n "$addr" ] && break
+        sleep 2
+    done
+    if [ -n "$addr" ]; then
+        log "home device $HOME_MAC has $addr from the gateway"
+    else
+        log "home device $HOME_MAC got no lease from the gateway"
+    fi
 fi
 
 log "ready"
