@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/ispx-limited/cpe-labs/compare/v0.17.0...v0.17.1) (2026-12-12)
+
+
+### Fixed
+
+* **prplos:** an empty HOME_VENDOR_CLASS sends no vendor class ([#109](https://github.com/ispx-limited/cpe-labs/issues/109)) ([4ca36ef](https://github.com/ispx-limited/cpe-labs/commit/4ca36ef2635a1c6a3360177f61d68f37be2b77d5))
+
 ## [0.17.0](https://github.com/ispx-limited/cpe-labs/compare/v0.16.1...v0.17.0) (2026-12-12)
 
 
