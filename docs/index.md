@@ -1,4 +1,5 @@
 ---
+title: "cpe-labs docs: TR-069 and TR-369 CPE simulator"
 hide:
   - toc
 ---

@@ -1,15 +1,19 @@
 site_name: cpe-labs
-site_description: TR-069 / TR-369 CPE simulator. Real wire-format, profile-driven, multi-CPE per process.
+site_description: cpe-labs is an open source TR-069 and TR-369 CPE simulator for testing an ACS or USP controller. Real wire format, profile driven, many CPEs per process.
 site_url: https://docs.cpe-labs.ispx.co/
 copyright: Copyright &copy; ISPX LIMITED
 
 theme:
   name: shadcn
+  custom_dir: overrides
   icon: assets/images/ispx-icon.png
   topbar_sections: false
   pygments_style:
     light: shadcn-light
     dark: github-dark
+
+extra:
+  product_url: https://github.com/ispx-limited/cpe-labs
 
 plugins:
   - search
