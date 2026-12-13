@@ -80,6 +80,7 @@ is a power cycle, a fresh volume a factory-new device.
 | `USP_CONTROLLER_ID` | The Controller's endpoint id | `self::controller` |
 | `USP_MQTT_USERNAME` / `USP_MQTT_PASSWORD` | Broker credentials | the endpoint id / empty |
 | `CPUS` / `MEMORY` | vCPUs and MiB of RAM | 4 / 2048 |
+| `WAN_IFACE` / `WAN_VLAN` | Put the WAN port on a real segment, behind a BNG: see [A gateway behind a real BNG](behind-a-bng.md) | unset |
 
 The manufacturer and OUI are compiled in, not set at run time: RDK-B's
 data model reports the values in its vendor header. The build sets them
@@ -139,7 +140,9 @@ harness/rdkb/app-bundle.sh apps/oriel-home.yaml oriel-home.tar
 ```
 
 Serve it over HTTP under a dotted name: `dsm` refuses a URL whose host
-has no domain, such as a bare Docker service name. The execution
+has no domain, such as a bare Docker service name. An IP address does
+not work either: the request stays `Requested` in
+`Device.LocalAgent.Request.` and nothing is fetched. The execution
 environments are named `default`, `test` and `user`, and an install
 names one:
 
@@ -155,6 +158,16 @@ reports `Active`, and `DUStateChange!` completes the install. The app
 then registers its objects with the Broker like any USP Service (see
 [USP Services](usp-services.md)). `Uninstall()` stops a running app
 before removing it.
+
+Three things `dsm` does that an install has to allow for:
+
+- It keeps a package by its URL. Installing again from the same URL
+  uses the package it already has, not what the URL serves now, so a
+  new build needs a new URL.
+- A download that fails is still reported `Installed`, with no
+  execution unit. Check that the execution unit exists and is `Active`.
+- An execution unit is sometimes left `Idle` after an install.
+  `SetRequestedState(RequestedState=Active)` starts it.
 
 ## Authenticating with an ACS
 

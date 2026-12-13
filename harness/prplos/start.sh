@@ -42,14 +42,9 @@ if [ ! -w /dev/kvm ]; then
     ACCEL=(-accel tcg)
 fi
 
-# eth0 is the LAN and eth1 the WAN on the x86 image. The WAN reaches
-# the container's own network through QEMU user networking, so the ACS
-# and broker are addressed exactly as from any other container.
-#
-# The LAN is QEMU user networking too, unless HOME_DEVICE=1: then it is
-# a real Ethernet segment with one device on it, a network namespace in
-# this container that takes a lease from the gateway like a phone would.
-# That needs NET_ADMIN and /dev/net/tun, given to this container.
+# eth0 is the LAN and eth1 the WAN on the x86 image. By default the WAN
+# reaches the container's own network through QEMU user networking, so
+# the ACS and broker are addressed exactly as from any other container.
 #
 # The LAN is QEMU user networking too, unless HOME_DEVICE=1: then it is
 # a real Ethernet segment, a tap in this container, with one device on
@@ -74,6 +69,50 @@ if [ "${HOME_DEVICE:-}" = "1" ]; then
     ip rule add uidrange "$HOME_UID-$HOME_UID" unreachable priority 101
     LAN_NETDEV=(-netdev tap,id=lan,ifname=lantap,script=no,downscript=no)
 fi
+# The WAN is QEMU user networking unless WAN_IFACE names an interface
+# of this container: then the gateway's WAN port is put on that segment
+# by a tap and a bridge, and the gateway takes its address from whatever
+# serves it there, a BNG's DHCP for example, as a real gateway would.
+# The interface's own address is removed. WAN_VLAN tags the gateway's
+# traffic on the way out as an access node would, one VLAN (100) or a
+# stack of them (100.7, outer first), all 802.1Q. Needs NET_ADMIN and
+# /dev/net/tun, given to this container.
+WAN_NETDEV=(-netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10)
+if [ -n "${WAN_IFACE:-}" ]; then
+    # containerlab wires a node's links after the node has started.
+    for _ in $(seq 1 30); do ip link show "$WAN_IFACE" >/dev/null 2>&1 && break; sleep 1; done
+    if ! ip link show "$WAN_IFACE" >/dev/null 2>&1; then
+        log "WAN_IFACE=$WAN_IFACE is not an interface of this container"
+        exit 1
+    fi
+    if [ ! -c /dev/net/tun ] || ! ip tuntap add dev wantap mode tap 2>/dev/null; then
+        log "WAN_IFACE needs --cap-add NET_ADMIN --device /dev/net/tun"
+        exit 1
+    fi
+    ip addr flush dev "$WAN_IFACE"
+    ip link set "$WAN_IFACE" up
+    # Each tag adds 4 bytes to a full-size frame from the gateway, and a
+    # frame too big for the link is dropped without a word: small packets
+    # pass and downloads stall. The far end of the link needs the same.
+    tags=$(echo "${WAN_VLAN:-}" | tr '.' ' ' | wc -w)
+    if [ "$tags" -gt 0 ] && [ "$(cat "/sys/class/net/$WAN_IFACE/mtu")" -lt $((1500 + 4 * tags)) ]; then
+        ip link set "$WAN_IFACE" mtu $((1500 + 4 * tags)) ||
+            log "could not raise the MTU of $WAN_IFACE to $((1500 + 4 * tags)) for $tags VLAN tags"
+    fi
+    port="$WAN_IFACE"
+    for vid in ${WAN_VLAN//./ }; do
+        ip link add link "$port" name "$port.$vid" type vlan id "$vid"
+        ip link set "$port.$vid" up
+        port="$port.$vid"
+    done
+    ip link add wanbr type bridge
+    ip link set "$port" master wanbr
+    ip link set wantap master wanbr
+    ip link set wantap up
+    ip link set wanbr up
+    WAN_NETDEV=(-netdev tap,id=wan,ifname=wantap,script=no,downscript=no)
+    log "WAN on $port"
+fi
 qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
     -display none -monitor none -nodefaults \
     -chardev "socket,id=con,path=$PRPLOS_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
@@ -81,7 +120,7 @@ qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
     "${SMBIOS[@]}" \
     -drive "file=$DISK,id=d0,if=none,format=raw" -device ide-hd,drive=d0,bus=ide.0 \
     "${LAN_NETDEV[@]}" -device "e1000,netdev=lan,mac=$LAN_MAC" \
-    -netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10 -device "e1000,netdev=wan,mac=$WAN_MAC" &
+    "${WAN_NETDEV[@]}" -device "e1000,netdev=wan,mac=$WAN_MAC" &
 QEMU=$!
 trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
 

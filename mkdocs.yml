@@ -71,6 +71,7 @@ nav:
       - Emulated Gateway (prplOS): guides/prplos.md
       - Emulated Gateway (OpenWrt): guides/openwrt.md
       - Emulated Gateway (RDK-B): guides/rdkb.md
+      - A Gateway Behind a Real BNG: guides/behind-a-bng.md
       - USP Services: guides/usp-services.md
       - Docker: guides/docker.md
   - Reference:
