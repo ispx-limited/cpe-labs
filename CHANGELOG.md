@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/ispx-limited/cpe-labs/compare/v0.17.1...v0.18.0) (2026-12-13)
+
+
+### Added
+
+* **harness:** put an emulated gateway's WAN on a real segment, behind a BNG ([#112](https://github.com/ispx-limited/cpe-labs/issues/112)) ([02421a7](https://github.com/ispx-limited/cpe-labs/commit/02421a7852fe3fad7095f1fc22d8944b65353881))
+
 ## [0.17.1](https://github.com/ispx-limited/cpe-labs/compare/v0.17.0...v0.17.1) (2026-12-12)
 
 
