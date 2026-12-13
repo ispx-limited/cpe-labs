@@ -61,6 +61,7 @@ would; a fresh volume is a factory-new device.
 | `REGISTRY_INSECURE` | `1` stops the device verifying registry TLS certificates, for a lab registry with a self-signed one | unset |
 | `DISK_SIZE` | Size of the device's disk, which bounds how many images it can hold | 4G |
 | `CPUS` / `MEMORY` | vCPUs and MiB of RAM | 2 / 2048 |
+| `WAN_IFACE` / `WAN_VLAN` | Put the WAN port on a real segment, behind a BNG: see [A gateway behind a real BNG](behind-a-bng.md) | unset |
 | `HOME_DEVICE` | `1` puts a device on the gateway's LAN: see [A device in the home](#a-device-in-the-home). Needs `--cap-add NET_ADMIN --device /dev/net/tun` | unset |
 | `HOME_MAC` | The home device's MAC address | `02:00:00:00:00:10` |
 | `HOME_NAME` | The host name it sends in DHCP | `Pixel-8` |
