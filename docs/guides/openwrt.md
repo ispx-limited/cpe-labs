@@ -90,7 +90,9 @@ A container has no `/etc/resolv.conf` unless its image carries one; its
 default gateway is the DNS forwarder. Each container gets the USP
 Broker's sockets at `/run/usp`, so an app that registers its data model
 as a [USP Service](usp-services.md) needs no install argument for it,
-unlike on prplOS.
+unlike on prplOS. Each container may also open unprivileged ICMP sockets
+(`net.ipv4.ping_group_range` is set in its own network namespace), so an
+app that times round trips by ping gets ping rather than a fallback.
 
 The device's state during an install:
 
@@ -109,7 +111,8 @@ breaks the harness rather than describing a gateway:
 - **libcurl with OpenSSL.** obuspa selects curl's OpenSSL backend at
   start and aborts without it; OpenWrt builds libcurl for mbedTLS.
 - **swmodd's container runner**, by a patch: each container gets the
-  Broker's sockets mounted at `/run/usp`; a lab registry's self-signed
+  Broker's sockets mounted at `/run/usp` and unprivileged ICMP sockets
+  in its own network namespace; a lab registry's self-signed
   certificate is accepted when `REGISTRY_INSECURE=1`; and the registry
   login is kept out of the system log, where the runner otherwise
   writes it with each install. It also applies an install's
