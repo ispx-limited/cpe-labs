@@ -1,0 +1,1276 @@
+# Device.WiFi. Two radios (Radio.1 2.4 GHz, Radio.2 5 GHz), main and
+# guest SSIDs on each. No NeighboringWiFiDiagnostic, MultiAP or
+# DataElements: this firmware has none, and answers 9005 for them.
+# Eight X_ARC_COM leaves are empty strings: the unit names them but
+# never answered a value read under Device.WiFi.X_ARC_COM, so their
+# types are unknown. Stations are in stations.yaml.
+
+parameters:
+  - path: Device.WiFi.AccessPoint.1.Alias
+    value: "WLAN_2_4"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.AllowedMACAddress
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.IsolationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.MACAddressControlEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.MaxAssociatedDevices
+    type: xsd:unsignedInt
+    value: "32"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.SSIDReference
+    value: "Device.WiFi.SSID.1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.IsDefaultKey
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.1.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.MFPConfig
+    value: "Disabled"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.ModesSupported
+    value: "None,WEP-64,WEP-128,WPA-Personal,WPA2-Personal,WPA-WPA2-Personal,WPA-Enterprise,WPA2-Enterprise,WPA-WPA2-Enterprise"
+  - path: Device.WiFi.AccessPoint.1.Security.PreSharedKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.RadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.RadiusServerIPAddr
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.RadiusServerPort
+    type: xsd:unsignedInt
+    value: "1812"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.RekeyingInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.SecondaryRadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.SecondaryRadiusServerIPAddr
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.SecondaryRadiusServerPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Security.WEPKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.Status
+    value: "Up"
+  - path: Device.WiFi.AccessPoint.1.UAPSDCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.1.UAPSDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.WMMCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.1.WMMEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.WPS.ConfigMethodsEnabled
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.WPS.ConfigMethodsSupported
+    value: "PIN,PushButton"
+  - path: Device.WiFi.AccessPoint.1.WPS.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.WPS.PIN
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.1.WPS.Status
+    value: ""
+  - path: Device.WiFi.AccessPoint.1.WPS.Version
+    value: ""
+  - path: Device.WiFi.AccessPoint.2.Alias
+    value: "WLAN_5"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.AllowedMACAddress
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.IsolationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.MACAddressControlEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.MaxAssociatedDevices
+    type: xsd:unsignedInt
+    value: "32"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.SSIDReference
+    value: "Device.WiFi.SSID.2"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.IsDefaultKey
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.2.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.MFPConfig
+    value: "Disabled"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.ModesSupported
+    value: "None,WEP-64,WEP-128,WPA-Personal,WPA2-Personal,WPA-WPA2-Personal,WPA-Enterprise,WPA2-Enterprise,WPA-WPA2-Enterprise"
+  - path: Device.WiFi.AccessPoint.2.Security.PreSharedKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.RadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.RadiusServerIPAddr
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.RadiusServerPort
+    type: xsd:unsignedInt
+    value: "1812"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.RekeyingInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.SecondaryRadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.SecondaryRadiusServerIPAddr
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.SecondaryRadiusServerPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Security.WEPKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.Status
+    value: "Up"
+  - path: Device.WiFi.AccessPoint.2.UAPSDCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.2.UAPSDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.WMMCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.2.WMMEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.WPS.ConfigMethodsEnabled
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.WPS.ConfigMethodsSupported
+    value: "PIN,PushButton"
+  - path: Device.WiFi.AccessPoint.2.WPS.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.WPS.PIN
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.2.WPS.Status
+    value: ""
+  - path: Device.WiFi.AccessPoint.2.WPS.Version
+    value: ""
+  - path: Device.WiFi.AccessPoint.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.AllowedMACAddress
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.IsolationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.MACAddressControlEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.MaxAssociatedDevices
+    type: xsd:unsignedInt
+    value: "32"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.SSIDReference
+    value: "Device.WiFi.SSID.3"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.IsDefaultKey
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.3.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.MFPConfig
+    value: "Disabled"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.ModesSupported
+    value: "None,WEP-64,WEP-128,WPA-Personal,WPA2-Personal,WPA-WPA2-Personal,WPA-Enterprise,WPA2-Enterprise,WPA-WPA2-Enterprise"
+  - path: Device.WiFi.AccessPoint.3.Security.PreSharedKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.RadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.RadiusServerIPAddr
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.RadiusServerPort
+    type: xsd:unsignedInt
+    value: "1812"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.RekeyingInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.SecondaryRadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.SecondaryRadiusServerIPAddr
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.SecondaryRadiusServerPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Security.WEPKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.Status
+    value: "Down"
+  - path: Device.WiFi.AccessPoint.3.UAPSDCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.3.UAPSDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.WMMCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.3.WMMEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.WPS.ConfigMethodsEnabled
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.WPS.ConfigMethodsSupported
+    value: "PIN,PushButton"
+  - path: Device.WiFi.AccessPoint.3.WPS.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.WPS.PIN
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.3.WPS.Status
+    value: ""
+  - path: Device.WiFi.AccessPoint.3.WPS.Version
+    value: ""
+  - path: Device.WiFi.AccessPoint.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.AllowedMACAddress
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.IsolationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.MACAddressControlEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.MaxAssociatedDevices
+    type: xsd:unsignedInt
+    value: "32"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.SSIDReference
+    value: "Device.WiFi.SSID.4"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.IsDefaultKey
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.4.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.MFPConfig
+    value: "Disabled"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.ModesSupported
+    value: "None,WEP-64,WEP-128,WPA-Personal,WPA2-Personal,WPA-WPA2-Personal,WPA-Enterprise,WPA2-Enterprise,WPA-WPA2-Enterprise"
+  - path: Device.WiFi.AccessPoint.4.Security.PreSharedKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.RadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.RadiusServerIPAddr
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.RadiusServerPort
+    type: xsd:unsignedInt
+    value: "1812"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.RekeyingInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.SecondaryRadiusSecret
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.SecondaryRadiusServerIPAddr
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.SecondaryRadiusServerPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Security.WEPKey
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.Status
+    value: "Down"
+  - path: Device.WiFi.AccessPoint.4.UAPSDCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.4.UAPSDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.WMMCapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.AccessPoint.4.WMMEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.WPS.ConfigMethodsEnabled
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.WPS.ConfigMethodsSupported
+    value: "PIN,PushButton"
+  - path: Device.WiFi.AccessPoint.4.WPS.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.WPS.PIN
+    value: ""
+    writable: true
+  - path: Device.WiFi.AccessPoint.4.WPS.Status
+    value: ""
+  - path: Device.WiFi.AccessPoint.4.WPS.Version
+    value: ""
+  - path: Device.WiFi.AccessPointNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.WiFi.EndPointNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Alias
+    value: "WLAN_2_4"
+    writable: true
+  - path: Device.WiFi.Radio.1.AutoChannelEnable
+    type: xsd:boolean
+    value: "true"
+    writable: true
+  - path: Device.WiFi.Radio.1.AutoChannelRefreshPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.AutoChannelSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.WiFi.Radio.1.BasicDataTransmitRates
+    value: "1,2,5.5"
+    writable: true
+  - path: Device.WiFi.Radio.1.BeaconPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.CCAReport
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.WiFi.Radio.1.CCARequest
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.1.Channel
+    type: xsd:unsignedInt
+    value: "11"
+    writable: true
+  - path: Device.WiFi.Radio.1.ChannelsInUse
+    value: "11"
+  - path: Device.WiFi.Radio.1.CurrentOperatingChannelBandwidth
+    value: "20MHz"
+  - path: Device.WiFi.Radio.1.DTIMPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.Enable
+    type: xsd:boolean
+    value: "true"
+    writable: true
+  - path: Device.WiFi.Radio.1.ExtensionChannel
+    value: "Auto"
+    writable: true
+  - path: Device.WiFi.Radio.1.FragmentationThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.GuardInterval
+    value: "Auto"
+    writable: true
+  - path: Device.WiFi.Radio.1.IEEE80211hEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.IEEE80211hSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.Radio.1.InitialChannelEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.LongRetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.1.MCS
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.MaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Name
+    value: "wl1"
+  - path: Device.WiFi.Radio.1.OperatingChannelBandwidth
+    value: "Auto"
+    writable: true
+  - path: Device.WiFi.Radio.1.OperatingFrequencyBand
+    value: "2.4GHz"
+    writable: true
+  - path: Device.WiFi.Radio.1.OperatingStandards
+    value: "b,g,n"
+    writable: true
+  - path: Device.WiFi.Radio.1.OperationalDataTransmitRates
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.1.PacketAggregationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.PossibleChannels
+    value: "1-13"
+  - path: Device.WiFi.Radio.1.PreambleType
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.1.RPIHistogramReport
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.WiFi.Radio.1.RPIHistogramRequest
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.1.RTSThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.RegulatoryDomain
+    value: "NL"
+    writable: true
+  - path: Device.WiFi.Radio.1.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.1.Stats.BytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.BytesSent
+    type: xsd:unsignedInt
+    value: "13834"
+  - path: Device.WiFi.Radio.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "7"
+  - path: Device.WiFi.Radio.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.FCSErrorCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.InvalidMACCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.Noise
+    type: xsd:int
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.PLCPErrorCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.PacketsOtherReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.Radio.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "105"
+  - path: Device.WiFi.Radio.1.Status
+    value: "Up"
+  - path: Device.WiFi.Radio.1.SupportedDataTransmitRates
+    value: ""
+  - path: Device.WiFi.Radio.1.SupportedFrequencyBands
+    value: "2.4GHz"
+  - path: Device.WiFi.Radio.1.SupportedStandards
+    value: "b,g,n"
+  - path: Device.WiFi.Radio.1.TransmitPower
+    type: xsd:int
+    value: "100"
+    writable: true
+  - path: Device.WiFi.Radio.1.TransmitPowerSupported
+    value: "1-100"
+  - path: Device.WiFi.Radio.1.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.Radio.2.Alias
+    value: "WLAN_5"
+    writable: true
+  - path: Device.WiFi.Radio.2.AutoChannelEnable
+    type: xsd:boolean
+    value: "true"
+    writable: true
+  - path: Device.WiFi.Radio.2.AutoChannelRefreshPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.AutoChannelSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.WiFi.Radio.2.BasicDataTransmitRates
+    value: "1,2,5.5"
+    writable: true
+  - path: Device.WiFi.Radio.2.BeaconPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.CCAReport
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.WiFi.Radio.2.CCARequest
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.2.Channel
+    type: xsd:unsignedInt
+    value: "149"
+    writable: true
+  - path: Device.WiFi.Radio.2.ChannelsInUse
+    value: "149"
+  - path: Device.WiFi.Radio.2.CurrentOperatingChannelBandwidth
+    value: "80MHz"
+  - path: Device.WiFi.Radio.2.DTIMPeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.Enable
+    type: xsd:boolean
+    value: "true"
+    writable: true
+  - path: Device.WiFi.Radio.2.ExtensionChannel
+    value: "Auto"
+    writable: true
+  - path: Device.WiFi.Radio.2.FragmentationThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.GuardInterval
+    value: "Auto"
+    writable: true
+  - path: Device.WiFi.Radio.2.IEEE80211hEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.IEEE80211hSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.Radio.2.InitialChannelEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.LongRetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.2.MCS
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.MaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Name
+    value: "wl0"
+  - path: Device.WiFi.Radio.2.OperatingChannelBandwidth
+    value: "80MHz"
+    writable: true
+  - path: Device.WiFi.Radio.2.OperatingFrequencyBand
+    value: "5GHz"
+    writable: true
+  - path: Device.WiFi.Radio.2.OperatingStandards
+    value: "ac,n"
+    writable: true
+  - path: Device.WiFi.Radio.2.OperationalDataTransmitRates
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.2.PacketAggregationEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.PossibleChannels
+    value: "36,40,44,48,52,56,60,64,100,104,108,112,116,132,136,140,144"
+  - path: Device.WiFi.Radio.2.PreambleType
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.2.RPIHistogramReport
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.WiFi.Radio.2.RPIHistogramRequest
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.WiFi.Radio.2.RTSThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.RegulatoryDomain
+    value: "NL"
+    writable: true
+  - path: Device.WiFi.Radio.2.RetryLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.WiFi.Radio.2.Stats.BytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.BytesSent
+    type: xsd:unsignedInt
+    value: "10093"
+  - path: Device.WiFi.Radio.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "8"
+  - path: Device.WiFi.Radio.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.FCSErrorCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.InvalidMACCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.Noise
+    type: xsd:int
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.PLCPErrorCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.PacketsOtherReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.Radio.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "71"
+  - path: Device.WiFi.Radio.2.Status
+    value: "Up"
+  - path: Device.WiFi.Radio.2.SupportedDataTransmitRates
+    value: ""
+  - path: Device.WiFi.Radio.2.SupportedFrequencyBands
+    value: "5GHz"
+  - path: Device.WiFi.Radio.2.SupportedStandards
+    value: "a,n,ac"
+  - path: Device.WiFi.Radio.2.TransmitPower
+    type: xsd:int
+    value: "100"
+    writable: true
+  - path: Device.WiFi.Radio.2.TransmitPowerSupported
+    value: "1-100"
+  - path: Device.WiFi.Radio.2.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.WiFi.RadioNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.WiFi.SSID.1.Alias
+    value: "WLAN_2_4"
+    writable: true
+  - path: Device.WiFi.SSID.1.BSSID
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.WiFi.SSID.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.LowerLayers
+    value: "Device.WiFi.Radio.1"
+    writable: true
+  - path: Device.WiFi.SSID.1.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.WiFi.SSID.1.Name
+    value: "wl1"
+  - path: Device.WiFi.SSID.1.SSID
+    value: "HOME-{cpe:ALNUM:6}"
+    writable: true
+  - path: Device.WiFi.SSID.1.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.1.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.SSID.1.Security.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.1.Stats.ACKFailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.AggregatedPacketCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "12592"
+  - path: Device.WiFi.SSID.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "7"
+  - path: Device.WiFi.SSID.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.FailedRetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.MultipleRetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "96"
+  - path: Device.WiFi.SSID.1.Stats.RetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.RetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.1.Status
+    value: "Up"
+  - path: Device.WiFi.SSID.2.Alias
+    value: "WLAN_5"
+    writable: true
+  - path: Device.WiFi.SSID.2.BSSID
+    value: "F0:86:20:{cpe:mac:2}:C0"
+  - path: Device.WiFi.SSID.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.LowerLayers
+    value: "Device.WiFi.Radio.2"
+    writable: true
+  - path: Device.WiFi.SSID.2.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:C0"
+  - path: Device.WiFi.SSID.2.Name
+    value: "wl0"
+  - path: Device.WiFi.SSID.2.SSID
+    value: "HOME-{cpe:ALNUM:6}"
+    writable: true
+  - path: Device.WiFi.SSID.2.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.2.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.SSID.2.Security.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.2.Stats.ACKFailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.AggregatedPacketCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "9184"
+  - path: Device.WiFi.SSID.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "8"
+  - path: Device.WiFi.SSID.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.FailedRetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.MultipleRetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "65"
+  - path: Device.WiFi.SSID.2.Stats.RetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.RetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.2.Status
+    value: "Up"
+  - path: Device.WiFi.SSID.3.Alias
+    value: "WLAN_Guest"
+    writable: true
+  - path: Device.WiFi.SSID.3.BSSID
+    value: "72:86:20:{cpe:mac:2}:BC"
+  - path: Device.WiFi.SSID.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.SSID.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.3.MACAddress
+    value: "72:86:20:{cpe:mac:2}:BC"
+  - path: Device.WiFi.SSID.3.Name
+    value: "wl1.1"
+  - path: Device.WiFi.SSID.3.SSID
+    value: "GUEST_HOME-{cpe:ALNUM:6}"
+    writable: true
+  - path: Device.WiFi.SSID.3.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.3.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.SSID.3.Security.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.3.Stats.ACKFailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.AggregatedPacketCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.FailedRetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.MultipleRetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.RetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.RetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.3.Status
+    value: "Down"
+  - path: Device.WiFi.SSID.4.Alias
+    value: "WLAN_5_Guest"
+    writable: true
+  - path: Device.WiFi.SSID.4.BSSID
+    value: "62:86:20:{cpe:mac:2}:C1"
+  - path: Device.WiFi.SSID.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.SSID.4.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.4.MACAddress
+    value: "62:86:20:{cpe:mac:2}:C1"
+  - path: Device.WiFi.SSID.4.Name
+    value: "wl0.1"
+  - path: Device.WiFi.SSID.4.SSID
+    value: "GUEST_HOME-{cpe:ALNUM:6}"
+    writable: true
+  - path: Device.WiFi.SSID.4.Security.KeyPassphrase
+    value: ""
+    writable: true
+  - path: Device.WiFi.SSID.4.Security.ModeEnabled
+    value: "WPA2-Personal"
+    writable: true
+  - path: Device.WiFi.SSID.4.Security.SSIDAdvertisementEnabled
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.WiFi.SSID.4.Stats.ACKFailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.AggregatedPacketCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.FailedRetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.MultipleRetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.RetransCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.RetryCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.WiFi.SSID.4.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.SSID.4.Status
+    value: "Down"
+  - path: Device.WiFi.SSIDNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.WiFi.X_ARC_COM.AutoChannelSelection.OnlyBoot
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.AutoChannelSelection.ScanInterval
+    type: xsd:unsignedInt
+    value: "3600"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.EnableASSIACloudCheck
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.EnableGuestIntranet
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.EnableMUMIMO
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.EnableTOAD
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.OWLBoosterNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.X_ARC_COM.SteeringLog
+    value: ""
+  - path: Device.WiFi.X_ARC_COM.WPSData
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WPSPairingAuth
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WPSSmartHome
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WPSVideo
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WiFi5GUNIIOne
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WiFiFactoryReset.Reset
+    value: ""
+    writable: true
+  - path: Device.WiFi.X_ARC_COM.WiFiPowerLevel
+    value: ""
+    writable: true

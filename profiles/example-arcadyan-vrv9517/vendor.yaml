@@ -1,0 +1,134 @@
+# Vendor subtrees: Device.X_ARC_COM (Arcadyan) and Device.X_00264D.
+
+parameters:
+  - path: Device.X_00264D.DebugTrace.CWMP.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.CWMP.Log
+    value: ""
+  - path: Device.X_00264D.DebugTrace.CWMP.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.CallLog.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.CallLog.Incomingcalls
+    value: ""
+  - path: Device.X_00264D.DebugTrace.CallLog.Outgoingcalls
+    value: ""
+  - path: Device.X_00264D.DebugTrace.Console.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.Console.Log
+    value: ""
+  - path: Device.X_00264D.DebugTrace.Console.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.DHCP.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.DHCP.Log
+    value: ""
+  - path: Device.X_00264D.DebugTrace.DHCP.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.DNS.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.DNS.Log
+    value: ""
+  - path: Device.X_00264D.DebugTrace.DNS.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.IP.RoutingTable
+    value: ""
+  - path: Device.X_00264D.DebugTrace.PortMirroring.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.PortMirroring.MirrorDstPort
+    value: "eth3"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.PortMirroring.MirrorPort
+    value: ""
+    writable: true
+  - path: Device.X_00264D.DebugTrace.VoIP.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.DebugTrace.VoIP.Log
+    value: ""
+  - path: Device.X_00264D.DebugTrace.VoIP.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.GRE.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.GRE.1.RGI
+    value: "6A:F4:51:97:1B:CF"
+    writable: true
+  - path: Device.X_00264D.GRE.1.RemoteEndpoints
+    value: "192.168.30.1"
+    writable: true
+  - path: Device.X_00264D.GRE.1.VLANID
+    type: xsd:unsignedInt
+    value: "10"
+    writable: true
+  - path: Device.X_00264D.HybridAccess.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_00264D.ServiceProvider.Name
+    value: "ISP"
+  - path: Device.X_00264D.WANShaper.UploadRate
+    type: xsd:unsignedInt
+    value: "1000"
+    writable: true
+  - path: Device.X_00264D.WiFiFactoryReset.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_ARC_COM.ACSACL
+    value: ""
+    writable: true
+  - path: Device.X_ARC_COM.BridgeMode
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.X_ARC_COM.CPUUtilization
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.X_ARC_COM.Firewall.EnableAntiDoS
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_ARC_COM.LED
+    value: "Normal"
+    writable: true
+  - path: Device.X_ARC_COM.MemoryUtilization
+    type: xsd:unsignedInt
+    value: "45"
+  - path: Device.X_ARC_COM.MoCAFirmwareVersion
+    value: ""
+  - path: Device.X_ARC_COM.OWLBoosterFirmwareVersion
+    value: ""
+  - path: Device.X_ARC_COM.PONType
+    value: ""
+  - path: Device.X_ARC_COM.SSHEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.X_ARC_COM.ScheduledAccessNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"

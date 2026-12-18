@@ -1,0 +1,153 @@
+# Device.Firewall, as the unit reports it.
+
+parameters:
+  - path: Device.Firewall.AdvancedLevel
+    value: ""
+  - path: Device.Firewall.Chain.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Firewall.Chain.1.Creator
+    value: ""
+  - path: Device.Firewall.Chain.1.Enable
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Name
+    value: ""
+    writable: true
+  - path: Device.Firewall.Chain.1.Rule.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Firewall.Chain.1.Rule.1.CreationDate
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Firewall.Chain.1.Rule.1.DSCP
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Description
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.DestAllInterfaces
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DestIP
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DestInterface
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.DestInterfaceExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DestMask
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.DestPort
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Firewall.Chain.1.Rule.1.ExpiryDate
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Firewall.Chain.1.Rule.1.IPVersion
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Log
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Order
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Protocol
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourceAllInterfaces
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourceIP
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourceInterface
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.SourceInterfaceExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourceMask
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.SourcePort
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+  - path: Device.Firewall.Chain.1.Rule.1.Status
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.Target
+    value: ""
+  - path: Device.Firewall.Chain.1.Rule.1.TargetChain
+    value: ""
+  - path: Device.Firewall.Chain.1.RuleNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Firewall.ChainNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Firewall.Config
+    value: ""
+  - path: Device.Firewall.Enable
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Firewall.LastChange
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Firewall.Level.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Firewall.Level.1.Chain
+    value: ""
+  - path: Device.Firewall.Level.1.DefaultLogPolicy
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Firewall.Level.1.DefaultPolicy
+    value: ""
+    writable: true
+  - path: Device.Firewall.Level.1.Description
+    value: ""
+    writable: true
+  - path: Device.Firewall.Level.1.Name
+    value: ""
+    writable: true
+  - path: Device.Firewall.Level.1.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Firewall.Level.1.PortMappingEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Firewall.LevelNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Firewall.Type
+    value: ""
+  - path: Device.Firewall.Version
+    value: ""

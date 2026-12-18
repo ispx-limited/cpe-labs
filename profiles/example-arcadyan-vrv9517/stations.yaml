@@ -1,0 +1,193 @@
+# WiFi stations and the host table. The surveyed unit had no client
+# associated during the survey, so the station and host leaf sets are
+# TR-181 2.10's (the version the unit reports), not read off the
+# firmware. One client on the 2.4 GHz access point and two on 5 GHz,
+# each with its host row; signal drifts and byte counters climb, see
+# the generators in _top.yaml. MACs are locally administered and drawn
+# per CPE so a fleet's clients are distinct.
+
+parameters:
+  - path: Device.WiFi.AccessPoint.1.AssociatedDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.WiFi.AccessPoint.2.AssociatedDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.WiFi.AccessPoint.3.AssociatedDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.WiFi.AccessPoint.4.AssociatedDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Hosts.HostNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+
+objects:
+  - path: Device.WiFi.AccessPoint.1.AssociatedDevice
+    instances: 1
+    parameters:
+      - path: AuthenticationState
+        type: xsd:boolean
+        value: "true"
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+      - path: Retransmissions
+        type: xsd:unsignedInt
+        value: "2"
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: Stats.RetransCount
+        type: xsd:unsignedInt
+        value: "0"
+  - path: Device.WiFi.AccessPoint.2.AssociatedDevice
+    instances: 2
+    parameters:
+      - path: AuthenticationState
+        type: xsd:boolean
+        value: "true"
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+      - path: Retransmissions
+        type: xsd:unsignedInt
+        value: "2"
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: Stats.RetransCount
+        type: xsd:unsignedInt
+        value: "0"
+  - path: Device.Hosts.Host
+    instances: 3
+    parameters:
+      - path: AddressSource
+        value: "DHCP"
+      - path: DHCPClient
+        value: ""
+      - path: LeaseTimeRemaining
+        type: xsd:int
+        value: "86400"
+      - path: Layer3Interface
+        value: "Device.IP.Interface.1"
+      - path: VendorClassID
+        value: ""
+      - path: ClientID
+        value: ""
+      - path: UserClassID
+        value: ""
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+
+groups:
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.1
+    parameters:
+      - path: MACAddress
+        value: "02:A0:{cpe:mac:2}:00:01"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-58"
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "72000"
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "65000"
+  - prefix: Device.Hosts.Host.1
+    parameters:
+      - path: Alias
+        value: "cpe-1"
+        writable: true
+      - path: PhysAddress
+        value: "02:A0:{cpe:mac:2}:00:01"
+      - path: IPAddress
+        value: "192.168.1.64"
+      - path: HostName
+        value: "phone-1"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.1"
+      - path: AssociatedDevice
+        value: "Device.WiFi.AccessPoint.1.AssociatedDevice.1"
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.1
+    parameters:
+      - path: MACAddress
+        value: "02:A0:{cpe:mac:2}:00:02"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-49"
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "866000"
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "780000"
+  - prefix: Device.Hosts.Host.2
+    parameters:
+      - path: Alias
+        value: "cpe-2"
+        writable: true
+      - path: PhysAddress
+        value: "02:A0:{cpe:mac:2}:00:02"
+      - path: IPAddress
+        value: "192.168.1.65"
+      - path: HostName
+        value: "laptop-1"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+      - path: AssociatedDevice
+        value: "Device.WiFi.AccessPoint.2.AssociatedDevice.1"
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.2
+    parameters:
+      - path: MACAddress
+        value: "02:A0:{cpe:mac:2}:00:03"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-66"
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "866000"
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "780000"
+  - prefix: Device.Hosts.Host.3
+    parameters:
+      - path: Alias
+        value: "cpe-3"
+        writable: true
+      - path: PhysAddress
+        value: "02:A0:{cpe:mac:2}:00:03"
+      - path: IPAddress
+        value: "192.168.1.66"
+      - path: HostName
+        value: "tv-1"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+      - path: AssociatedDevice
+        value: "Device.WiFi.AccessPoint.2.AssociatedDevice.2"

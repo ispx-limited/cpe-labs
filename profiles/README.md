@@ -51,6 +51,7 @@ The same schema works as JSON (`gopkg.in/yaml.v3` accepts JSON natively). Use wh
 
 - `example-tr181-minimal.yaml`: modern TR-181 (`Device.*`) shape with DeviceInfo, ManagementServer, and a WiFi AccessPoint table
 - `example-tr098-genieacs-sim.yaml`: TR-098 (`InternetGatewayDevice.*`) layout matching the structure of [genieacs-sim](https://github.com/zaidka/genieacs-sim)'s reference data model
+- `example-arcadyan-vrv9517/`: TR-181 VDSL2 gateway converted from a real unit's dump (firmware v6.00.18_build02, TR-181 2.10), so the tree is the device's: the uplink is `Device.Ethernet.Interface.5` with no `Interface.4`, the WAN data path is `IP.Interface.2`, the default route is written with `DestIPAddress` 0.0.0.0, byte and packet counters are `xsd:unsignedLong`, and there is no neighbour scan, MultiAP, Data Elements or voice service. An idle DSL line, an empty USB cellular slot, vendor subtrees under `Device.X_ARC_COM` and `Device.X_00264D`, and three WiFi clients added with the standard leaf set because the unit had none associated when surveyed
 - `example-arris/`: TR-098 residential gateway as a multi-file directory profile, with WAN and WiFi counters, associated-device tables and vendor extensions
 - `example-sagemcom-fast5598/`: TR-181 residential gateway, same shape in the modern data model
 - `example-sagemcom-fast5280/`: TR-181 residential gateway reporting the firmware build named in this router's public vulnerability record, for exercising an ACS's compliance and inventory handling against a real match

@@ -1,0 +1,1392 @@
+# Device.Bridging, IEEE1905 and InterfaceStack. Hosts rows are in
+# stations.yaml.
+
+parameters:
+  - path: Device.Bridging.Bridge.1.Alias
+    value: "LAN"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.Alias
+    value: "LAN"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.LowerLayers
+    value: "Device.Bridging.Bridge.1.Port.2,Device.Bridging.Bridge.1.Port.3,Device.Bridging.Bridge.1.Port.4,Device.Bridging.Bridge.1.Port.5,Device.Bridging.Bridge.1.Port.6,Device.Bridging.Bridge.1.Port.7"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.Name
+    value: "Port1"
+  - path: Device.Bridging.Bridge.1.Port.1.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.1.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.1.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.1.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.Alias
+    value: "LAN1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.LowerLayers
+    value: "Device.Ethernet.Interface.1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.Name
+    value: "Port2"
+  - path: Device.Bridging.Bridge.1.Port.2.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.2.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.2.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.2.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.Alias
+    value: "LAN2"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.LowerLayers
+    value: "Device.Ethernet.Interface.2"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.Name
+    value: "Port3"
+  - path: Device.Bridging.Bridge.1.Port.3.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.3.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.3.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.3.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.Alias
+    value: "LAN3"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.LowerLayers
+    value: "Device.Ethernet.Interface.3"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.Name
+    value: "Port4"
+  - path: Device.Bridging.Bridge.1.Port.4.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.4.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.4.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.4.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.Alias
+    value: "LAN4"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.LowerLayers
+    value: "Device.Ethernet.Interface.4"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.Name
+    value: "Port5"
+  - path: Device.Bridging.Bridge.1.Port.5.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.5.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.5.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.5.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.Alias
+    value: "cpe-6"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.LowerLayers
+    value: "Device.WiFi.SSID.1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.Name
+    value: "Port6"
+  - path: Device.Bridging.Bridge.1.Port.6.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.6.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.6.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.6.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.AcceptableFrameTypes
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.Alias
+    value: "cpe-7"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.DefaultUserPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.IngressFiltering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.LowerLayers
+    value: "Device.WiFi.SSID.2"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.ManagementPort
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.Name
+    value: "Port7"
+  - path: Device.Bridging.Bridge.1.Port.7.PVID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PortState
+    value: ""
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityCodePoint.PCPDecoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityCodePoint.PCPEncoding
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityCodePoint.PCPSelection
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityCodePoint.RequireDropEncoding
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityCodePoint.UseDEI
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityRegeneration
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.ServiceAccessPrioritySelection
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.ServiceAccessPriorityTranslation
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.Bridge.1.Port.7.Status
+    value: "Up"
+  - path: Device.Bridging.Bridge.1.Port.7.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.Port.7.Type
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.PortNumberOfEntries
+    type: xsd:unsignedInt
+    value: "7"
+  - path: Device.Bridging.Bridge.1.Standard
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.Status
+    value: "Enabled"
+  - path: Device.Bridging.Bridge.1.VLAN.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.1.Name
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.1.VLANID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.2.Name
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.2.VLANID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.3.Name
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.3.VLANID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.4.Name
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLAN.4.VLANID
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.Bridging.Bridge.1.VLANPort.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.1.Port
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.1.Untagged
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.1.VLAN
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.2.Port
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.2.Untagged
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.2.VLAN
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.3.Port
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.3.Untagged
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.3.VLAN
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.4.Port
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.4.Untagged
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPort.4.VLAN
+    value: ""
+    writable: true
+  - path: Device.Bridging.Bridge.1.VLANPortNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.Bridging.BridgeNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Bridging.FilterNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.MaxBridgeEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.MaxDBridgeEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.MaxFilterEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.MaxQBridgeEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Bridging.MaxVLANEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.ForwardingTable.ForwardingRuleNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.ForwardingTable.SetForwardingEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IEEE1905.AL.IEEE1905Id
+    value: "F0:86:20:{cpe:mac:2}:BE"
+  - path: Device.IEEE1905.AL.Interface.1.GenericPhyOUI
+    value: "F08620"
+  - path: Device.IEEE1905.AL.Interface.1.GenericPhyURL
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.1.GenericPhyVariant
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.1.InterfaceId
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.IEEE1905.AL.Interface.1.InterfaceStackReference
+    value: "Device.Ethernet.Interface.1"
+  - path: Device.IEEE1905.AL.Interface.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.1.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.1.LowerLayers
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.1.MediaType
+    value: "IEEE 802.3ab"
+  - path: Device.IEEE1905.AL.Interface.1.PowerState
+    value: "On"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.1.SetIntfPowerStateEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.1.Status
+    value: "Up"
+  - path: Device.IEEE1905.AL.Interface.1.VendorProperties.1.Information
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.1.VendorProperties.1.OUI
+    value: "001A2A"
+  - path: Device.IEEE1905.AL.Interface.1.VendorPropertiesNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IEEE1905.AL.Interface.2.GenericPhyOUI
+    value: "F08620"
+  - path: Device.IEEE1905.AL.Interface.2.GenericPhyURL
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.2.GenericPhyVariant
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.2.InterfaceId
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.IEEE1905.AL.Interface.2.InterfaceStackReference
+    value: "Device.WiFi.SSID.1"
+  - path: Device.IEEE1905.AL.Interface.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.2.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.2.LowerLayers
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.2.MediaType
+    value: "IEEE 802.11n 2.4"
+  - path: Device.IEEE1905.AL.Interface.2.PowerState
+    value: "On"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.2.SetIntfPowerStateEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.2.Status
+    value: "Up"
+  - path: Device.IEEE1905.AL.Interface.2.VendorProperties.1.Information
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.2.VendorProperties.1.OUI
+    value: "001A2A"
+  - path: Device.IEEE1905.AL.Interface.2.VendorPropertiesNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IEEE1905.AL.Interface.3.GenericPhyOUI
+    value: "F08620"
+  - path: Device.IEEE1905.AL.Interface.3.GenericPhyURL
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.3.GenericPhyVariant
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.3.InterfaceId
+    value: "F0:86:20:{cpe:mac:2}:C0"
+  - path: Device.IEEE1905.AL.Interface.3.InterfaceStackReference
+    value: "Device.WiFi.SSID.2"
+  - path: Device.IEEE1905.AL.Interface.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.3.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.Interface.3.LowerLayers
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.3.MediaType
+    value: "IEEE 802.11ac"
+  - path: Device.IEEE1905.AL.Interface.3.PowerState
+    value: "On"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.3.SetIntfPowerStateEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IEEE1905.AL.Interface.3.Status
+    value: "Up"
+  - path: Device.IEEE1905.AL.Interface.3.VendorProperties.1.Information
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.IEEE1905.AL.Interface.3.VendorProperties.1.OUI
+    value: "001A2A"
+  - path: Device.IEEE1905.AL.Interface.3.VendorPropertiesNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IEEE1905.AL.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.IEEE1905.AL.LastChange
+    type: xsd:unsignedInt
+    value: "77"
+  - path: Device.IEEE1905.AL.LowerLayers
+    value: "Device.IEEE1905.Interface.1,Device.IEEE1905.Interface.2,Device.IEEE1905.Interface.3"
+  - path: Device.IEEE1905.AL.NetworkTopology.ChangeLogNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.NetworkTopology.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IEEE1905.AL.NetworkTopology.IEEE1905DeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IEEE1905.AL.NetworkTopology.LastChange
+    value: ""
+  - path: Device.IEEE1905.AL.NetworkTopology.MaxChangeLogEntries
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IEEE1905.AL.NetworkTopology.Status
+    value: "Available"
+  - path: Device.IEEE1905.AL.NetworkingRegistrar.Registrar2dot4
+    value: ""
+  - path: Device.IEEE1905.AL.NetworkingRegistrar.Registrar5
+    value: ""
+  - path: Device.IEEE1905.AL.NetworkingRegistrar.Registrar60
+    value: ""
+  - path: Device.IEEE1905.AL.RegistrarFreqBand
+    value: "802.11 5 GHz"
+  - path: Device.IEEE1905.AL.Security.Password
+    value: ""
+    writable: true
+  - path: Device.IEEE1905.AL.Security.SetupMethod
+    value: ""
+    writable: true
+  - path: Device.IEEE1905.AL.Status
+    value: "Up"
+  - path: Device.IEEE1905.Version
+    value: "1905.1a"
+  - path: Device.InterfaceStack.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.InterfaceStack.1.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.1.HigherLayer
+    value: "Device.IP.Interface.1"
+  - path: Device.InterfaceStack.1.LowerAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.1.LowerLayer
+    value: "Device.Ethernet.Link.1"
+  - path: Device.InterfaceStack.10.Alias
+    value: "cpe-10"
+    writable: true
+  - path: Device.InterfaceStack.10.HigherAlias
+    value: "LAN4"
+  - path: Device.InterfaceStack.10.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.5"
+  - path: Device.InterfaceStack.10.LowerAlias
+    value: "cpe-4"
+  - path: Device.InterfaceStack.10.LowerLayer
+    value: "Device.Ethernet.Interface.4"
+  - path: Device.InterfaceStack.11.Alias
+    value: "cpe-11"
+    writable: true
+  - path: Device.InterfaceStack.11.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.11.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.11.LowerAlias
+    value: "cpe-6"
+  - path: Device.InterfaceStack.11.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.6"
+  - path: Device.InterfaceStack.12.Alias
+    value: "cpe-12"
+    writable: true
+  - path: Device.InterfaceStack.12.HigherAlias
+    value: "cpe-6"
+  - path: Device.InterfaceStack.12.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.6"
+  - path: Device.InterfaceStack.12.LowerAlias
+    value: "WLAN_2_4"
+  - path: Device.InterfaceStack.12.LowerLayer
+    value: "Device.WiFi.SSID.1"
+  - path: Device.InterfaceStack.13.Alias
+    value: "cpe-13"
+    writable: true
+  - path: Device.InterfaceStack.13.HigherAlias
+    value: "WLAN_2_4"
+  - path: Device.InterfaceStack.13.HigherLayer
+    value: "Device.WiFi.SSID.1"
+  - path: Device.InterfaceStack.13.LowerAlias
+    value: "WLAN_2_4"
+  - path: Device.InterfaceStack.13.LowerLayer
+    value: "Device.WiFi.Radio.1"
+  - path: Device.InterfaceStack.14.Alias
+    value: "cpe-14"
+    writable: true
+  - path: Device.InterfaceStack.14.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.14.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.14.LowerAlias
+    value: "cpe-7"
+  - path: Device.InterfaceStack.14.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.7"
+  - path: Device.InterfaceStack.15.Alias
+    value: "cpe-15"
+    writable: true
+  - path: Device.InterfaceStack.15.HigherAlias
+    value: "cpe-7"
+  - path: Device.InterfaceStack.15.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.7"
+  - path: Device.InterfaceStack.15.LowerAlias
+    value: "WLAN_5"
+  - path: Device.InterfaceStack.15.LowerLayer
+    value: "Device.WiFi.SSID.2"
+  - path: Device.InterfaceStack.16.Alias
+    value: "cpe-16"
+    writable: true
+  - path: Device.InterfaceStack.16.HigherAlias
+    value: "WLAN_5"
+  - path: Device.InterfaceStack.16.HigherLayer
+    value: "Device.WiFi.SSID.2"
+  - path: Device.InterfaceStack.16.LowerAlias
+    value: "WLAN_5"
+  - path: Device.InterfaceStack.16.LowerLayer
+    value: "Device.WiFi.Radio.2"
+  - path: Device.InterfaceStack.17.Alias
+    value: "cpe-17"
+    writable: true
+  - path: Device.InterfaceStack.17.HigherAlias
+    value: "WAN"
+  - path: Device.InterfaceStack.17.HigherLayer
+    value: "Device.IP.Interface.2"
+  - path: Device.InterfaceStack.17.LowerAlias
+    value: "WAN"
+  - path: Device.InterfaceStack.17.LowerLayer
+    value: "Device.Ethernet.Link.2"
+  - path: Device.InterfaceStack.18.Alias
+    value: "cpe-18"
+    writable: true
+  - path: Device.InterfaceStack.18.HigherAlias
+    value: "WAN"
+  - path: Device.InterfaceStack.18.HigherLayer
+    value: "Device.Ethernet.Link.2"
+  - path: Device.InterfaceStack.18.LowerAlias
+    value: "WAN"
+  - path: Device.InterfaceStack.18.LowerLayer
+    value: "Device.Ethernet.Interface.5"
+  - path: Device.InterfaceStack.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.InterfaceStack.2.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.2.HigherLayer
+    value: "Device.Ethernet.Link.1"
+  - path: Device.InterfaceStack.2.LowerAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.2.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.InterfaceStack.3.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.3.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.3.LowerAlias
+    value: "LAN1"
+  - path: Device.InterfaceStack.3.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.2"
+  - path: Device.InterfaceStack.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.InterfaceStack.4.HigherAlias
+    value: "LAN1"
+  - path: Device.InterfaceStack.4.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.2"
+  - path: Device.InterfaceStack.4.LowerAlias
+    value: "LAN1"
+  - path: Device.InterfaceStack.4.LowerLayer
+    value: "Device.Ethernet.Interface.1"
+  - path: Device.InterfaceStack.5.Alias
+    value: "cpe-5"
+    writable: true
+  - path: Device.InterfaceStack.5.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.5.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.5.LowerAlias
+    value: "LAN2"
+  - path: Device.InterfaceStack.5.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.3"
+  - path: Device.InterfaceStack.6.Alias
+    value: "cpe-6"
+    writable: true
+  - path: Device.InterfaceStack.6.HigherAlias
+    value: "LAN2"
+  - path: Device.InterfaceStack.6.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.3"
+  - path: Device.InterfaceStack.6.LowerAlias
+    value: "LAN2"
+  - path: Device.InterfaceStack.6.LowerLayer
+    value: "Device.Ethernet.Interface.2"
+  - path: Device.InterfaceStack.7.Alias
+    value: "cpe-7"
+    writable: true
+  - path: Device.InterfaceStack.7.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.7.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.7.LowerAlias
+    value: "LAN3"
+  - path: Device.InterfaceStack.7.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.4"
+  - path: Device.InterfaceStack.8.Alias
+    value: "cpe-8"
+    writable: true
+  - path: Device.InterfaceStack.8.HigherAlias
+    value: "LAN3"
+  - path: Device.InterfaceStack.8.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.4"
+  - path: Device.InterfaceStack.8.LowerAlias
+    value: "LAN3"
+  - path: Device.InterfaceStack.8.LowerLayer
+    value: "Device.Ethernet.Interface.3"
+  - path: Device.InterfaceStack.9.Alias
+    value: "cpe-9"
+    writable: true
+  - path: Device.InterfaceStack.9.HigherAlias
+    value: "LAN"
+  - path: Device.InterfaceStack.9.HigherLayer
+    value: "Device.Bridging.Bridge.1.Port.1"
+  - path: Device.InterfaceStack.9.LowerAlias
+    value: "LAN4"
+  - path: Device.InterfaceStack.9.LowerLayer
+    value: "Device.Bridging.Bridge.1.Port.5"
+  - path: Device.InterfaceStackNumberOfEntries
+    type: xsd:unsignedInt
+    value: "18"

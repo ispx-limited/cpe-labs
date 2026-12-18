@@ -1,0 +1,177 @@
+# Arcadyan VRV9517, TR-181 (Device.*) profile.
+#
+# A VDSL2 gateway with an Ethernet WAN port, three LAN ports and two
+# radios, sold under several operator brands. Converted from a real
+# unit's dump on firmware v6.00.18_build02 (TR-181 2.10, OUI 507E5D):
+# the names, types, writability and values are the unit's, with its
+# serial, MACs, SSIDs, addresses, logs and operator strings replaced.
+# What makes it worth simulating:
+#
+#   - The uplink is Ethernet.Interface.5 (eth0, Upstream true) and
+#     there is no Interface.4, so an ACS that assumes Interface.1 is
+#     the WAN reads a LAN port as the uplink.
+#   - The WAN data path is IP.Interface.2; Interface.1 is the LAN
+#     bridge. The default route is written with DestIPAddress 0.0.0.0
+#     rather than the empty string TR-181 describes.
+#   - Byte and packet counters are xsd:unsignedLong (StatsCounter64).
+#   - No neighbour scan, no MultiAP, no Data Elements and no voice
+#     service: the unit answers 9005 for all of them.
+#   - A DSL line that stays at NoSignal while the Ethernet WAN carries
+#     the traffic, and an empty USB cellular slot.
+#   - Two vendor subtrees, Device.X_ARC_COM and Device.X_00264D.
+#
+# One correction to the dump: the unit reports 22 xsd:dateTime leaves
+# (diagnostic timestamps never set, firewall rule dates) as empty
+# strings, which the type does not allow. They carry TR-106's unknown
+# time, 0001-01-01T00:00:00Z, instead.
+#
+# Left out of the dump: BulkData, which the bulkData block below mounts
+# with the unit's own limits. WiFi stations and hosts are added in
+# stations.yaml; the unit had none associated when it was surveyed.
+
+deviceIdPaths:
+  manufacturer: Device.DeviceInfo.Manufacturer
+  oui:          Device.DeviceInfo.ManufacturerOUI
+  productClass: Device.DeviceInfo.ProductClass
+  serialNumber: Device.DeviceInfo.SerialNumber
+
+fleet:
+  count: 1
+  # The unit's shape: a letter and nine digits.
+  serialPattern: "J9{cpe:8}"
+  pools:
+    wan_ipv4:
+      type: ipv4
+      # Inside the CGNAT /10 the WAN mask and gateway (100.64.0.1)
+      # describe, clear of the gateway itself.
+      cidr: "100.65.0.0/16"
+
+periodicInformPaths:
+  interval: Device.ManagementServer.PeriodicInformInterval
+  enable:   Device.ManagementServer.PeriodicInformEnable
+  time:     Device.ManagementServer.PeriodicInformTime
+
+acsCredentialPaths:
+  username: Device.ManagementServer.Username
+  password: Device.ManagementServer.Password
+
+connectionRequest:
+  scheme: digest
+  realm: cpe-sim
+  throttleWindow: 5s
+  usernameParameter: Device.ManagementServer.ConnectionRequestUsername
+  passwordParameter: Device.ManagementServer.ConnectionRequestPassword
+
+transfer:
+  firmware:
+    versionPath: Device.DeviceInfo.SoftwareVersion
+    applyDelay: 60s
+    fetch: true
+
+informParameters:
+  bootstrap:
+    - Device.DeviceInfo.Manufacturer
+    - Device.DeviceInfo.ManufacturerOUI
+    - Device.DeviceInfo.ModelName
+    - Device.DeviceInfo.ProductClass
+    - Device.DeviceInfo.SerialNumber
+    - Device.DeviceInfo.HardwareVersion
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.ManagementServer.URL
+    - Device.ManagementServer.ConnectionRequestURL
+    - Device.ManagementServer.ParameterKey
+    - Device.IP.Interface.2.IPv4Address.1.IPAddress
+  boot:
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.DeviceInfo.UpTime
+  periodic:
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.DeviceInfo.UpTime
+    - Device.Ethernet.Interface.5.Stats.BytesSent
+    - Device.Ethernet.Interface.5.Stats.BytesReceived
+  valueChange:
+    - Device.WiFi.AccessPoint.1.AssociatedDeviceNumberOfEntries
+    - Device.WiFi.AccessPoint.2.AssociatedDeviceNumberOfEntries
+  connectionRequest:
+    - Device.DeviceInfo.UpTime
+
+# The unit's own limits: HTTP with JSON, a five second floor, ten
+# profiles of ten references, wildcards supported.
+bulkData:
+  root: Device
+  protocols: HTTP
+  encodingTypes: JSON
+  minReportingInterval: 5
+  maxNumberOfProfiles: 10
+  maxNumberOfParameterReferences: 10
+  parameterWildCardSupported: true
+
+# The diagnostics this firmware has. No neighbour scan.
+diagnostics:
+  - statePath: Device.IP.Diagnostics.IPPing.DiagnosticsState
+    duration: 4s
+  - statePath: Device.IP.Diagnostics.TraceRoute.DiagnosticsState
+    duration: 6s
+  - statePath: Device.IP.Diagnostics.DownloadDiagnostics.DiagnosticsState
+    duration: 12s
+  - statePath: Device.IP.Diagnostics.UploadDiagnostics.DiagnosticsState
+    duration: 12s
+  - statePath: Device.DNS.Diagnostics.NSLookupDiagnostics.DiagnosticsState
+    duration: 2s
+  - statePath: Device.SelfTestDiagnostics.DiagnosticsState
+    duration: 5s
+
+generators:
+  - path: Device.DeviceInfo.UpTime
+    type: uptime
+    interval: 1s
+  - path: Device.Time.CurrentLocalTime
+    type: wallclock
+    interval: 1s
+  # The uplink and the 5 GHz radio carry the traffic.
+  - path: Device.Ethernet.Interface.5.Stats.BytesReceived
+    type: counter
+    interval: 30s
+    min: 0
+    max: 9223372036854775807
+    step: 60000000
+    jitter: 0.5
+  - path: Device.Ethernet.Interface.5.Stats.BytesSent
+    type: counter
+    interval: 30s
+    min: 0
+    max: 9223372036854775807
+    step: 8000000
+    jitter: 0.5
+  - path: Device.WiFi.SSID.2.Stats.BytesSent
+    type: counter
+    interval: 30s
+    min: 0
+    max: 9223372036854775807
+    step: 45000000
+    jitter: 0.5
+  - path: Device.WiFi.SSID.1.Stats.BytesSent
+    type: counter
+    interval: 30s
+    min: 0
+    max: 9223372036854775807
+    step: 2000000
+    jitter: 0.5
+  - path: Device.WiFi.AccessPoint.1.AssociatedDevice.1.SignalStrength
+    type: drift
+    interval: 60s
+    min: -75
+    max: -45
+    stepMax: 3
+  - path: Device.WiFi.AccessPoint.2.AssociatedDevice.1.SignalStrength
+    type: drift
+    interval: 60s
+    min: -65
+    max: -40
+    stepMax: 3
+  - path: Device.WiFi.AccessPoint.2.AssociatedDevice.2.SignalStrength
+    type: drift
+    interval: 60s
+    min: -78
+    max: -55
+    stepMax: 3

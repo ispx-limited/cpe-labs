@@ -1,0 +1,2131 @@
+# Device.IP, Routing, DNS, DHCP, PPP and NAT. The WAN is IP.Interface.2
+# on DHCP; the default route is written with DestIPAddress 0.0.0.0
+# rather than empty, and the resolvers in use are the DNS.Client.Server
+# rows with Status Enabled. Addresses are the access network's, drawn
+# from the wan_ipv4 pool.
+
+parameters:
+  - path: Device.DHCPv4.Client.1.Alias
+    value: "WAN"
+    writable: true
+  - path: Device.DHCPv4.Client.1.DHCPServer
+    value: "100.64.0.1"
+  - path: Device.DHCPv4.Client.1.DHCPStatus
+    value: "Bound"
+  - path: Device.DHCPv4.Client.1.DNSServers
+    value: "100.64.0.53,100.64.0.54"
+  - path: Device.DHCPv4.Client.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DHCPv4.Client.1.IPAddress
+    value: "{wan_ipv4}"
+  - path: Device.DHCPv4.Client.1.IPRouters
+    value: "100.64.0.1"
+  - path: Device.DHCPv4.Client.1.Interface
+    value: "Device.IP.Interface.2"
+    writable: true
+  - path: Device.DHCPv4.Client.1.LeaseTimeRemaining
+    type: xsd:int
+    value: "7160"
+  - path: Device.DHCPv4.Client.1.PassthroughDHCPPool
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Client.1.PassthroughEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Client.1.Renew
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Client.1.ReqOptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv4.Client.1.SentOptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv4.Client.1.Status
+    value: "Enabled"
+  - path: Device.DHCPv4.Client.1.SubnetMask
+    value: "255.192.0.0"
+  - path: Device.DHCPv4.ClientNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv4.Server.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ChaddrExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ChaddrMask
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ClientNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv4.Server.Pool.1.DNSServers
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.DomainName
+    value: "home"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.IPRouters
+    value: "192.168.1.254"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.Interface
+    value: "Device.IP.Interface.1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.LeaseTime
+    type: xsd:int
+    value: "1440"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.MaxAddress
+    value: "192.168.1.253"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.MinAddress
+    value: "192.168.1.64"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.OptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv4.Server.Pool.1.Order
+    type: xsd:unsignedInt
+    value: "1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.ReservedAddresses
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.1.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.1.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.10.Alias
+    value: "cpe-10"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.10.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.10.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.10.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.2.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.2.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.3.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.3.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.4.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.4.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.5.Alias
+    value: "cpe-5"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.5.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.5.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.5.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.6.Alias
+    value: "cpe-6"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.6.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.6.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.6.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.7.Alias
+    value: "cpe-7"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.7.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.7.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.7.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.8.Alias
+    value: "cpe-8"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.8.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.8.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.8.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.9.Alias
+    value: "cpe-9"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.9.Chaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.9.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddress.9.Yiaddr
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.StaticAddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "10"
+  - path: Device.DHCPv4.Server.Pool.1.Status
+    value: ""
+  - path: Device.DHCPv4.Server.Pool.1.SubnetMask
+    value: "255.255.255.0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.UserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.UserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.VendorClassID
+    value: ""
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.VendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv4.Server.Pool.1.VendorClassIDMode
+    value: "Exact"
+    writable: true
+  - path: Device.DHCPv4.Server.PoolNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Client.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DHCPv6.Client.1.DUID
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DHCPv6.Client.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Client.1.Interface
+    value: "Device.IP.Interface.2"
+    writable: true
+  - path: Device.DHCPv6.Client.1.RapidCommit
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Client.1.ReceivedOptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv6.Client.1.Renew
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Client.1.RequestAddresses
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DHCPv6.Client.1.RequestPrefixes
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Client.1.RequestedOptions
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Client.1.SentOptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv6.Client.1.Server.1.DUID
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DHCPv6.Client.1.Server.1.InformationRefreshTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DHCPv6.Client.1.Server.1.SourceAddress
+    value: ""
+  - path: Device.DHCPv6.Client.1.ServerNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Client.1.Status
+    value: "Disabled"
+  - path: Device.DHCPv6.Client.1.SuggestedT1
+    type: xsd:int
+    value: "-1"
+    writable: true
+  - path: Device.DHCPv6.Client.1.SuggestedT2
+    type: xsd:int
+    value: "-1"
+    writable: true
+  - path: Device.DHCPv6.Client.1.SupportedOptions
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv6.ClientNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Server.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.Active
+    type: xsd:boolean
+    value: "0"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Address.1.IPAddress
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Address.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Address.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Prefix.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Prefix.1.Prefix
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6Prefix.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.IPv6PrefixNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.OptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv6.Server.Pool.1.Client.1.SourceAddress
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.ClientNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DHCPv6.Server.Pool.1.DUID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.DUIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IANAEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IANAManualPrefixes
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IANAPrefixes
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.IAPDAddLength
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IAPDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IAPDManualPrefixes
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.IAPDPrefixes
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.Interface
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.OptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DHCPv6.Server.Pool.1.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.SourceAddress
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.SourceAddressExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.SourceAddressMask
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.Status
+    value: ""
+  - path: Device.DHCPv6.Server.Pool.1.UserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.UserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.VendorClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.DHCPv6.Server.Pool.1.VendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DHCPv6.Server.PoolNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DNS.Client.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Client.Server.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DNS.Client.Server.1.DNSServer
+    value: ""
+    writable: true
+  - path: Device.DNS.Client.Server.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DNS.Client.Server.1.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Client.Server.1.Status
+    value: "Disabled"
+  - path: Device.DNS.Client.Server.1.Type
+    value: "Static"
+  - path: Device.DNS.Client.Server.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.DNS.Client.Server.2.DNSServer
+    value: ""
+    writable: true
+  - path: Device.DNS.Client.Server.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DNS.Client.Server.2.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Client.Server.2.Status
+    value: "Disabled"
+  - path: Device.DNS.Client.Server.2.Type
+    value: "Static"
+  - path: Device.DNS.Client.Server.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.DNS.Client.Server.3.DNSServer
+    value: "100.64.0.53"
+    writable: true
+  - path: Device.DNS.Client.Server.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Client.Server.3.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Client.Server.3.Status
+    value: "Enabled"
+  - path: Device.DNS.Client.Server.3.Type
+    value: "DHCPv4"
+  - path: Device.DNS.Client.Server.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.DNS.Client.Server.4.DNSServer
+    value: "100.64.0.54"
+    writable: true
+  - path: Device.DNS.Client.Server.4.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Client.Server.4.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Client.Server.4.Status
+    value: "Enabled"
+  - path: Device.DNS.Client.Server.4.Type
+    value: "DHCPv4"
+  - path: Device.DNS.Client.ServerNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.DNS.Client.Status
+    value: "Enabled"
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.DNSServer
+    value: ""
+    writable: true
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.HostName
+    value: ""
+    writable: true
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Interface
+    value: ""
+    writable: true
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.NumberOfRepetitions
+    type: xsd:unsignedInt
+    value: "1"
+    writable: true
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.AnswerType
+    value: ""
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.DNSServerIP
+    value: ""
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.HostNameReturned
+    value: ""
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.IPAddresses
+    value: ""
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.ResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Result.1.Status
+    value: ""
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.ResultNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.SuccessCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DNS.Diagnostics.NSLookupDiagnostics.Timeout
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.DNS.Relay.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Relay.ForwardNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.DNS.Relay.Forwarding.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.1.DNSServer
+    value: ""
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.1.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.1.Status
+    value: "Disabled"
+  - path: Device.DNS.Relay.Forwarding.1.Type
+    value: "Static"
+  - path: Device.DNS.Relay.Forwarding.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.2.DNSServer
+    value: ""
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.2.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.2.Status
+    value: "Disabled"
+  - path: Device.DNS.Relay.Forwarding.2.Type
+    value: "Static"
+  - path: Device.DNS.Relay.Forwarding.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.3.DNSServer
+    value: "100.64.0.53"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.3.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.3.Status
+    value: "Enabled"
+  - path: Device.DNS.Relay.Forwarding.3.Type
+    value: "DHCPv4"
+  - path: Device.DNS.Relay.Forwarding.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.4.DNSServer
+    value: "100.64.0.54"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.4.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.4.Interface
+    value: "Device.IP.Interface.[WAN]"
+    writable: true
+  - path: Device.DNS.Relay.Forwarding.4.Status
+    value: "Enabled"
+  - path: Device.DNS.Relay.Forwarding.4.Type
+    value: "DHCPv4"
+  - path: Device.DNS.Relay.Status
+    value: "Enabled"
+  - path: Device.DNS.SupportedRecordTypes
+    value: "A,AAAA,SRV,PTR"
+  - path: Device.DSLite.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.EndpointAddress
+    value: ""
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.EndpointAddressInUse
+    value: ""
+  - path: Device.DSLite.InterfaceSetting.1.EndpointAddressTypePrecedence
+    value: ""
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.EndpointAssignmentPrecedence
+    value: "DHCPv6"
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.EndpointName
+    value: ""
+    writable: true
+  - path: Device.DSLite.InterfaceSetting.1.Origin
+    value: "DHCPv6"
+  - path: Device.DSLite.InterfaceSetting.1.Status
+    value: "Disabled"
+  - path: Device.DSLite.InterfaceSetting.1.TunnelInterface
+    value: ""
+  - path: Device.DSLite.InterfaceSetting.1.TunneledInterface
+    value: ""
+  - path: Device.DSLite.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.ActivePortNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.BOMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DSCP
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DownloadDiagnosticMaxConnections
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DownloadDiagnosticsMaxIncrementalResult
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DownloadTransports
+    value: "HTTP"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.DownloadURL
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.EOMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.EnablePerConnectionResults
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.EthernetPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.IPAddressUsed
+    value: ""
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.Interface
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.NumberOfConnections
+    type: xsd:unsignedInt
+    value: "1"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.PeriodOfFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.ProtocolVersion
+    value: "Any"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.ROMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TCPOpenRequestTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TCPOpenResponseTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TestBytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TestBytesReceivedUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TimeBasedTestDuration
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TimeBasedTestMeasurementInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TimeBasedTestMeasurementOffset
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TotalBytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TotalBytesReceivedUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TotalBytesSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.DownloadDiagnostics.TotalBytesSentUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.AverageResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.AverageResponseTimeDetailed
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.DSCP
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.DataBlockSize
+    type: xsd:unsignedInt
+    value: "64"
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.FailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.Host
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.IPAddressUsed
+    value: ""
+  - path: Device.IP.Diagnostics.IPPing.Interface
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.MaximumResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.MaximumResponseTimeDetailed
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.MinimumResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.MinimumResponseTimeDetailed
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.NumberOfRepetitions
+    type: xsd:unsignedInt
+    value: "1"
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.ProtocolVersion
+    value: "Any"
+    writable: true
+  - path: Device.IP.Diagnostics.IPPing.SuccessCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.IPPing.Timeout
+    type: xsd:unsignedInt
+    value: "1000"
+    writable: true
+  - path: Device.IP.Diagnostics.IPv4DownloadDiagnosticsSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv4PingSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv4ServerSelectionDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.IPv4TraceRouteSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv4UDPEchoDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.IPv4UploadDiagnosticsSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv6DownloadDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.IPv6PingSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv6ServerSelectionDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.IPv6TraceRouteSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.IPv6UDPEchoDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.IPv6UploadDiagnosticsSupported
+    type: xsd:boolean
+    value: "0"
+  - path: Device.IP.Diagnostics.TraceRoute.DSCP
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.DataBlockSize
+    type: xsd:unsignedInt
+    value: "38"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.Host
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.IPAddressUsed
+    value: ""
+  - path: Device.IP.Diagnostics.TraceRoute.Interface
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.MaxHopCount
+    type: xsd:unsignedInt
+    value: "30"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.NumberOfTries
+    type: xsd:unsignedInt
+    value: "3"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.ProtocolVersion
+    value: "Any"
+    writable: true
+  - path: Device.IP.Diagnostics.TraceRoute.ResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.TraceRoute.RouteHopsNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.TraceRoute.Timeout
+    type: xsd:unsignedInt
+    value: "5000"
+    writable: true
+  - path: Device.IP.Diagnostics.UDPEchoConfig.BytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.BytesResponded
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.EchoPlusEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UDPEchoConfig.EchoPlusSupported
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UDPEchoConfig.Interface
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.UDPEchoConfig.PacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.PacketsResponded
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.SourceIPAddress
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.UDPEchoConfig.TimeFirstPacketReceived
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.TimeLastPacketReceived
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UDPEchoConfig.UDPPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.BOMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.DSCP
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.EOMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.EnablePerConnectionResults
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.EthernetPriority
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.IPAddressUsed
+    value: ""
+  - path: Device.IP.Diagnostics.UploadDiagnostics.Interface
+    value: ""
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.NumberOfConnections
+    type: xsd:unsignedInt
+    value: "1"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.PeriodOfFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.ProtocolVersion
+    value: "Any"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.ROMTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TCPOpenRequestTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TCPOpenResponseTime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TestBytesSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TestBytesSentUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TestFileLength
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TimeBasedTestDuration
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TimeBasedTestMeasurementInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TimeBasedTestMeasurementOffset
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TotalBytesReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TotalBytesReceivedUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TotalBytesSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.TotalBytesSentUnderFullLoading
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.UploadDiagnosticsMaxConnections
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.UploadDiagnosticsMaxIncrementalResult
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.UploadTransports
+    value: "HTTP"
+  - path: Device.IP.Diagnostics.UploadDiagnostics.UploadURL
+    value: ""
+    writable: true
+  - path: Device.IP.IPv4Capable
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.IPv4Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.IPv4Status
+    value: "Enabled"
+  - path: Device.IP.IPv6Capable
+    type: xsd:boolean
+    value: "1"
+  - path: Device.IP.IPv6Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.IPv6Status
+    value: "Disabled"
+  - path: Device.IP.Interface.1.Alias
+    value: "LAN"
+    writable: true
+  - path: Device.IP.Interface.1.AutoIPEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv4Address.1.AddressingType
+    value: "Static"
+  - path: Device.IP.Interface.1.IPv4Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv4Address.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv4Address.1.IPAddress
+    value: "192.168.1.254"
+    writable: true
+  - path: Device.IP.Interface.1.IPv4Address.1.Status
+    value: "Enabled"
+  - path: Device.IP.Interface.1.IPv4Address.1.SubnetMask
+    value: "255.255.255.0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv4AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.1.IPv4Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.Anycast
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.IPAddress
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.IPAddressStatus
+    value: ""
+  - path: Device.IP.Interface.1.IPv6Address.1.Origin
+    value: "AutoConfigured"
+  - path: Device.IP.Interface.1.IPv6Address.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.Prefix
+    value: "Device.IP.Interface.1.IPv6Prefix.1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Address.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.1.IPv6Address.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.1.IPv6Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Autonomous
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.ChildPrefixBits
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.OnLink
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Origin
+    value: "AutoConfigured"
+  - path: Device.IP.Interface.1.IPv6Prefix.1.ParentPrefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Prefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.PrefixStatus
+    value: ""
+  - path: Device.IP.Interface.1.IPv6Prefix.1.StaticType
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.1.IPv6Prefix.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.1.IPv6Prefix.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.1.IPv6PrefixNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.1.LastChange
+    type: xsd:unsignedInt
+    value: "85"
+  - path: Device.IP.Interface.1.Loopback
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.LowerLayers
+    value: "Device.Ethernet.Link.1"
+    writable: true
+  - path: Device.IP.Interface.1.MaxMTUSize
+    type: xsd:unsignedInt
+    value: "1500"
+    writable: true
+  - path: Device.IP.Interface.1.Name
+    value: "br0"
+  - path: Device.IP.Interface.1.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.1.Router
+    value: "Device.Routing.Router.1"
+    writable: true
+  - path: Device.IP.Interface.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "4752"
+  - path: Device.IP.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "23500"
+  - path: Device.IP.Interface.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "8"
+  - path: Device.IP.Interface.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "30"
+  - path: Device.IP.Interface.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "130"
+  - path: Device.IP.Interface.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.1.Status
+    value: "Up"
+  - path: Device.IP.Interface.1.Type
+    value: "Normal"
+  - path: Device.IP.Interface.1.ULAEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.Alias
+    value: "WAN"
+    writable: true
+  - path: Device.IP.Interface.2.AutoIPEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv4Address.1.AddressingType
+    value: "DHCP"
+  - path: Device.IP.Interface.2.IPv4Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv4Address.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv4Address.1.IPAddress
+    value: "{wan_ipv4}"
+    writable: true
+  - path: Device.IP.Interface.2.IPv4Address.1.Status
+    value: "Enabled"
+  - path: Device.IP.Interface.2.IPv4Address.1.SubnetMask
+    value: "255.192.0.0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv4AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.2.IPv4Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.Anycast
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.IPAddress
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.IPAddressStatus
+    value: ""
+  - path: Device.IP.Interface.2.IPv6Address.1.Origin
+    value: "AutoConfigured"
+  - path: Device.IP.Interface.2.IPv6Address.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.Prefix
+    value: "Device.IP.Interface.2.IPv6Prefix.1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Address.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.2.IPv6Address.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.2.IPv6Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Autonomous
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.ChildPrefixBits
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.OnLink
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Origin
+    value: "AutoConfigured"
+  - path: Device.IP.Interface.2.IPv6Prefix.1.ParentPrefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Prefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.PrefixStatus
+    value: ""
+  - path: Device.IP.Interface.2.IPv6Prefix.1.StaticType
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.2.IPv6Prefix.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.2.IPv6Prefix.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.2.IPv6PrefixNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.2.LastChange
+    type: xsd:unsignedInt
+    value: "85"
+  - path: Device.IP.Interface.2.Loopback
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.LowerLayers
+    value: "Device.Ethernet.Link.2"
+    writable: true
+  - path: Device.IP.Interface.2.MaxMTUSize
+    type: xsd:unsignedInt
+    value: "1500"
+    writable: true
+  - path: Device.IP.Interface.2.Name
+    value: "eth0"
+  - path: Device.IP.Interface.2.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.2.Router
+    value: "Device.Routing.Router.1"
+    writable: true
+  - path: Device.IP.Interface.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "64397"
+  - path: Device.IP.Interface.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "2131631"
+  - path: Device.IP.Interface.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "11"
+  - path: Device.IP.Interface.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "484"
+  - path: Device.IP.Interface.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "1434"
+  - path: Device.IP.Interface.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.2.Status
+    value: "Up"
+  - path: Device.IP.Interface.2.Type
+    value: "Normal"
+  - path: Device.IP.Interface.2.ULAEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.Alias
+    value: "IPTV"
+    writable: true
+  - path: Device.IP.Interface.3.AutoIPEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv4Address.1.AddressingType
+    value: ""
+  - path: Device.IP.Interface.3.IPv4Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv4Address.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv4Address.1.IPAddress
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv4Address.1.Status
+    value: "Enabled"
+  - path: Device.IP.Interface.3.IPv4Address.1.SubnetMask
+    value: "255.255.255.0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv4AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.3.IPv4Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.Anycast
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.IPAddress
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.IPAddressStatus
+    value: ""
+  - path: Device.IP.Interface.3.IPv6Address.1.Origin
+    value: "AutoConfigured"
+  - path: Device.IP.Interface.3.IPv6Address.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.Prefix
+    value: "Device.IP.Interface.3.IPv6Prefix.1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Address.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.3.IPv6Address.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6AddressNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.3.IPv6Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Autonomous
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.ChildPrefixBits
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.OnLink
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Origin
+    value: ""
+  - path: Device.IP.Interface.3.IPv6Prefix.1.ParentPrefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.PreferredLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Prefix
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.PrefixStatus
+    value: ""
+  - path: Device.IP.Interface.3.IPv6Prefix.1.StaticType
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.IPv6Prefix.1.Status
+    value: "Disabled"
+  - path: Device.IP.Interface.3.IPv6Prefix.1.ValidLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.IP.Interface.3.IPv6PrefixNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.IP.Interface.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Loopback
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.IP.Interface.3.MaxMTUSize
+    type: xsd:unsignedInt
+    value: "1500"
+    writable: true
+  - path: Device.IP.Interface.3.Name
+    value: ""
+  - path: Device.IP.Interface.3.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.Interface.3.Router
+    value: "Device.Routing.Router.1"
+    writable: true
+  - path: Device.IP.Interface.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.IP.Interface.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.IP.Interface.3.Status
+    value: "Down"
+  - path: Device.IP.Interface.3.Type
+    value: "Normal"
+  - path: Device.IP.Interface.3.ULAEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IP.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.IP.ULAPrefix
+    value: ""
+    writable: true
+  - path: Device.IPv6rd.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.AddressSource
+    value: ""
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.AllTrafficToBorderRelay
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.BorderRelayIPv4Addresses
+    value: ""
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.IPv4MaskLength
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.SPIPv6Prefix
+    value: ""
+    writable: true
+  - path: Device.IPv6rd.InterfaceSetting.1.Status
+    value: "Disabled"
+  - path: Device.IPv6rd.InterfaceSetting.1.TunnelInterface
+    value: "6rd"
+  - path: Device.IPv6rd.InterfaceSetting.1.TunneledInterface
+    value: "6rd"
+  - path: Device.IPv6rd.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.NAT.InterfaceSetting.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.NAT.InterfaceSetting.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.NAT.InterfaceSetting.1.Interface
+    value: ""
+    writable: true
+  - path: Device.NAT.InterfaceSetting.1.Status
+    value: ""
+  - path: Device.NAT.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.NeighborDiscovery.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.Interface
+    value: ""
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.MaxRtrSolicitations
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.NUDEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.RSEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.RetransTimer
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.RtrSolicitationInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.NeighborDiscovery.InterfaceSetting.1.Status
+    value: ""
+  - path: Device.NeighborDiscovery.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.PPP.Interface.1.Alias
+    value: "WAN"
+    writable: true
+  - path: Device.PPP.Interface.1.AuthenticationProtocol
+    value: "CHAP"
+  - path: Device.PPP.Interface.1.AutoDisconnectTime
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.CompressionProtocol
+    value: "None"
+  - path: Device.PPP.Interface.1.ConnectionStatus
+    value: "Unconfigured"
+  - path: Device.PPP.Interface.1.ConnectionTrigger
+    value: "AlwaysOn"
+    writable: true
+  - path: Device.PPP.Interface.1.CurrentMRUSize
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.EncryptionProtocol
+    value: "None"
+  - path: Device.PPP.Interface.1.IPCP.DNSServers
+    value: "100.64.0.53,100.64.0.54"
+  - path: Device.PPP.Interface.1.IPCP.LocalIPAddress
+    value: "0.0.0.0"
+  - path: Device.PPP.Interface.1.IPCP.PassthroughDHCPPool
+    value: ""
+    writable: true
+  - path: Device.PPP.Interface.1.IPCP.PassthroughEnable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.PPP.Interface.1.IPCP.RemoteIPAddress
+    value: "0.0.0.0"
+  - path: Device.PPP.Interface.1.IPCPEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.IPv6CP.LocalInterfaceIdentifier
+    value: ""
+  - path: Device.PPP.Interface.1.IPv6CP.RemoteInterfaceIdentifier
+    value: ""
+  - path: Device.PPP.Interface.1.IPv6CPEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.IdleDisconnectTime
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.LCPEcho
+    type: xsd:unsignedInt
+    value: "30"
+  - path: Device.PPP.Interface.1.LCPEchoRetry
+    type: xsd:unsignedInt
+    value: "5"
+  - path: Device.PPP.Interface.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.LastConnectionError
+    value: ""
+  - path: Device.PPP.Interface.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.PPP.Interface.1.MaxMRUSize
+    type: xsd:unsignedInt
+    value: "1500"
+    writable: true
+  - path: Device.PPP.Interface.1.Name
+    value: ""
+  - path: Device.PPP.Interface.1.PPPoE.ACName
+    value: ""
+    writable: true
+  - path: Device.PPP.Interface.1.PPPoE.ServiceName
+    value: ""
+    writable: true
+  - path: Device.PPP.Interface.1.PPPoE.SessionID
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Password
+    value: ""
+    writable: true
+  - path: Device.PPP.Interface.1.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PPP.Interface.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PPP.Interface.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PPP.Interface.1.Status
+    value: "LowerLayerDown"
+  - path: Device.PPP.Interface.1.Username
+    value: "user@isp.example"
+    writable: true
+  - path: Device.PPP.Interface.1.WarnDisconnectDelay
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.PPP.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.PPP.SupportedNCPs
+    value: "IPCP,IPv6CP"
+  - path: Device.RouterAdvertisement.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvCurHopLimit
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvDefaultLifetime
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvLinkMTU
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvManagedFlag
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvMobileAgentFlag
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvNDProxyFlag
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvOtherConfigFlag
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvPreferredRouterFlag
+    value: ""
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvReachableTime
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.AdvRetransTimer
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.Interface
+    value: ""
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.ManualPrefixes
+    value: ""
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.MaxRtrAdvInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.MinRtrAdvInterval
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.OptionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.Prefixes
+    value: ""
+  - path: Device.RouterAdvertisement.InterfaceSetting.1.Status
+    value: ""
+  - path: Device.RouterAdvertisement.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Routing.RouteInformation.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.Interface
+    value: ""
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.PreferredRouteFlag
+    value: ""
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.Prefix
+    value: ""
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.RouteLifetime
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.SourceRouter
+    value: ""
+  - path: Device.Routing.RouteInformation.InterfaceSetting.1.Status
+    value: ""
+  - path: Device.Routing.RouteInformation.InterfaceSettingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Routing.Router.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Routing.Router.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.DestIPAddress
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.DestSubnetMask
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.ForwardingMetric
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.ForwardingPolicy
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.GatewayIPAddress
+    value: "100.64.0.1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.Interface
+    value: "Device.IP.Interface.2"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.Origin
+    value: "Static"
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.StaticRoute
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Routing.Router.1.IPv4Forwarding.1.Status
+    value: "Enabled"
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.DestIPAddress
+    value: "100.64.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.DestSubnetMask
+    value: "255.192.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.ForwardingMetric
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.ForwardingPolicy
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.GatewayIPAddress
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.Interface
+    value: "Device.IP.Interface.2"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.Origin
+    value: "Static"
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.StaticRoute
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Routing.Router.1.IPv4Forwarding.2.Status
+    value: "Enabled"
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.DestIPAddress
+    value: "192.168.1.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.DestSubnetMask
+    value: "255.255.255.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.ForwardingMetric
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.ForwardingPolicy
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.GatewayIPAddress
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.Interface
+    value: "Device.IP.Interface.1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.Origin
+    value: "Static"
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.StaticRoute
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Routing.Router.1.IPv4Forwarding.3.Status
+    value: "Enabled"
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.DestIPAddress
+    value: "224.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.DestSubnetMask
+    value: "240.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.ForwardingMetric
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.ForwardingPolicy
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.GatewayIPAddress
+    value: "0.0.0.0"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.Interface
+    value: "Device.IP.Interface.2"
+    writable: true
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.Origin
+    value: "Static"
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.StaticRoute
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Routing.Router.1.IPv4Forwarding.4.Status
+    value: "Enabled"
+  - path: Device.Routing.Router.1.IPv4ForwardingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.Routing.Router.1.IPv6ForwardingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Routing.Router.1.Status
+    value: "Enabled"
+  - path: Device.Routing.RouterNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"

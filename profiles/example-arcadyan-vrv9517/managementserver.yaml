@@ -1,0 +1,126 @@
+# Device.ManagementServer. ConnectionRequestURL is overwritten by the
+# connection-request listener at start; credentials are placeholders.
+
+parameters:
+  - path: Device.ManagementServer.AliasBasedAddressing
+    type: xsd:boolean
+    value: "0"
+  - path: Device.ManagementServer.AutoCreateInstances
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.CWMPRetryIntervalMultiplier
+    type: xsd:unsignedInt
+    value: "2000"
+    writable: true
+  - path: Device.ManagementServer.CWMPRetryMinimumWaitInterval
+    type: xsd:unsignedInt
+    value: "5"
+    writable: true
+  - path: Device.ManagementServer.ConnectionRequestPassword
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.ConnectionRequestURL
+    value: "http://192.0.2.1:7547/"
+  - path: Device.ManagementServer.ConnectionRequestUsername
+    value: "acs"
+    writable: true
+  - path: Device.ManagementServer.DefaultActiveNotificationThrottle
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.DelayReboot
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.DownloadProgressURL
+    value: ""
+  - path: Device.ManagementServer.EmbeddedDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ManagementServer.EnableCWMP
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ManagementServer.HTTPConnectionRequestEnable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ManagementServer.InstanceMode
+    value: "InstanceNumber"
+    writable: true
+  - path: Device.ManagementServer.KickURL
+    value: ""
+  - path: Device.ManagementServer.ManageableDeviceNotificationLimit
+    type: xsd:unsignedInt
+    value: "30"
+    writable: true
+  - path: Device.ManagementServer.ManageableDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ManagementServer.NATDetected
+    type: xsd:boolean
+    value: "0"
+  - path: Device.ManagementServer.ParameterKey
+    value: ""
+  - path: Device.ManagementServer.Password
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.PeriodicInformEnable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ManagementServer.PeriodicInformInterval
+    type: xsd:unsignedInt
+    value: "3600"
+    writable: true
+  - path: Device.ManagementServer.PeriodicInformTime
+    type: xsd:dateTime
+    value: "2001-01-01T00:08:47Z"
+    writable: true
+  - path: Device.ManagementServer.STUNEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.STUNMaximumKeepAlivePeriod
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.STUNMinimumKeepAlivePeriod
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.STUNPassword
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.STUNServerAddress
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.STUNServerPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.STUNUsername
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.ScheduleReboot
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+    writable: true
+  - path: Device.ManagementServer.SupportedConnReqMethods
+    value: "HTTP"
+  - path: Device.ManagementServer.UDPConnectionRequestAddress
+    value: ""
+  - path: Device.ManagementServer.URL
+    value: ""
+    writable: true
+  - path: Device.ManagementServer.UpgradesManaged
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ManagementServer.Username
+    value: "cpe"
+    writable: true
+  - path: Device.ManagementServer.VirtualDeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
