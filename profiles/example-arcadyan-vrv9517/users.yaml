@@ -1,0 +1,63 @@
+# Device.Users, UserInterface and LANConfigSecurity. User.1 is the only
+# local account and the one with RemoteAccessCapable set.
+
+parameters:
+  - path: Device.LANConfigSecurity.ConfigPassword
+    value: ""
+    writable: true
+  - path: Device.UserInterface.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.UserInterface.PasswordRequired
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.UserInterface.PasswordReset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.UserInterface.PasswordUserSelectable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.UserInterface.RemoteAccess.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.UserInterface.RemoteAccess.Port
+    type: xsd:unsignedInt
+    value: "6969"
+    writable: true
+  - path: Device.UserInterface.RemoteAccess.Protocol
+    value: "HTTP"
+    writable: true
+  - path: Device.UserInterface.RemoteAccess.SupportedProtocols
+    value: "HTTP,HTTPS"
+  - path: Device.UserInterface.UpgradeAvailable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Users.User.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Users.User.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Users.User.1.Language
+    value: "en"
+    writable: true
+  - path: Device.Users.User.1.Password
+    value: ""
+    writable: true
+  - path: Device.Users.User.1.RemoteAccessCapable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Users.User.1.Username
+    value: ""
+    writable: true
+  - path: Device.Users.UserNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"

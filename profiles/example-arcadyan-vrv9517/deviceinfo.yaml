@@ -1,0 +1,2292 @@
+# Device.DeviceInfo and GatewayInfo. Manufacturer, OUI, model and
+# product class are the unit's own strings; SerialNumber is the fleet
+# base the serial pattern in _top.yaml expands. The process table is
+# the list from one boot of the surveyed unit.
+
+parameters:
+  - path: Device.DeviceInfo.AdditionalHardwareVersion
+    value: ""
+  - path: Device.DeviceInfo.AdditionalSoftwareVersion
+    value: "build02"
+  - path: Device.DeviceInfo.Description
+    value: "VRV9517"
+  - path: Device.DeviceInfo.DeviceCategory
+    value: ""
+  - path: Device.DeviceInfo.DeviceLog
+    value: ""
+  - path: Device.DeviceInfo.FirstUseDate
+    type: xsd:dateTime
+    value: "2026-12-18T00:50:45Z"
+  - path: Device.DeviceInfo.HardwareVersion
+    value: "R01"
+  - path: Device.DeviceInfo.Manufacturer
+    value: "Arcadyan"
+  - path: Device.DeviceInfo.ManufacturerOUI
+    value: "507E5D"
+  - path: Device.DeviceInfo.MemoryStatus.Free
+    type: xsd:unsignedInt
+    value: "241152"
+  - path: Device.DeviceInfo.MemoryStatus.Total
+    type: xsd:unsignedInt
+    value: "441208"
+  - path: Device.DeviceInfo.ModelName
+    value: "VRV9517"
+  - path: Device.DeviceInfo.ModelNumber
+    value: ""
+  - path: Device.DeviceInfo.ProcessStatus.CPUUsage
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.Command
+    value: "init"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.PID
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.Size
+    type: xsd:unsignedInt
+    value: "3076"
+  - path: Device.DeviceInfo.ProcessStatus.Process.1.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.Command
+    value: "[migration/0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.PID
+    type: xsd:unsignedInt
+    value: "10"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.10.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.Command
+    value: "arc_qos"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.PID
+    type: xsd:unsignedInt
+    value: "1647"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.Size
+    type: xsd:unsignedInt
+    value: "2392"
+  - path: Device.DeviceInfo.ProcessStatus.Process.100.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.Command
+    value: "/sbin/arc_hotplugd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.PID
+    type: xsd:unsignedInt
+    value: "1649"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.Size
+    type: xsd:unsignedInt
+    value: "19964"
+  - path: Device.DeviceInfo.ProcessStatus.Process.101.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.Command
+    value: "[kworker/1:2]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.PID
+    type: xsd:unsignedInt
+    value: "1899"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.102.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.Command
+    value: "[kworker/1:3]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.PID
+    type: xsd:unsignedInt
+    value: "1901"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.103.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.Command
+    value: "/usr/bin/ltecommander"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.PID
+    type: xsd:unsignedInt
+    value: "1967"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.Size
+    type: xsd:unsignedInt
+    value: "15464"
+  - path: Device.DeviceInfo.ProcessStatus.Process.104.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.Command
+    value: "syslogd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.PID
+    type: xsd:unsignedInt
+    value: "2295"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.Size
+    type: xsd:unsignedInt
+    value: "3076"
+  - path: Device.DeviceInfo.ProcessStatus.Process.105.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.Command
+    value: "arc_syslogd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.PID
+    type: xsd:unsignedInt
+    value: "2300"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.Size
+    type: xsd:unsignedInt
+    value: "2116"
+  - path: Device.DeviceInfo.ProcessStatus.Process.106.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.Command
+    value: "autowandetect"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.PID
+    type: xsd:unsignedInt
+    value: "2310"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.Size
+    type: xsd:unsignedInt
+    value: "39180"
+  - path: Device.DeviceInfo.ProcessStatus.Process.107.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.Command
+    value: "[dsl0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.PID
+    type: xsd:unsignedInt
+    value: "2393"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.108.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.Command
+    value: "/bin/eapd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.PID
+    type: xsd:unsignedInt
+    value: "3124"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.Size
+    type: xsd:unsignedInt
+    value: "2456"
+  - path: Device.DeviceInfo.ProcessStatus.Process.109.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.Command
+    value: "[watchdog/0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.PID
+    type: xsd:unsignedInt
+    value: "11"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.11.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.Command
+    value: "/bin/nas"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.PID
+    type: xsd:unsignedInt
+    value: "3135"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.Size
+    type: xsd:unsignedInt
+    value: "3088"
+  - path: Device.DeviceInfo.ProcessStatus.Process.110.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.Command
+    value: "arc_wlledd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.PID
+    type: xsd:unsignedInt
+    value: "3142"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.Size
+    type: xsd:unsignedInt
+    value: "2720"
+  - path: Device.DeviceInfo.ProcessStatus.Process.111.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.Command
+    value: "/bin/acsd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.PID
+    type: xsd:unsignedInt
+    value: "3853"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.Size
+    type: xsd:unsignedInt
+    value: "2660"
+  - path: Device.DeviceInfo.ProcessStatus.Process.112.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.Command
+    value: "httpd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.PID
+    type: xsd:unsignedInt
+    value: "3904"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.Size
+    type: xsd:unsignedInt
+    value: "99792"
+  - path: Device.DeviceInfo.ProcessStatus.Process.113.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.Command
+    value: "sh"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.PID
+    type: xsd:unsignedInt
+    value: "3922"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.Size
+    type: xsd:unsignedInt
+    value: "3408"
+  - path: Device.DeviceInfo.ProcessStatus.Process.114.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.Command
+    value: "sleep"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.PID
+    type: xsd:unsignedInt
+    value: "3925"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.Size
+    type: xsd:unsignedInt
+    value: "2944"
+  - path: Device.DeviceInfo.ProcessStatus.Process.115.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.Command
+    value: "pc_list_daemon"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.PID
+    type: xsd:unsignedInt
+    value: "3965"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.Size
+    type: xsd:unsignedInt
+    value: "2532"
+  - path: Device.DeviceInfo.ProcessStatus.Process.116.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.Command
+    value: "mcpd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.PID
+    type: xsd:unsignedInt
+    value: "3992"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.Size
+    type: xsd:unsignedInt
+    value: "3380"
+  - path: Device.DeviceInfo.ProcessStatus.Process.117.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.Command
+    value: "arc_firewalld"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.PID
+    type: xsd:unsignedInt
+    value: "4045"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.Size
+    type: xsd:unsignedInt
+    value: "2284"
+  - path: Device.DeviceInfo.ProcessStatus.Process.118.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.Command
+    value: "crond"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.PID
+    type: xsd:unsignedInt
+    value: "4046"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.Size
+    type: xsd:unsignedInt
+    value: "3204"
+  - path: Device.DeviceInfo.ProcessStatus.Process.119.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.Command
+    value: "[watchdog/1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.PID
+    type: xsd:unsignedInt
+    value: "12"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.12.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.Command
+    value: "[ATDP_KD]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.PID
+    type: xsd:unsignedInt
+    value: "4116"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.120.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.Command
+    value: "[ATDP_BRI_KD]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.PID
+    type: xsd:unsignedInt
+    value: "4117"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.121.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.Command
+    value: "tr69"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.PID
+    type: xsd:unsignedInt
+    value: "4131"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.Size
+    type: xsd:unsignedInt
+    value: "15000"
+  - path: Device.DeviceInfo.ProcessStatus.Process.122.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.Command
+    value: "owl"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.PID
+    type: xsd:unsignedInt
+    value: "4133"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.Size
+    type: xsd:unsignedInt
+    value: "83912"
+  - path: Device.DeviceInfo.ProcessStatus.Process.123.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.Command
+    value: "[kworker/0:3]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.PID
+    type: xsd:unsignedInt
+    value: "4164"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.124.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.Command
+    value: "owl_monitor"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.PID
+    type: xsd:unsignedInt
+    value: "4217"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.Size
+    type: xsd:unsignedInt
+    value: "1696"
+  - path: Device.DeviceInfo.ProcessStatus.Process.125.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.Command
+    value: "/usr/sbin/dhclient"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.PID
+    type: xsd:unsignedInt
+    value: "4838"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.Size
+    type: xsd:unsignedInt
+    value: "2572"
+  - path: Device.DeviceInfo.ProcessStatus.Process.126.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.Command
+    value: "miniupnpd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.PID
+    type: xsd:unsignedInt
+    value: "5030"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.Size
+    type: xsd:unsignedInt
+    value: "1948"
+  - path: Device.DeviceInfo.ProcessStatus.Process.127.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.Command
+    value: "dnsmasq"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.PID
+    type: xsd:unsignedInt
+    value: "5122"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.Size
+    type: xsd:unsignedInt
+    value: "2000"
+  - path: Device.DeviceInfo.ProcessStatus.Process.128.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.Command
+    value: "dhcpd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.PID
+    type: xsd:unsignedInt
+    value: "5128"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.Size
+    type: xsd:unsignedInt
+    value: "4264"
+  - path: Device.DeviceInfo.ProcessStatus.Process.129.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.Command
+    value: "[migration/1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.PID
+    type: xsd:unsignedInt
+    value: "13"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.13.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.Command
+    value: "arc_ntpdaemon"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.PID
+    type: xsd:unsignedInt
+    value: "5140"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.Size
+    type: xsd:unsignedInt
+    value: "2532"
+  - path: Device.DeviceInfo.ProcessStatus.Process.130.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.Command
+    value: "mDNSResponderPosix"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.PID
+    type: xsd:unsignedInt
+    value: "5205"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.Size
+    type: xsd:unsignedInt
+    value: "1996"
+  - path: Device.DeviceInfo.ProcessStatus.Process.131.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.Command
+    value: "sh"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.PID
+    type: xsd:unsignedInt
+    value: "5342"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.Size
+    type: xsd:unsignedInt
+    value: "3408"
+  - path: Device.DeviceInfo.ProcessStatus.Process.132.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.Command
+    value: "sleep"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.PID
+    type: xsd:unsignedInt
+    value: "5343"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.Size
+    type: xsd:unsignedInt
+    value: "2944"
+  - path: Device.DeviceInfo.ProcessStatus.Process.133.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.Command
+    value: "ps"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.PID
+    type: xsd:unsignedInt
+    value: "5485"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.134.State
+    value: ""
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.Command
+    value: "[ksoftirqd/1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.PID
+    type: xsd:unsignedInt
+    value: "14"
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.14.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.Command
+    value: "[kworker/1:0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.PID
+    type: xsd:unsignedInt
+    value: "15"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.15.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.Command
+    value: "[kworker/1:0H]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.PID
+    type: xsd:unsignedInt
+    value: "16"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.16.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.Command
+    value: "[khelper]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.PID
+    type: xsd:unsignedInt
+    value: "17"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.17.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.Command
+    value: "[kworker/u4:1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.PID
+    type: xsd:unsignedInt
+    value: "18"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.18.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.Command
+    value: "[writeback]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.PID
+    type: xsd:unsignedInt
+    value: "126"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.19.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.Command
+    value: "[kthreadd]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.PID
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.2.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.Command
+    value: "[kworker/1:1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.PID
+    type: xsd:unsignedInt
+    value: "128"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.20.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.Command
+    value: "[crypto]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.PID
+    type: xsd:unsignedInt
+    value: "129"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.21.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.Command
+    value: "[bioset]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.PID
+    type: xsd:unsignedInt
+    value: "130"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.22.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.Command
+    value: "[kblockd]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.PID
+    type: xsd:unsignedInt
+    value: "132"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.23.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.Command
+    value: "[skb_free_task]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.PID
+    type: xsd:unsignedInt
+    value: "155"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.24.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.Command
+    value: "[bcmFapDrv]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.PID
+    type: xsd:unsignedInt
+    value: "156"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.25.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.Command
+    value: "[mptcp_wq]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.PID
+    type: xsd:unsignedInt
+    value: "169"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.26.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.Command
+    value: "[kswapd0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.PID
+    type: xsd:unsignedInt
+    value: "178"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.27.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.Command
+    value: "[fsnotify_mark]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.PID
+    type: xsd:unsignedInt
+    value: "179"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.28.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.Command
+    value: "[cfinteractive]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.PID
+    type: xsd:unsignedInt
+    value: "308"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.29.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.Command
+    value: "[ksoftirqd/0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.PID
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.3.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.Command
+    value: "[kworker/0:1]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.PID
+    type: xsd:unsignedInt
+    value: "317"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.30.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.Command
+    value: "[linkwatch]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.PID
+    type: xsd:unsignedInt
+    value: "329"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.31.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.Command
+    value: "[ipv6_addrconf]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.PID
+    type: xsd:unsignedInt
+    value: "330"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.32.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.Command
+    value: "[deferwq]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.PID
+    type: xsd:unsignedInt
+    value: "344"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.33.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.Command
+    value: "[ubi_bgt0d]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.PID
+    type: xsd:unsignedInt
+    value: "349"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.34.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.Command
+    value: "[ubi_bgt1d]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.PID
+    type: xsd:unsignedInt
+    value: "368"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.35.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.Command
+    value: "[ubifs_bgt1_0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.PID
+    type: xsd:unsignedInt
+    value: "380"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.36.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.Command
+    value: "[ubi_bgt2d]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.PID
+    type: xsd:unsignedInt
+    value: "385"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.37.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.Command
+    value: "/usr/sbin/dbus-daemon"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.PID
+    type: xsd:unsignedInt
+    value: "503"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.Size
+    type: xsd:unsignedInt
+    value: "3088"
+  - path: Device.DeviceInfo.ProcessStatus.Process.38.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.Command
+    value: "/usr/sbin/midcore"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.PID
+    type: xsd:unsignedInt
+    value: "505"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.Size
+    type: xsd:unsignedInt
+    value: "3528"
+  - path: Device.DeviceInfo.ProcessStatus.Process.39.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.Command
+    value: "[kworker/0:0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.PID
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.4.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.Command
+    value: "/usr/sbin/mng"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.PID
+    type: xsd:unsignedInt
+    value: "507"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.Size
+    type: xsd:unsignedInt
+    value: "2528"
+  - path: Device.DeviceInfo.ProcessStatus.Process.40.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.PID
+    type: xsd:unsignedInt
+    value: "510"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.Size
+    type: xsd:unsignedInt
+    value: "3612"
+  - path: Device.DeviceInfo.ProcessStatus.Process.41.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.PID
+    type: xsd:unsignedInt
+    value: "511"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.Size
+    type: xsd:unsignedInt
+    value: "3612"
+  - path: Device.DeviceInfo.ProcessStatus.Process.42.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.PID
+    type: xsd:unsignedInt
+    value: "512"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.43.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.PID
+    type: xsd:unsignedInt
+    value: "513"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.Size
+    type: xsd:unsignedInt
+    value: "3640"
+  - path: Device.DeviceInfo.ProcessStatus.Process.44.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.PID
+    type: xsd:unsignedInt
+    value: "514"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.45.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.PID
+    type: xsd:unsignedInt
+    value: "515"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.46.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.PID
+    type: xsd:unsignedInt
+    value: "516"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.47.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.PID
+    type: xsd:unsignedInt
+    value: "517"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.Size
+    type: xsd:unsignedInt
+    value: "3624"
+  - path: Device.DeviceInfo.ProcessStatus.Process.48.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.PID
+    type: xsd:unsignedInt
+    value: "518"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.49.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.Command
+    value: "[kworker/0:0H]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.PID
+    type: xsd:unsignedInt
+    value: "5"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.5.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.PID
+    type: xsd:unsignedInt
+    value: "519"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.50.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.PID
+    type: xsd:unsignedInt
+    value: "520"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.51.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.PID
+    type: xsd:unsignedInt
+    value: "521"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.52.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.PID
+    type: xsd:unsignedInt
+    value: "522"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.Size
+    type: xsd:unsignedInt
+    value: "3612"
+  - path: Device.DeviceInfo.ProcessStatus.Process.53.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.PID
+    type: xsd:unsignedInt
+    value: "523"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.Size
+    type: xsd:unsignedInt
+    value: "3624"
+  - path: Device.DeviceInfo.ProcessStatus.Process.54.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.PID
+    type: xsd:unsignedInt
+    value: "524"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.55.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.PID
+    type: xsd:unsignedInt
+    value: "525"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.56.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.PID
+    type: xsd:unsignedInt
+    value: "526"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.57.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.PID
+    type: xsd:unsignedInt
+    value: "527"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.58.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.PID
+    type: xsd:unsignedInt
+    value: "528"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.Size
+    type: xsd:unsignedInt
+    value: "3636"
+  - path: Device.DeviceInfo.ProcessStatus.Process.59.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.Command
+    value: "[kworker/u4:0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.PID
+    type: xsd:unsignedInt
+    value: "6"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.6.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.PID
+    type: xsd:unsignedInt
+    value: "529"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.60.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.PID
+    type: xsd:unsignedInt
+    value: "530"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.Size
+    type: xsd:unsignedInt
+    value: "3628"
+  - path: Device.DeviceInfo.ProcessStatus.Process.61.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.PID
+    type: xsd:unsignedInt
+    value: "531"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.62.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.PID
+    type: xsd:unsignedInt
+    value: "532"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.63.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.PID
+    type: xsd:unsignedInt
+    value: "533"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.Size
+    type: xsd:unsignedInt
+    value: "3968"
+  - path: Device.DeviceInfo.ProcessStatus.Process.64.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.PID
+    type: xsd:unsignedInt
+    value: "534"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.65.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.PID
+    type: xsd:unsignedInt
+    value: "535"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.Size
+    type: xsd:unsignedInt
+    value: "3632"
+  - path: Device.DeviceInfo.ProcessStatus.Process.66.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.PID
+    type: xsd:unsignedInt
+    value: "536"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.67.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.PID
+    type: xsd:unsignedInt
+    value: "537"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.68.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.PID
+    type: xsd:unsignedInt
+    value: "538"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.69.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.Command
+    value: "[rcu_preempt]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.PID
+    type: xsd:unsignedInt
+    value: "7"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.7.State
+    value: "Running"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.PID
+    type: xsd:unsignedInt
+    value: "539"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.70.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.PID
+    type: xsd:unsignedInt
+    value: "540"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.71.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.PID
+    type: xsd:unsignedInt
+    value: "541"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.72.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.PID
+    type: xsd:unsignedInt
+    value: "542"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.Size
+    type: xsd:unsignedInt
+    value: "3612"
+  - path: Device.DeviceInfo.ProcessStatus.Process.73.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.PID
+    type: xsd:unsignedInt
+    value: "543"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.74.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.PID
+    type: xsd:unsignedInt
+    value: "544"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.75.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.PID
+    type: xsd:unsignedInt
+    value: "545"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.76.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.PID
+    type: xsd:unsignedInt
+    value: "546"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.Size
+    type: xsd:unsignedInt
+    value: "3620"
+  - path: Device.DeviceInfo.ProcessStatus.Process.77.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.PID
+    type: xsd:unsignedInt
+    value: "547"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.Size
+    type: xsd:unsignedInt
+    value: "3616"
+  - path: Device.DeviceInfo.ProcessStatus.Process.78.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.Command
+    value: "/usr/sbin/arca-agent-loader"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.PID
+    type: xsd:unsignedInt
+    value: "548"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.Size
+    type: xsd:unsignedInt
+    value: "3640"
+  - path: Device.DeviceInfo.ProcessStatus.Process.79.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.Command
+    value: "[rcu_sched]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.PID
+    type: xsd:unsignedInt
+    value: "8"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.8.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.Command
+    value: "arc_nvram_sync"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.PID
+    type: xsd:unsignedInt
+    value: "551"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.Size
+    type: xsd:unsignedInt
+    value: "2304"
+  - path: Device.DeviceInfo.ProcessStatus.Process.80.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.Command
+    value: "arc_ledd"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.PID
+    type: xsd:unsignedInt
+    value: "559"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.Size
+    type: xsd:unsignedInt
+    value: "2308"
+  - path: Device.DeviceInfo.ProcessStatus.Process.81.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.Command
+    value: "/sbin/arc_gpiod"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.PID
+    type: xsd:unsignedInt
+    value: "716"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.Size
+    type: xsd:unsignedInt
+    value: "2376"
+  - path: Device.DeviceInfo.ProcessStatus.Process.82.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.Command
+    value: "[bcmxtm_rx]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.PID
+    type: xsd:unsignedInt
+    value: "1126"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.83.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.Command
+    value: "[bcmFlwStatsTask]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.PID
+    type: xsd:unsignedInt
+    value: "1134"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.84.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.Command
+    value: "[bcmsw_rx]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.PID
+    type: xsd:unsignedInt
+    value: "1172"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.85.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.Command
+    value: "[bcmsw]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.PID
+    type: xsd:unsignedInt
+    value: "1188"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.86.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.Command
+    value: "[scsi_eh_0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.PID
+    type: xsd:unsignedInt
+    value: "1230"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.87.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.Command
+    value: "[scsi_tmf_0]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.PID
+    type: xsd:unsignedInt
+    value: "1231"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.88.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.Command
+    value: "[kworker/u4:2]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.PID
+    type: xsd:unsignedInt
+    value: "1234"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.89.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.Command
+    value: "[rcu_bh]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.PID
+    type: xsd:unsignedInt
+    value: "9"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.9.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.Command
+    value: "[dhd_watchdog_th]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.PID
+    type: xsd:unsignedInt
+    value: "1257"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.90.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.Command
+    value: "[dhd0_dpc]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.PID
+    type: xsd:unsignedInt
+    value: "1258"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.91.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.Command
+    value: "[wfd0-thrd]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.PID
+    type: xsd:unsignedInt
+    value: "1259"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.92.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.Command
+    value: "[dhd_watchdog_th]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.PID
+    type: xsd:unsignedInt
+    value: "1263"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.93.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.Command
+    value: "[dhd1_dpc]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.PID
+    type: xsd:unsignedInt
+    value: "1264"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.94.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.Command
+    value: "[wfd1-thrd]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.PID
+    type: xsd:unsignedInt
+    value: "1265"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.95.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.Command
+    value: "/bin/swmdk"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.PID
+    type: xsd:unsignedInt
+    value: "1442"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.Size
+    type: xsd:unsignedInt
+    value: "19964"
+  - path: Device.DeviceInfo.ProcessStatus.Process.96.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.Command
+    value: "[kbdmf_shell]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.PID
+    type: xsd:unsignedInt
+    value: "1455"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.97.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.Command
+    value: "[kworker/0:2]"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.PID
+    type: xsd:unsignedInt
+    value: "1542"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.Size
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.98.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.CPUTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.Command
+    value: "/bin/lld2d"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.PID
+    type: xsd:unsignedInt
+    value: "1597"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.Priority
+    type: xsd:unsignedInt
+    value: "20"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.Size
+    type: xsd:unsignedInt
+    value: "2440"
+  - path: Device.DeviceInfo.ProcessStatus.Process.99.State
+    value: "Sleeping"
+  - path: Device.DeviceInfo.ProcessStatus.ProcessNumberOfEntries
+    type: xsd:unsignedInt
+    value: "134"
+  - path: Device.DeviceInfo.Processor.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DeviceInfo.Processor.1.Architecture
+    value: "armv7l"
+  - path: Device.DeviceInfo.ProcessorNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DeviceInfo.ProductClass
+    value: "VRV9517"
+  - path: Device.DeviceInfo.ProvisioningCode
+    value: ""
+    writable: true
+  - path: Device.DeviceInfo.SerialNumber
+    value: "BASE"
+  - path: Device.DeviceInfo.SoftwareVersion
+    value: "v6.00.18_build02"
+  - path: Device.DeviceInfo.SupportedDataModel.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DeviceInfo.SupportedDataModel.1.Features
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.1.URL
+    value: "http://www.broadband-forum.org/cwmp/tr-181-2-10-0.xml"
+  - path: Device.DeviceInfo.SupportedDataModel.1.URN
+    value: "urn:broadband-forum-org:cwmp:datamodel-1-5"
+  - path: Device.DeviceInfo.SupportedDataModel.1.UUID
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.DeviceInfo.SupportedDataModel.2.Features
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.2.URL
+    value: "http://www.broadband-forum.org/cwmp/tr-157-1-5-0.xml"
+  - path: Device.DeviceInfo.SupportedDataModel.2.URN
+    value: "urn:broadband-forum-org:tr-157-1-5-0"
+  - path: Device.DeviceInfo.SupportedDataModel.2.UUID
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.DeviceInfo.SupportedDataModel.3.Features
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.3.URL
+    value: "http://www.broadband-forum.org/cwmp/tr-143-1-0-2.xml"
+  - path: Device.DeviceInfo.SupportedDataModel.3.URN
+    value: "urn:broadband-forum-org:tr-143-1-0-2"
+  - path: Device.DeviceInfo.SupportedDataModel.3.UUID
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.DeviceInfo.SupportedDataModel.4.Features
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModel.4.URL
+    value: "http://www.broadband-forum.org/cwmp/tr-104-2-0-0.xml"
+  - path: Device.DeviceInfo.SupportedDataModel.4.URN
+    value: "urn:broadband-forum-org:tr-104-2-0-0"
+  - path: Device.DeviceInfo.SupportedDataModel.4.UUID
+    value: ""
+  - path: Device.DeviceInfo.SupportedDataModelNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.DeviceInfo.UpTime
+    type: xsd:unsignedInt
+    value: "80"
+  - path: Device.DeviceInfo.VendorConfigFile.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DeviceInfo.VendorConfigFile.1.Date
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.DeviceInfo.VendorConfigFile.1.Description
+    value: "User config file."
+  - path: Device.DeviceInfo.VendorConfigFile.1.Name
+    value: "config.cfg"
+  - path: Device.DeviceInfo.VendorConfigFile.1.UseForBackupRestore
+    type: xsd:boolean
+    value: "0"
+  - path: Device.DeviceInfo.VendorConfigFile.1.Version
+    value: "v6.00.18"
+  - path: Device.DeviceInfo.VendorConfigFileNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DeviceInfo.VendorLogFile.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DeviceInfo.VendorLogFile.1.MaximumSize
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DeviceInfo.VendorLogFile.1.Name
+    value: "/tmp/sys_log.log"
+  - path: Device.DeviceInfo.VendorLogFile.1.Persistent
+    type: xsd:boolean
+    value: "0"
+  - path: Device.DeviceInfo.VendorLogFileNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.GatewayInfo.ManufacturerOUI
+    value: ""
+  - path: Device.GatewayInfo.ProductClass
+    value: ""
+  - path: Device.GatewayInfo.SerialNumber
+    value: ""
+  - path: Device.RootDataModelVersion
+    value: "2.10"
