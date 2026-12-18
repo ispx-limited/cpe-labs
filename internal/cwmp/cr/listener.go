@@ -97,10 +97,47 @@ type Listener struct {
 	addr    *net.TCPAddr // populated after Start
 }
 
-// endpointState carries per-Endpoint throttle bookkeeping.
+// Reachability is how an endpoint treats a connection request before
+// anything else looks at it. It models the path between the ACS and the
+// CPE, not the CPE's own behavior: a firewall, a NAT or a routing fault
+// in front of the device.
+type Reachability int
+
+const (
+	// Answer is the default: the request is authenticated, throttled
+	// and answered.
+	Answer Reachability = iota
+	// Silent accepts the connection and never answers, so the ACS
+	// waits out its own timeout. This is what a filtered port looks
+	// like to an HTTP client that has no route back.
+	Silent
+	// Refuse closes the connection without a response, which the ACS
+	// sees as a reset.
+	Refuse
+)
+
+// endpointState carries per-Endpoint throttle bookkeeping and the
+// endpoint's reachability.
 type endpointState struct {
-	mu          sync.Mutex
-	lastAllowed time.Time
+	mu           sync.Mutex
+	lastAllowed  time.Time
+	reachability Reachability
+}
+
+// SetReachability changes how the endpoint registered at path treats
+// connection requests from now on. Safe to call while serving.
+func (l *Listener) SetReachability(path string, r Reachability) error {
+	l.mu.Lock()
+	st, ok := l.states[path]
+	l.mu.Unlock()
+	if !ok {
+		return cpeerr.Wrap("cr.SetReachability", cpeerr.KindNotFound,
+			fmt.Errorf("no endpoint registered at %q", path))
+	}
+	st.mu.Lock()
+	st.reachability = r
+	st.mu.Unlock()
+	return nil
 }
 
 // NewListener constructs a Listener. The socket is not bound until
@@ -253,6 +290,23 @@ func (l *Listener) handlerFor(ep Endpoint, st *endpointState) http.HandlerFunc {
 			// so a registered "/cr" does not also match "/cr/extra".
 			http.NotFound(w, r)
 			return
+		}
+		st.mu.Lock()
+		reach := st.reachability
+		st.mu.Unlock()
+		switch reach {
+		case Silent:
+			// Hold the connection until the caller gives up.
+			<-r.Context().Done()
+			return
+		case Refuse:
+			if hj, ok := w.(http.Hijacker); ok {
+				if conn, _, err := hj.Hijack(); err == nil {
+					_ = conn.Close()
+					return
+				}
+			}
+			panic(http.ErrAbortHandler)
 		}
 		if r.Method != http.MethodGet {
 			w.Header().Set("Allow", http.MethodGet)

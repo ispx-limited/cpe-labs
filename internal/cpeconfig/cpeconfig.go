@@ -42,6 +42,11 @@ type Config struct {
 	CRPath        string        `yaml:"crPath"`
 	CRPublishPath string        `yaml:"crPublishPath"`
 
+	// ControlAddr binds the local control API (package control). Empty,
+	// the default, leaves it off: it has no authentication and can
+	// change any device in the fleet.
+	ControlAddr string `yaml:"controlAddr"`
+
 	// CRAdvertiseHost replaces the host in the ConnectionRequestURL the
 	// CPE publishes to the ACS. Empty keeps the bound address, which is
 	// right on one host and wrong everywhere else: a container or a
@@ -118,6 +123,7 @@ var knownEnvKeys = map[string]struct{}{
 	envPrefix + "CR_PATH":           {},
 	envPrefix + "CR_PUBLISH_PATH":   {},
 	envPrefix + "CR_ADVERTISE_HOST": {},
+	envPrefix + "CONTROL_ADDR":      {},
 	envPrefix + "FLEET_OFFSET":      {},
 	envPrefix + "BOOT_RAMP":         {},
 }
@@ -281,6 +287,9 @@ func applyEnv(env map[string]string, cfg *Config) error {
 	if v, ok := env[envPrefix+"CR_BIND_ADDR"]; ok && v != "" {
 		cfg.CRBindAddr = v
 	}
+	if v, ok := env[envPrefix+"CONTROL_ADDR"]; ok && v != "" {
+		cfg.ControlAddr = v
+	}
 	if v, ok := env[envPrefix+"CR_PATH"]; ok && v != "" {
 		cfg.CRPath = v
 	}
@@ -344,6 +353,7 @@ func applyFlags(args []string, cfg *Config) error {
 	crPath := fs.String("cr-path", cfg.CRPath, "URL path the connection-request listener serves")
 	crPublishPath := fs.String("cr-publish-path", cfg.CRPublishPath, "parameter-tree path where the listener URL is published")
 	crAdvertiseHost := fs.String("cr-advertise-host", cfg.CRAdvertiseHost, "host to publish in the ConnectionRequestURL instead of the bound address")
+	controlAddr := fs.String("control-addr", cfg.ControlAddr, "TCP address to bind the local control API, which changes device state without the ACS (empty disables it; no authentication)")
 	fleetOffset := fs.Int("fleet-offset", derefInt(cfg.FleetOffset), "shift every instance index by this amount so shards produce disjoint fleets")
 	bootRamp := fs.Duration("boot-ramp", derefDuration(cfg.BootRamp), "spread the fleet's bootstrap Informs evenly across this window (e.g. 10m)")
 	uspBroker := fs.String("usp-broker", cfg.USPBroker, "USP MQTT broker host:port (enables the TR-369 agent)")
@@ -388,6 +398,7 @@ func applyFlags(args []string, cfg *Config) error {
 	cfg.CRPath = *crPath
 	cfg.CRPublishPath = *crPublishPath
 	cfg.CRAdvertiseHost = *crAdvertiseHost
+	cfg.ControlAddr = *controlAddr
 	cfg.USPBroker = *uspBroker
 	cfg.USPControllerID = *uspControllerID
 	cfg.USPMQTTSecret = *uspMQTTSecret

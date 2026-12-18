@@ -63,6 +63,7 @@ nav:
       - Value Generators: guides/generators.md
       - Periodic Inform Scheduler: guides/scheduler.md
       - Connection Request Listener: guides/connection-request.md
+      - Local Control: guides/local-control.md
       - Firmware Upgrades: guides/firmware.md
       - Software Modules: guides/software-modules.md
       - Pointing at an ACS: guides/acs-integration.md

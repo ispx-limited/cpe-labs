@@ -35,6 +35,14 @@ For TR-369 (USP) mode, `--acs-url` may be omitted as long as `--usp-broker` is s
 
 See [Connection Request Listener](../guides/connection-request.md) for a deeper treatment.
 
+## Local control
+
+| Flag | Env | YAML | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `--control-addr` | `CPE_SIM_CONTROL_ADDR` | `controlAddr` | "" | TCP bind address for the local control API, which changes device state without going through the ACS. Empty leaves it off. It has no authentication: bind it to loopback or a lab network. |
+
+See [Local Control](../guides/local-control.md).
+
 ## Process / runtime
 
 | Flag | Env | YAML | Default | Notes |
