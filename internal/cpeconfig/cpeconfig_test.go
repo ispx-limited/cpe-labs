@@ -756,3 +756,42 @@ func TestLoadCRAdvertiseHostRejectsURL(t *testing.T) {
 		t.Fatal("a URL must reject; it would be pasted straight into the published ConnectionRequestURL")
 	}
 }
+
+// The control API is off unless an address is given, from any of the
+// three places a setting can come from.
+func TestLoadControlAddr(t *testing.T) {
+	t.Parallel()
+
+	cfg, err := cpeconfig.Load(nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.ControlAddr != "" {
+		t.Errorf("default ControlAddr = %q, want it off", cfg.ControlAddr)
+	}
+
+	cfg, err = cpeconfig.Load(nil, map[string]string{"CPE_SIM_CONTROL_ADDR": "127.0.0.1:9100"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.ControlAddr != "127.0.0.1:9100" {
+		t.Errorf("env ControlAddr = %q", cfg.ControlAddr)
+	}
+
+	cfg, err = cpeconfig.Load([]string{"--control-addr", "127.0.0.1:9200"}, map[string]string{"CPE_SIM_CONTROL_ADDR": "127.0.0.1:9100"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.ControlAddr != "127.0.0.1:9200" {
+		t.Errorf("flag ControlAddr = %q, want the flag to win", cfg.ControlAddr)
+	}
+
+	path := writeYAML(t, "controlAddr: 127.0.0.1:9300\n")
+	cfg, err = cpeconfig.Load([]string{"--config", path}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.ControlAddr != "127.0.0.1:9300" {
+		t.Errorf("yaml ControlAddr = %q", cfg.ControlAddr)
+	}
+}

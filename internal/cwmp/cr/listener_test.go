@@ -2,6 +2,7 @@ package cr_test
 
 import (
 	"context"
+	"errors"
 	"io"
 	"log/slog"
 	"net"
@@ -415,5 +416,88 @@ func TestListenerAdvertiseHost(t *testing.T) {
 				t.Errorf("port = %q, want the bound port", port)
 			}
 		})
+	}
+}
+
+// A silent endpoint takes the connection and says nothing, so the ACS
+// is left to its own timeout and the device is never woken.
+func TestSilentEndpointNeverAnswersAndNeverFires(t *testing.T) {
+	t.Parallel()
+
+	var fired atomic.Int32
+	l := startListener(t, cr.Endpoint{Path: "/cr", OnRequest: func(context.Context) { fired.Add(1) }})
+	if err := l.SetReachability("/cr", cr.Silent); err != nil {
+		t.Fatalf("SetReachability: %v", err)
+	}
+
+	client := &http.Client{Timeout: 300 * time.Millisecond}
+	resp, err := client.Get(l.URL("/cr"))
+	if err == nil {
+		_ = resp.Body.Close()
+		t.Fatalf("got a response (%d), want the caller to time out", resp.StatusCode)
+	}
+	var netErr net.Error
+	if !errors.As(err, &netErr) || !netErr.Timeout() {
+		t.Fatalf("error = %v, want a timeout", err)
+	}
+	if fired.Load() != 0 {
+		t.Fatal("OnRequest fired for a request the device never saw")
+	}
+}
+
+// A refusing endpoint drops the connection with no HTTP response.
+func TestRefusingEndpointClosesTheConnection(t *testing.T) {
+	t.Parallel()
+
+	var fired atomic.Int32
+	l := startListener(t, cr.Endpoint{Path: "/cr", OnRequest: func(context.Context) { fired.Add(1) }})
+	if err := l.SetReachability("/cr", cr.Refuse); err != nil {
+		t.Fatalf("SetReachability: %v", err)
+	}
+
+	resp, err := (&http.Client{Timeout: 2 * time.Second}).Get(l.URL("/cr"))
+	if err == nil {
+		_ = resp.Body.Close()
+		t.Fatalf("got a response (%d), want a closed connection", resp.StatusCode)
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		t.Fatalf("error = %v, want the connection closed, not a timeout", err)
+	}
+	if fired.Load() != 0 {
+		t.Fatal("OnRequest fired for a refused request")
+	}
+}
+
+// Reachability is a state of the path, so putting it back restores the
+// endpoint exactly.
+func TestAnswerRestoresTheEndpoint(t *testing.T) {
+	t.Parallel()
+
+	var fired atomic.Int32
+	l := startListener(t, cr.Endpoint{Path: "/cr", OnRequest: func(context.Context) { fired.Add(1) }})
+	if err := l.SetReachability("/cr", cr.Refuse); err != nil {
+		t.Fatalf("SetReachability: %v", err)
+	}
+	if err := l.SetReachability("/cr", cr.Answer); err != nil {
+		t.Fatalf("SetReachability: %v", err)
+	}
+
+	resp, err := http.Get(l.URL("/cr"))
+	if err != nil {
+		t.Fatalf("GET: %v", err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || fired.Load() != 1 {
+		t.Fatalf("status = %d, fired = %d; want 200 and one request", resp.StatusCode, fired.Load())
+	}
+}
+
+func TestSetReachabilityOnAnUnknownPathFails(t *testing.T) {
+	t.Parallel()
+
+	l := startListener(t, cr.Endpoint{Path: "/cr", OnRequest: func(context.Context) {}})
+	if err := l.SetReachability("/elsewhere", cr.Silent); err == nil {
+		t.Fatal("want an error for a path with no endpoint")
 	}
 }

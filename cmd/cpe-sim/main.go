@@ -29,6 +29,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ispx-limited/cpe-labs/internal/control"
 	"github.com/ispx-limited/cpe-labs/internal/cpeconfig"
 	"github.com/ispx-limited/cpe-labs/internal/cpelog"
 	"github.com/ispx-limited/cpe-labs/internal/cperng"
@@ -354,6 +355,25 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 		if pubErr := publishCRURLs(listener, stacks, logger); pubErr != nil {
 			return fmt.Errorf("publish connection-request URLs: %w", pubErr)
 		}
+	}
+
+	// The local control API, when asked for. After the connection-request
+	// listener so a device's reachability can be set from the start.
+	if cfg.ControlAddr != "" {
+		ctl := control.New()
+		for _, st := range stacks {
+			ctl.Register(controlCPE(st, listener, cfg.ACSURL != ""))
+		}
+		if startErr := ctl.Start(cfg.ControlAddr); startErr != nil {
+			return startErr
+		}
+		logger.Warn("local control API started; it has no authentication",
+			"addr", ctl.Addr().String())
+		defer func() {
+			shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			_ = ctl.Shutdown(shutdownCtx)
+		}()
 	}
 
 	// Bootstrap all CPEs in parallel. One slow / failing CPE shouldn't
@@ -1581,6 +1601,25 @@ func acsHost(acsURL string) string {
 		return ""
 	}
 	return u.Hostname()
+}
+
+// controlCPE is one stack as the local control API reaches it.
+func controlCPE(st *cpeStack, listener *cr.Listener, cwmpOn bool) *control.CPE {
+	c := &control.CPE{ID: st.id, Serial: st.serial, Tree: st.tree}
+	if listener != nil && st.crEndpointPath != "" {
+		path := st.crEndpointPath
+		c.SetReachability = func(r cr.Reachability) error {
+			return listener.SetReachability(path, r)
+		}
+	}
+	if cwmpOn && st.runner != nil {
+		runner := st.runner
+		c.Inform = func(ctx context.Context) error {
+			_, err := runner.request(ctx, cwmp.TriggerPeriodic)
+			return err
+		}
+	}
+	return c
 }
 
 // publishCRURLs writes each CPE's connection-request URL into its tree,
