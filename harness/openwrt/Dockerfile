@@ -74,7 +74,7 @@ RUN for p in curl bbfdm obuspa icwmp crun skopeo umoci util-linux; do \
 # swmodd-uninstall.patch copies them first. OpenWrt applies a package's
 # patches/ to its source at build.
 COPY --chown=build swmodd-run.patch /home/build/
-COPY --chown=build swmodd-uninstall.patch /home/build/feeds/iopsys/swmodd/patches/100-uninstall-use-after-free.patch
+COPY --chown=build swmodd-uninstall.patch /home/build/sdk/feeds/iopsys/swmodd/patches/100-uninstall-use-after-free.patch
 RUN patch -d feeds/iopsys/swmodd -p1 < /home/build/swmodd-run.patch && \
     echo "# CONFIG_SWMODD_LEGACY_CGROUPS is not set" >> .config && make defconfig >/dev/null && \
     make -j"$(nproc)" package/swmodd/compile >/tmp/build-swmodd.log 2>&1 || { tail -50 /tmp/build-swmodd.log; exit 1; }
