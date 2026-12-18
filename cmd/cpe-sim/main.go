@@ -1373,6 +1373,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 				Paths:  paths,
 				Logger: in.logger.With("cpe_id", in.id),
 				OnConnectionRequest: func() {
+					runner.acceptedConnectionRequest()
 					go func() {
 						if _, serr := runner.request(context.Background(), cwmp.TriggerConnectionRequest); serr != nil {
 							in.logger.Warn("xmpp CR session failed", "cpe_id", in.id, "err", serr.Error())
