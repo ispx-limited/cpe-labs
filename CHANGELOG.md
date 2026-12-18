@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.19.0](https://github.com/ispx-limited/cpe-labs/compare/v0.18.0...v0.19.0) (2026-12-18)
+
+
+### Added
+
+* **cwmp:** an XMPP client answers connection requests over a session the ACS configures (TR-069 Annex K) ([#120](https://github.com/ispx-limited/cpe-labs/issues/120)) ([573b957](https://github.com/ispx-limited/cpe-labs/commit/573b957509c08248d779c4de5ae5d46f8d49e250))
+* **harness:** OpenWrt apps can open an unprivileged ping socket ([#116](https://github.com/ispx-limited/cpe-labs/issues/116)) ([1d904cb](https://github.com/ispx-limited/cpe-labs/commit/1d904cbec6a734218f4ab9be848970dedbabbd79))
+* **sim:** a local control API changes device state without the ACS ([#118](https://github.com/ispx-limited/cpe-labs/issues/118)) ([f94048f](https://github.com/ispx-limited/cpe-labs/commit/f94048fd3b9e884debf9a3a83fad155c67eb073c))
+
+
+### Fixed
+
+* **cwmp:** the STUN client starts when the ACS enables it ([#119](https://github.com/ispx-limited/cpe-labs/issues/119)) ([1fdf5c5](https://github.com/ispx-limited/cpe-labs/commit/1fdf5c52e35d8c8d80a5aa987690d1a7ab1a7cb9))
+* **harness:** apply the swmodd uninstall patch in the OpenWrt build ([#115](https://github.com/ispx-limited/cpe-labs/issues/115)) ([66aaaac](https://github.com/ispx-limited/cpe-labs/commit/66aaaacbf0bb0b41d69951eacec3f3f078c95916))
+* **harness:** the icwmp NAT harness reaches its ACS again ([#117](https://github.com/ispx-limited/cpe-labs/issues/117)) ([77772dd](https://github.com/ispx-limited/cpe-labs/commit/77772ddf079b83271f0dcd9421a41a87196b19a1))
+
 ## [0.18.0](https://github.com/ispx-limited/cpe-labs/compare/v0.17.1...v0.18.0) (2026-12-13)
 
 
