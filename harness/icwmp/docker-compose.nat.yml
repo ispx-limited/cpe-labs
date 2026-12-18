@@ -71,8 +71,13 @@ services:
 
 networks:
   default: {}
+  # Not `internal`. Docker drops every frame an internal bridge carries
+  # to an address outside its subnet, which includes the harness's own
+  # frames to the NAT it routes through, so the harness reached nothing
+  # (Docker 27.5, bridge netfilter on). Isolation between bridge
+  # networks still keeps an ACS in another compose project off
+  # 10.200.0.10, so the binding stays the only way in.
   subscriber:
-    internal: true
     ipam:
       config:
         - subnet: 10.200.0.0/24
