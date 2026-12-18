@@ -1189,6 +1189,13 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 				// because a run outlives the session that started it.
 				handlers.NewSetParameterValuesDeferring(prof.Tree, valueChange, func(path string) {
 					diagRunner.OnWrite(context.Background(), path)
+					// The STUN client learns of an ACS write here: a
+					// SetParameterValues does not go through the tree's
+					// observers. Assigned below, once the profile is
+					// known to model the leaves.
+					if stunClient != nil {
+						stunClient.Wrote(path)
+					}
 				}, prof.DeferredParameters, afterSession),
 				handlers.NewSetParameterAttributes(prof.Tree),
 				handlers.NewAddObject(prof.Tree),

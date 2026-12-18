@@ -72,6 +72,9 @@ type Client struct {
 	mu      sync.Mutex
 	cancel  context.CancelFunc
 	running bool
+	// ctx is Start's, kept for Wrote, which has to restart the loop
+	// from the session goroutine. Nil until Start.
+	ctx context.Context
 	// settings is what the loop was started with; a change restarts it.
 	settings settings
 
@@ -102,13 +105,11 @@ func New(opts Options) *Client {
 // Start observes the tree and runs the binding loop whenever STUNEnable
 // is true. It returns the function that stops everything.
 func (c *Client) Start(ctx context.Context) (stop func()) {
-	watched := map[string]bool{
-		c.opts.Paths.Enable: true, c.opts.Paths.ServerAddress: true, c.opts.Paths.ServerPort: true,
-		c.opts.Paths.Username: true, c.opts.Paths.Password: true,
-		c.opts.Paths.MinKeepAlive: true, c.opts.Paths.MaxKeepAlive: true,
-	}
+	c.mu.Lock()
+	c.ctx = ctx
+	c.mu.Unlock()
 	unobserve := c.opts.Tree.Observe(func(ch paramtree.Change) {
-		if ch.Kind == paramtree.ChangeValue && watched[ch.Path] {
+		if ch.Kind == paramtree.ChangeValue && c.watches(ch.Path) {
 			// Observers run on the writer's goroutine; the restart
 			// closes a socket and waits for its loop, so it goes aside.
 			go c.reconcile(ctx)
@@ -123,6 +124,34 @@ func (c *Client) Start(ctx context.Context) (stop func()) {
 		}
 		c.mu.Unlock()
 	}
+}
+
+// watches reports whether a change to path changes what the loop runs.
+func (c *Client) watches(path string) bool {
+	p := c.opts.Paths
+	switch path {
+	case p.Enable, p.ServerAddress, p.ServerPort, p.Username, p.Password, p.MinKeepAlive, p.MaxKeepAlive:
+		return true
+	}
+	return false
+}
+
+// Wrote tells the client the ACS wrote path. SetParameterValues writes
+// its batch without notifying the tree's observers, so the write that
+// matters most, the ACS setting STUNEnable, never reached the client
+// and the binding it asked for was never opened. The session calls
+// this for every parameter a SetParameterValues changed.
+func (c *Client) Wrote(path string) {
+	if !c.watches(path) {
+		return
+	}
+	c.mu.Lock()
+	ctx := c.ctx
+	c.mu.Unlock()
+	if ctx == nil {
+		return
+	}
+	go c.reconcile(ctx)
 }
 
 func (c *Client) read(path string) string {
