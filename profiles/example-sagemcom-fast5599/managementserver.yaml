@@ -102,8 +102,10 @@ groups:
         value: ""
       - path: ConnReqXMPPConnection
         value: ""
+        writable: true
       - path: ConnReqAllowedJabberIDs
         value: ""
+        writable: true
       - path: ConnReqJabberID
         value: ""
       - path: ManageableDeviceNotificationLimit
