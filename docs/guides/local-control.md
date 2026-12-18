@@ -68,6 +68,15 @@ curl -s -X POST http://127.0.0.1:9100/cpes/SIM-0001/inform
 
 Runs a session with a `2 PERIODIC` Inform and returns when it ends: 204 when the session completed, 502 with the error when it did not. A test that has made a device unreachable uses this in place of waiting for the periodic interval.
 
+## Knowing a woken session has ended
+
+```bash
+curl -s http://127.0.0.1:9100/cpes/SIM-0001
+# {"id":"cpe-0","serial":"SIM-0001","connection_requests":{"accepted":4,"answered":4}}
+```
+
+An ACS knows a connection request was accepted the moment the device answers it. Nothing tells it when the session that request started has ended, and a test that wakes a device and then looks at what the session did would otherwise have to guess. `accepted` counts the connection requests the device has taken, over HTTP or UDP, and is incremented before the device answers. `answered` is how many of them a completed session has since announced. The two are equal exactly when no accepted request is still waiting for its session to finish, so a test waits for that.
+
 ## Responses
 
 A change answers `204 No Content`. A read answers `200` with JSON. An error answers a JSON body with one `error` field: `404` for a device or path that does not exist, `400` for a value or body that does not parse, and `409` when the device has no connection-request listener or does not speak CWMP.
