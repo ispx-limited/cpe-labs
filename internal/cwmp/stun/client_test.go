@@ -225,6 +225,48 @@ func TestEnableRunsBindingDiscoveryAndReports(t *testing.T) {
 	}
 }
 
+// An ACS enables STUN with SetParameterValues, which writes its batch
+// without notifying the tree's observers. The client is told by the
+// session instead, and has to start from that alone.
+func TestAnACSWriteOfSTUNEnableStartsTheClient(t *testing.T) {
+	tree := loadTree(t)
+	paths, err := Detect(tree)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := newFakeServer(t, nil)
+	c := New(Options{Tree: tree, Paths: paths, Logger: slog.Default()})
+	stop := c.Start(context.Background())
+	defer stop()
+
+	written := map[string]string{
+		paths.ServerAddress: srv.addr().IP.String(),
+		paths.ServerPort:    strconv.Itoa(srv.addr().Port),
+		paths.MinKeepAlive:  "1",
+		paths.MaxKeepAlive:  "2",
+		paths.Enable:        "true",
+	}
+	setters := make([]paramtree.Setter, 0, len(written))
+	for path, raw := range written {
+		v, err := tree.Get(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		v.Raw = raw
+		setters = append(setters, paramtree.Setter{Path: path, Value: v})
+	}
+	if _, err := tree.SetBatch(setters); err != nil {
+		t.Fatal(err)
+	}
+	if from := srv.sentFrom(); from != nil {
+		t.Fatal("the client started without being told of the write")
+	}
+	for path := range written {
+		c.Wrote(path)
+	}
+	waitFor(t, "a binding report", func() bool { return get(t, tree, paths.UDPAddress) != "" })
+}
+
 // Behind a NAT the server sees a different address, which is what the
 // device reports, with NATDetected true.
 func TestNATIsDetectedFromTheMappedAddress(t *testing.T) {
