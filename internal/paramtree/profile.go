@@ -166,9 +166,13 @@ type CounterParams struct {
 	// Min is the lower bound of the counter band; wrapping resumes here.
 	Min uint64
 
-	// Max is the upper bound (inclusive). Must be <= 4294967295 because
-	// the target leaf is xsd:unsignedInt (uint32).
+	// Max is the upper bound (inclusive), at most Ceiling.
 	Max uint64
+
+	// Ceiling is the largest value the target leaf's type holds:
+	// 4294967295 for xsd:unsignedInt, 18446744073709551615 for
+	// xsd:unsignedLong.
+	Ceiling uint64
 
 	// Step is the per-tick increment before jitter. Must be > 0.
 	Step uint64
@@ -787,7 +791,7 @@ func applyDefaults(raw rawProfileParam, source string) profileParam {
 // typeZeroValue returns the canonical "uninitialized" value for typ.
 func typeZeroValue(typ Type) string {
 	switch typ {
-	case TypeInt, TypeUnsignedInt:
+	case TypeInt, TypeUnsignedInt, TypeUnsignedLong:
 		return "0"
 	case TypeBoolean:
 		return "false"
@@ -1605,9 +1609,13 @@ func mergeFiles(tree *Tree, files []*loadedFile) (mergedConfig, error) {
 	}, nil
 }
 
-// bbfUint32Max mirrors the xsd:unsignedInt ceiling. Counters whose Max
-// exceeds this would always fail Tree.Set.
-const bbfUint32Max = uint64(4294967295)
+// bbfUint32Max and bbfUint64Max mirror the xsd:unsignedInt and
+// xsd:unsignedLong ceilings. A counter whose Max exceeds its target's
+// would always fail Tree.Set.
+const (
+	bbfUint32Max = uint64(4294967295)
+	bbfUint64Max = uint64(18446744073709551615)
+)
 
 // defaultFirmwareApplyDelay is the dark window used when the firmware
 // block omits applyDelay. Real hardware takes about two minutes to
@@ -1679,8 +1687,14 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 	gen := GeneratorConfig{Path: raw.Path, Type: raw.Type, Interval: interval}
 	switch raw.Type {
 	case "counter":
-		if leaf.Type != TypeUnsignedInt {
-			return GeneratorConfig{}, fmt.Errorf("%s: counter target must be %s, got %s", where, TypeUnsignedInt, leaf.Type)
+		ceiling := bbfUint32Max
+		switch leaf.Type {
+		case TypeUnsignedInt:
+		case TypeUnsignedLong:
+			ceiling = bbfUint64Max
+		default:
+			return GeneratorConfig{}, fmt.Errorf("%s: counter target must be %s or %s, got %s",
+				where, TypeUnsignedInt, TypeUnsignedLong, leaf.Type)
 		}
 		if raw.Min == nil || raw.Max == nil || raw.Step == nil {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter requires min, max, step", where)
@@ -1691,7 +1705,7 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		if *raw.Max < 0 {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter max must be >= 0, got %d", where, *raw.Max)
 		}
-		cp := CounterParams{Min: uint64(*raw.Min), Max: uint64(*raw.Max), Step: *raw.Step}
+		cp := CounterParams{Min: uint64(*raw.Min), Max: uint64(*raw.Max), Step: *raw.Step, Ceiling: ceiling}
 		if raw.Jitter != nil {
 			cp.Jitter = *raw.Jitter
 		}
@@ -1701,9 +1715,9 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		if cp.Min >= cp.Max {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter min (%d) must be < max (%d)", where, cp.Min, cp.Max)
 		}
-		if cp.Max > bbfUint32Max {
-			return GeneratorConfig{}, fmt.Errorf("%s: counter max %d exceeds xsd:unsignedInt ceiling %d",
-				where, cp.Max, bbfUint32Max)
+		if cp.Max > ceiling {
+			return GeneratorConfig{}, fmt.Errorf("%s: counter max %d exceeds %s ceiling %d",
+				where, cp.Max, leaf.Type, ceiling)
 		}
 		if cp.Jitter < 0 || cp.Jitter > 1 {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter jitter must be in [0.0, 1.0], got %g", where, cp.Jitter)

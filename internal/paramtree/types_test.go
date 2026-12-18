@@ -52,6 +52,36 @@ func TestValidateUnsignedInt32(t *testing.T) {
 	}
 }
 
+func TestValidateUnsignedLong(t *testing.T) {
+	t.Parallel()
+
+	for _, raw := range []string{"0", "4294967296", "18446744073709551615"} {
+		if err := paramtree.Validate(paramtree.TypeUnsignedLong, raw); err != nil {
+			t.Errorf("Validate(unsignedLong, %q) = %v, want nil", raw, err)
+		}
+	}
+	for _, raw := range []string{"-1", "18446744073709551616", "abc", ""} {
+		if err := paramtree.Validate(paramtree.TypeUnsignedLong, raw); err == nil {
+			t.Errorf("Validate(unsignedLong, %q) returned nil, want error", raw)
+		}
+	}
+}
+
+func TestValidateHexBinary(t *testing.T) {
+	t.Parallel()
+
+	for _, raw := range []string{"", "00", "0aFF", "DEADbeef"} {
+		if err := paramtree.Validate(paramtree.TypeHexBinary, raw); err != nil {
+			t.Errorf("Validate(hexBinary, %q) = %v, want nil", raw, err)
+		}
+	}
+	for _, raw := range []string{"0", "abc", "zz", "0x00"} {
+		if err := paramtree.Validate(paramtree.TypeHexBinary, raw); err == nil {
+			t.Errorf("Validate(hexBinary, %q) returned nil, want error", raw)
+		}
+	}
+}
+
 func TestValidateBoolean(t *testing.T) {
 	t.Parallel()
 

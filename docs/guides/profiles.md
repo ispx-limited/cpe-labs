@@ -58,7 +58,7 @@ parameters:
     writable: true
 ```
 
-Path templates with `{i}` produce a multi-instance table when paired with `instances: N`. Type defaults to `xsd:string`; supported types are `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`. Value defaults to the type-zero (`""` for string, `"0"` for numeric, `"false"` for boolean, etc.).
+Path templates with `{i}` produce a multi-instance table when paired with `instances: N`. Type defaults to `xsd:string`; supported types are `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:unsignedLong`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`, `xsd:hexBinary`. TR-181 types its byte and packet counters (`Stats.BytesSent` and the like) as `StatsCounter64`, an `xsd:unsignedLong`, and its error and discard counters as `StatsCounter32`, an `xsd:unsignedInt`; declare the type the device reports. Value defaults to the type-zero (`""` for string, `"0"` for numeric, `"false"` for boolean, etc.).
 
 ## Objects: multi-instance tables
 
