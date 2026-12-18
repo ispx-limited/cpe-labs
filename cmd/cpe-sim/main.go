@@ -41,6 +41,7 @@ import (
 	"github.com/ispx-limited/cpe-labs/internal/cwmp/stun"
 	"github.com/ispx-limited/cpe-labs/internal/cwmp/transfer"
 	"github.com/ispx-limited/cpe-labs/internal/cwmp/transport"
+	"github.com/ispx-limited/cpe-labs/internal/cwmp/xmpp"
 	"github.com/ispx-limited/cpe-labs/internal/diagnostics"
 	"github.com/ispx-limited/cpe-labs/internal/generators"
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
@@ -93,6 +94,11 @@ type cpeStack struct {
 	// ManagementServer STUN leaves and the CPE speaks CWMP. It runs
 	// only while the ACS has STUNEnable true.
 	stun *stun.Client
+
+	// xmpp is the Annex K client, when the profile models an XMPP
+	// connection for connection requests and the CPE speaks CWMP. It
+	// logs in only while the ACS has that connection enabled.
+	xmpp *xmpp.Client
 
 	// uspIdentity and uspBootParams come from the same profile declarations
 	// CWMP's Inform uses, so the USP agent keys and boots the way the CWMP
@@ -423,6 +429,19 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 	}
 	if stunClients > 0 {
 		logger.Info("stun clients armed", "count", stunClients)
+	}
+
+	// The same for Annex K's XMPP clients.
+	xmppClients := 0
+	for _, st := range stacks {
+		if st.xmpp == nil {
+			continue
+		}
+		defer st.xmpp.Start(ctx)()
+		xmppClients++
+	}
+	if xmppClients > 0 {
+		logger.Info("xmpp clients armed", "count", xmppClients)
 	}
 
 	// USP (TR-369) agents, one per simulated CPE, over the same tree the CWMP
@@ -1050,6 +1069,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 		crEndpointPath string
 		crPublishPath  string
 		stunClient     *stun.Client
+		xmppClient     *xmpp.Client
 	)
 	if cfg.ACSURL != "" {
 		transportCfg := transport.Config{
@@ -1216,6 +1236,9 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 					if stunClient != nil {
 						stunClient.Wrote(path)
 					}
+					if xmppClient != nil {
+						xmppClient.Wrote(path)
+					}
 				}, prof.DeferredParameters, afterSession),
 				handlers.NewSetParameterAttributes(prof.Tree),
 				handlers.NewAddObject(prof.Tree),
@@ -1336,6 +1359,32 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 			return nil, derr
 		}
 
+		// Annex K: an XMPP client for a profile that models a connection
+		// for it. Like the STUN client it idles until the ACS writes the
+		// account and enables it, and answers connection requests the
+		// way the HTTP listener does.
+		if paths, derr := xmpp.Detect(prof.Tree); derr == nil {
+			if prof.ConnectionRequest.UsernameParameter != "" {
+				paths.CRUsername = prof.ConnectionRequest.UsernameParameter
+				paths.CRPassword = prof.ConnectionRequest.PasswordParameter
+			}
+			xmppClient = xmpp.New(xmpp.Options{
+				Tree:   prof.Tree,
+				Paths:  paths,
+				Logger: in.logger.With("cpe_id", in.id),
+				OnConnectionRequest: func() {
+					runner.acceptedConnectionRequest()
+					go func() {
+						if _, serr := runner.request(context.Background(), cwmp.TriggerConnectionRequest); serr != nil {
+							in.logger.Warn("xmpp CR session failed", "cpe_id", in.id, "err", serr.Error())
+						}
+					}()
+				},
+			})
+		} else if !errors.Is(derr, xmpp.ErrNotModelled) {
+			return nil, derr
+		}
+
 		// CR listener registration (per-CPE path when count > 1). The URL
 		// itself is published by publishCRURLs once the listener has bound.
 		if in.listener != nil {
@@ -1363,6 +1412,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 		crEndpointPath: crEndpointPath,
 		crPublishPath:  crPublishPath,
 		stun:           stunClient,
+		xmpp:           xmppClient,
 
 		uspIdentity:     uspID,
 		uspBootParams:   uspBootParameters(prof),

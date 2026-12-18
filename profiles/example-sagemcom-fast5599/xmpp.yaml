@@ -1,0 +1,57 @@
+# XMPP connection requests (TR-069 Annex K). One connection, disabled
+# and empty until the ACS writes an account and points
+# ManagementServer.ConnReqXMPPConnection at it. The simulator then logs
+# in to Domain on port 5222 and reports the bound Jabber ID here and in
+# ManagementServer.ConnReqJabberID.
+
+parameters:
+  - path: Device.XMPP.ConnectionNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.XMPP.SupportedServerConnectAlgorithms
+    value: "DNS-SRV,ServerTable"
+
+objects:
+  - path: Device.XMPP.Connection
+    instances: 1
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "false"
+        writable: true
+      - path: Alias
+        value: "cpe-xmpp-1"
+        writable: true
+      - path: Username
+        value: ""
+        writable: true
+      - path: Password
+        value: ""
+        writable: true
+      - path: Domain
+        value: ""
+        writable: true
+      - path: Resource
+        value: ""
+        writable: true
+      - path: JabberID
+        value: ""
+      - path: Status
+        value: "Disabled"
+      - path: LastChangeDate
+        type: xsd:dateTime
+        value: "0001-01-01T00:00:00Z"
+      - path: ServerConnectAlgorithm
+        value: "DNS-SRV"
+        writable: true
+      - path: KeepAliveInterval
+        type: xsd:int
+        value: "-1"
+        writable: true
+      - path: UseTLS
+        type: xsd:boolean
+        value: "false"
+        writable: true
+      - path: TLSEstablished
+        type: xsd:boolean
+        value: "false"
