@@ -1317,6 +1317,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 				ACSHost: acsHost(cfg.ACSURL),
 				Logger:  in.logger.With("cpe_id", in.id),
 				OnConnectionRequest: func() {
+					runner.acceptedConnectionRequest()
 					go func() {
 						if _, serr := runner.request(context.Background(), cwmp.TriggerConnectionRequest); serr != nil {
 							in.logger.Warn("udp CR session failed", "cpe_id", in.id, "err", serr.Error())
@@ -1556,6 +1557,10 @@ func registerCREndpoint(listener *cr.Listener, cfg cpeconfig.Config, prof *param
 		// completes (TR-069 3.7.1.4: a connection request received
 		// during a session triggers a new session after it ends), so
 		// a busy CPE is never a phantom-unreachable CPE.
+		//
+		// Counted here, not in the goroutine: the listener writes its
+		// 200 when this returns.
+		runner.acceptedConnectionRequest()
 		go func() {
 			start := time.Now()
 			ran, sessErr := runner.request(context.Background(), cwmp.TriggerConnectionRequest)
@@ -1618,6 +1623,7 @@ func controlCPE(st *cpeStack, listener *cr.Listener, cwmpOn bool) *control.CPE {
 			_, err := runner.request(ctx, cwmp.TriggerPeriodic)
 			return err
 		}
+		c.ConnectionRequests = runner.connectionRequests
 	}
 	return c
 }
@@ -1728,6 +1734,30 @@ type sessionRunner struct {
 	deferred    cwmp.Trigger
 	hasDeferred bool
 	cancelRetry func()
+
+	// crAccepted counts the connection requests this CPE has accepted,
+	// over any transport; crAnswered is how many of them a completed
+	// session has answered. A request accepted while a session runs is
+	// answered by the next one, so the two are equal exactly when no
+	// accepted request is still waiting for its session to finish.
+	crAccepted uint64
+	crAnswered uint64
+}
+
+// acceptedConnectionRequest counts a connection request the moment it
+// is accepted, which for HTTP is before the 200 is written: an ACS that
+// has its answer must already be able to see the request counted here.
+func (r *sessionRunner) acceptedConnectionRequest() {
+	r.mu.Lock()
+	r.crAccepted++
+	r.mu.Unlock()
+}
+
+// connectionRequests reports the accepted and answered counts.
+func (r *sessionRunner) connectionRequests() (accepted, answered uint64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.crAccepted, r.crAnswered
 }
 
 // setOffline marks the CPE dark: request latches every trigger until
@@ -1843,8 +1873,18 @@ func (r *sessionRunner) runOne(ctx context.Context, trigger cwmp.Trigger) error 
 		return nil
 	}
 	r.cancelPendingRetry()
+	// Every connection request accepted before this session starts is
+	// announced by its Inform, whatever started it.
+	r.mu.Lock()
+	announced := r.crAccepted
+	r.mu.Unlock()
 	err := cwmp.RunSession(ctx, *r.runOpts, trigger)
 	if err == nil {
+		r.mu.Lock()
+		if announced > r.crAnswered {
+			r.crAnswered = announced
+		}
+		r.mu.Unlock()
 		return nil
 	}
 	count, wait := r.retry.OnFailure()

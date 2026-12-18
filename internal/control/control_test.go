@@ -27,6 +27,8 @@ type fixture struct {
 	reach     []cr.Reachability
 	informs   int
 	informErr error
+	accepted  uint64
+	answered  uint64
 }
 
 func newFixture(t *testing.T) *fixture {
@@ -45,8 +47,9 @@ func newFixture(t *testing.T) *fixture {
 	s := control.New()
 	s.Register(&control.CPE{
 		ID: "cpe-0", Serial: "SN1", Tree: tree,
-		SetReachability: func(r cr.Reachability) error { f.reach = append(f.reach, r); return nil },
-		Inform:          func(context.Context) error { f.informs++; return f.informErr },
+		SetReachability:    func(r cr.Reachability) error { f.reach = append(f.reach, r); return nil },
+		Inform:             func(context.Context) error { f.informs++; return f.informErr },
+		ConnectionRequests: func() (uint64, uint64) { return f.accepted, f.answered },
 	})
 	s.Register(&control.CPE{ID: "usp-only", Serial: "SN2", Tree: paramtree.New()})
 	f.srv = httptest.NewServer(s.Handler())
@@ -198,5 +201,30 @@ func TestADeviceWithoutTheFeatureSaysSo(t *testing.T) {
 	}
 	if status, _ := f.do(t, http.MethodPost, "/cpes/usp-only/inform", nil); status != http.StatusConflict {
 		t.Fatalf("inform: status = %d, want 409", status)
+	}
+}
+
+// A test that wakes a device needs to know when the session the wake
+// started has ended, which the ACS is never told. The device says how
+// many connection requests it accepted and how many a finished session
+// has answered.
+func TestACPEReportsItsConnectionRequests(t *testing.T) {
+	f := newFixture(t)
+	f.accepted, f.answered = 3, 2
+	status, out := f.do(t, http.MethodGet, "/cpes/SN1", nil)
+	if status != http.StatusOK {
+		t.Fatalf("status = %d (%v)", status, out)
+	}
+	crs, _ := out["connection_requests"].(map[string]any)
+	if crs["accepted"] != float64(3) || crs["answered"] != float64(2) {
+		t.Fatalf("connection_requests = %v, want accepted 3 and answered 2", out["connection_requests"])
+	}
+
+	status, out = f.do(t, http.MethodGet, "/cpes/usp-only", nil)
+	if status != http.StatusOK {
+		t.Fatalf("status = %d", status)
+	}
+	if _, has := out["connection_requests"]; has {
+		t.Fatal("a device that does not speak CWMP reported connection requests")
 	}
 }

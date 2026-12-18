@@ -42,6 +42,11 @@ type CPE struct {
 	// Inform opens a session with the ACS now, as the periodic timer
 	// would. Nil when the device does not speak CWMP.
 	Inform func(ctx context.Context) error
+
+	// ConnectionRequests reports how many connection requests the
+	// device has accepted and how many a completed session has
+	// answered. Nil when the device does not speak CWMP.
+	ConnectionRequests func() (accepted, answered uint64)
 }
 
 // Server serves the control API for a fleet.
@@ -95,6 +100,7 @@ func (s *Server) Shutdown(ctx context.Context) error {
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /cpes", s.listCPEs)
+	mux.HandleFunc("GET /cpes/{cpe}", s.getCPE)
 	mux.HandleFunc("GET /cpes/{cpe}/parameters", s.getParameters)
 	mux.HandleFunc("PATCH /cpes/{cpe}/parameters", s.setParameters)
 	mux.HandleFunc("PUT /cpes/{cpe}/connection-request", s.setConnectionRequest)
@@ -131,6 +137,25 @@ func (s *Server) lookup(w http.ResponseWriter, r *http.Request) *CPE {
 		writeError(w, http.StatusNotFound, "no such CPE; use its id or serial number from GET /cpes")
 	}
 	return c
+}
+
+// getCPE describes one device, with the state of its connection
+// requests: an ACS learns that a request was accepted the moment the
+// device answers it, and nothing tells it when the session that request
+// started has ended. A test that wakes a device and then looks at what
+// the session did needs to know exactly that, and it is the device that
+// knows.
+func (s *Server) getCPE(w http.ResponseWriter, r *http.Request) {
+	c := s.lookup(w, r)
+	if c == nil {
+		return
+	}
+	out := map[string]any{"id": c.ID, "serial": c.Serial}
+	if c.ConnectionRequests != nil {
+		accepted, answered := c.ConnectionRequests()
+		out["connection_requests"] = map[string]uint64{"accepted": accepted, "answered": answered}
+	}
+	writeJSON(w, http.StatusOK, out)
 }
 
 // getParameters answers ?path= for each path given. A path ending in a
