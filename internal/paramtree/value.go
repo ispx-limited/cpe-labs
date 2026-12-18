@@ -15,6 +15,10 @@ const (
 	TypeBoolean     Type = "xsd:boolean"
 	TypeDateTime    Type = "xsd:dateTime"
 	TypeBase64      Type = "xsd:base64"
+	// TR-106 StatsCounter64, the type of TR-181's byte and packet
+	// counters.
+	TypeUnsignedLong Type = "xsd:unsignedLong"
+	TypeHexBinary    Type = "xsd:hexBinary"
 )
 
 // Value is the leaf datum stored at a parameter path.

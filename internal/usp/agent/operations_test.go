@@ -212,6 +212,40 @@ func TestHandleGetSupportedDMReportsTypesAndAccess(t *testing.T) {
 	}
 }
 
+func TestHandleGetSupportedDMReportsUnsignedLongAndHexBinary(t *testing.T) {
+	prof, err := paramtree.LoadProfileFromReader(strings.NewReader(`
+parameters:
+  - path: Device.Ethernet.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+  - path: Device.DHCPv4.Client.1.ReqOption.1.Value
+    type: xsd:hexBinary
+    value: "0a0b"
+`), "types.yaml")
+	if err != nil {
+		t.Fatalf("load: %v", err)
+	}
+	want := map[string]usp.GetSupportedDMResp_ParamValueType{
+		"Device.Ethernet.Interface.1.Stats.":  usp.GetSupportedDMResp_PARAM_UNSIGNED_LONG,
+		"Device.DHCPv4.Client.1.ReqOption.1.": usp.GetSupportedDMResp_PARAM_HEX_BINARY,
+	}
+	for obj, vt := range want {
+		resp := HandleGetSupportedDM(prof.Tree, "dm", &usp.GetSupportedDM{ObjPaths: []string{obj}, ReturnParams: true})
+		results := resp.GetBody().GetResponse().GetGetSupportedDmResp().GetReqObjResults()
+		if len(results) != 1 {
+			t.Fatalf("%s: %+v", obj, results)
+		}
+		var got []usp.GetSupportedDMResp_ParamValueType
+		for _, o := range results[0].GetSupportedObjs() {
+			for _, p := range o.GetSupportedParams() {
+				got = append(got, p.GetValueType())
+			}
+		}
+		if len(got) != 1 || got[0] != vt {
+			t.Errorf("%s: value types %v, want [%v]", obj, got, vt)
+		}
+	}
+}
+
 func TestHandleGetSupportedDMReportsTheSchemaNotTheInstances(t *testing.T) {
 	tree := paramtree.New()
 	for _, p := range []string{"Device.X_EXAMPLE_App.Light.1.On", "Device.X_EXAMPLE_App.Light.2.On", "Device.X_EXAMPLE_App.LightNumberOfEntries"} {

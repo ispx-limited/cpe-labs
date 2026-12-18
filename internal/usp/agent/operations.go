@@ -593,6 +593,10 @@ func paramValueType(t paramtree.Type) usp.GetSupportedDMResp_ParamValueType {
 		return usp.GetSupportedDMResp_PARAM_INT
 	case paramtree.TypeUnsignedInt:
 		return usp.GetSupportedDMResp_PARAM_UNSIGNED_INT
+	case paramtree.TypeUnsignedLong:
+		return usp.GetSupportedDMResp_PARAM_UNSIGNED_LONG
+	case paramtree.TypeHexBinary:
+		return usp.GetSupportedDMResp_PARAM_HEX_BINARY
 	case paramtree.TypeDateTime:
 		return usp.GetSupportedDMResp_PARAM_DATE_TIME
 	default:

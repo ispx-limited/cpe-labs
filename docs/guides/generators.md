@@ -55,15 +55,15 @@ generator:
   type: counter
   interval: 30s
   min: 0
-  max: 4294967295         # uint32 ceiling enforced
+  max: 4294967295         # the target type's ceiling is enforced
   step: 12500000           # bytes per tick before jitter
   jitter: 0.2              # ±20% uniform variation
 ```
 
-- **Target leaf**: `xsd:unsignedInt`, writable.
+- **Target leaf**: `xsd:unsignedInt` or `xsd:unsignedLong`, writable.
 - **Behavior**: each tick reads current Raw, advances by `step ± jitter*step` (uniform random from per-CPE RNG), wraps `max -> min` when over.
 - **Recovers from SPV-clobber**: if an ACS SPVs the leaf outside `[min, max]`, the next tick clamps to `min` and proceeds.
-- **Validation**: `step > 0`, `min < max`, `max <= 4294967295`, `jitter ∈ [0, 1]`.
+- **Validation**: `step > 0`, `min < max`, `jitter ∈ [0, 1]`, and `max` no higher than the target leaf's type holds: 4294967295 for `xsd:unsignedInt`, 9223372036854775807 (the largest a profile can write) for `xsd:unsignedLong`. A TR-181 byte counter is an `xsd:unsignedLong`, so a counter on one runs past 2^32 the way the device's does.
 
 ## drift
 

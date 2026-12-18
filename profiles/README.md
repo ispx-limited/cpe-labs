@@ -26,7 +26,7 @@ parameters:
 | Key         | Required               | Default       | Notes                                                  |
 |-------------|------------------------|---------------|--------------------------------------------------------|
 | `path`      | yes                    | -             | Dot-separated parameter path. May contain `{i}` exactly once as a complete segment, OR pre-numbered concrete instances (`...AccessPoint.1.SSID`), OR neither. |
-| `type`      | no                     | `xsd:string`  | One of: `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`. |
+| `type`      | no                     | `xsd:string`  | One of: `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:unsignedLong`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`, `xsd:hexBinary`. |
 | `value`     | no                     | type-zero     | Canonical wire form. `{i}` literals in the value substitute the instance number when materializing a `{i}` row. |
 | `writable`  | no                     | `false`       | Read-only by default. Operators opt parameters into writability explicitly. |
 | `instances` | yes if `path` has `{i}` | -             | Positive integer. Required on `{i}` rows; rejected on non-`{i}` rows. All `{i}` rows under the same table parent must agree on `instances`. |
@@ -37,7 +37,7 @@ When a key is omitted:
 
 - **`type`** -> `xsd:string` (the most common case)
 - **`writable`** -> `false` (read-only; opt-in to writability)
-- **`value`** -> empty string for `xsd:string` / `xsd:base64`, `"0"` for `xsd:int` / `xsd:unsignedInt`, `"false"` for `xsd:boolean`, `"1970-01-01T00:00:00Z"` for `xsd:dateTime`
+- **`value`** -> empty string for `xsd:string` / `xsd:base64` / `xsd:hexBinary`, `"0"` for `xsd:int` / `xsd:unsignedInt` / `xsd:unsignedLong`, `"false"` for `xsd:boolean`, `"1970-01-01T00:00:00Z"` for `xsd:dateTime`
 
 ### Strict decode
 

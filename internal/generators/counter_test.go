@@ -107,6 +107,36 @@ func TestCounterRecoversFromSPVOutsideBand(t *testing.T) {
 	}
 }
 
+func TestCounterUnsignedLongPassesUint32(t *testing.T) {
+	t.Parallel()
+
+	tree := paramtree.New()
+	if err := tree.Mount("Device.Stats.BytesSent",
+		paramtree.NewLeaf(paramtree.Value{
+			Type:     paramtree.TypeUnsignedLong,
+			Raw:      "4294967000",
+			Writable: true,
+		})); err != nil {
+		t.Fatalf("mount: %v", err)
+	}
+	g, err := NewCounter(CounterConfig{
+		Path: "Device.Stats.BytesSent", Min: 0, Max: 1 << 40, Step: 1000, Ceiling: 1<<64 - 1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := g.Tick(tree, rand.New(rand.NewSource(1)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw != "4294968000" {
+		t.Errorf("raw = %q, want 4294968000: an unsignedLong counter must not wrap at 2^32", raw)
+	}
+	if _, err := NewCounter(CounterConfig{Path: "Device.Stats.BytesSent", Min: 0, Max: 1 << 40, Step: 1}); err == nil {
+		t.Error("Max above 2^32 with no Ceiling accepted, want the unsignedInt ceiling")
+	}
+}
+
 func TestCounterValidation(t *testing.T) {
 	t.Parallel()
 
