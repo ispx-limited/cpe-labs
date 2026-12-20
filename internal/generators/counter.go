@@ -24,6 +24,9 @@ type CounterConfig struct {
 	Max    uint64
 	Step   uint64
 	Jitter float64
+	// Ceiling is the target leaf type's largest value. Zero means
+	// xsd:unsignedInt.
+	Ceiling uint64
 }
 
 // NewCounter validates cfg and returns a counter Generator.
@@ -32,7 +35,7 @@ type CounterConfig struct {
 //   - Path non-empty
 //   - Step > 0
 //   - Min < Max
-//   - Max <= 4294967295 (uint32 ceiling)
+//   - Max <= Ceiling (uint32 when Ceiling is zero)
 //   - Jitter in [0.0, 1.0]
 //
 // Counter math: each Tick reads the leaf's current Raw, advances by
@@ -49,8 +52,12 @@ func NewCounter(cfg CounterConfig) (Generator, error) {
 	if cfg.Min >= cfg.Max {
 		return nil, fmt.Errorf("generators.NewCounter: Min (%d) must be < Max (%d)", cfg.Min, cfg.Max)
 	}
-	if cfg.Max > bbfUint32Max {
-		return nil, fmt.Errorf("generators.NewCounter: Max %d exceeds xsd:unsignedInt ceiling %d", cfg.Max, bbfUint32Max)
+	ceiling := cfg.Ceiling
+	if ceiling == 0 {
+		ceiling = bbfUint32Max
+	}
+	if cfg.Max > ceiling {
+		return nil, fmt.Errorf("generators.NewCounter: Max %d exceeds ceiling %d", cfg.Max, ceiling)
 	}
 	if cfg.Jitter < 0 || cfg.Jitter > 1 {
 		return nil, fmt.Errorf("generators.NewCounter: Jitter must be in [0.0, 1.0], got %g", cfg.Jitter)

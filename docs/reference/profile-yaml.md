@@ -56,7 +56,7 @@ Individual leaf declarations.
 | Field | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `path` | string | (required) | Absolute parameter path. May contain a single `{i}` token if `instances` is set. |
-| `type` | string | `xsd:string` | One of `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`. |
+| `type` | string | `xsd:string` | One of `xsd:string`, `xsd:int`, `xsd:unsignedInt`, `xsd:unsignedLong`, `xsd:boolean`, `xsd:dateTime`, `xsd:base64`, `xsd:hexBinary`. |
 | `value` | string | type-zero | The leaf's initial value (`""`, `"0"`, `"false"`, ...). |
 | `writable` | bool | `false` | Whether the ACS / Controller can SPV the leaf. |
 | `instances` | int | (omitted) | When `path` contains `{i}`, materializes N instances (`Radio.1`, `Radio.2`, ...). |

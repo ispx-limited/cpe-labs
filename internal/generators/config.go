@@ -17,11 +17,12 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			return nil, fmt.Errorf("generator %q: counter block missing", cfg.Path)
 		}
 		return NewCounter(CounterConfig{
-			Path:   cfg.Path,
-			Min:    cfg.Counter.Min,
-			Max:    cfg.Counter.Max,
-			Step:   cfg.Counter.Step,
-			Jitter: cfg.Counter.Jitter,
+			Path:    cfg.Path,
+			Min:     cfg.Counter.Min,
+			Max:     cfg.Counter.Max,
+			Step:    cfg.Counter.Step,
+			Jitter:  cfg.Counter.Jitter,
+			Ceiling: cfg.Counter.Ceiling,
 		})
 	case "drift":
 		if cfg.Drift == nil {

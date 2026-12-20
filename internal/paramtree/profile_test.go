@@ -1255,6 +1255,36 @@ generators:
 	}
 }
 
+// TR-181 byte and packet counters are StatsCounter64, an unsignedLong,
+// so a counter on one runs past the 32-bit ceiling.
+func TestProfileGeneratorsCounterUnsignedLong(t *testing.T) {
+	t.Parallel()
+
+	body := `parameters:
+  - path: Device.Ethernet.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    writable: true
+generators:
+  - path: Device.Ethernet.Interface.1.Stats.BytesSent
+    type: counter
+    interval: 30s
+    min: 0
+    max: 9223372036854775807
+    step: 125000000
+`
+	prof, err := loadProfileFromStringFull(t, body)
+	if err != nil {
+		t.Fatalf("LoadProfile: %v", err)
+	}
+	if len(prof.Generators) != 1 || prof.Generators[0].Counter == nil {
+		t.Fatalf("Generators = %+v", prof.Generators)
+	}
+	c := prof.Generators[0].Counter
+	if c.Max != 9223372036854775807 || c.Ceiling != 18446744073709551615 {
+		t.Errorf("Counter = %+v", *c)
+	}
+}
+
 func TestProfileGeneratorsOmittedIsEmpty(t *testing.T) {
 	t.Parallel()
 

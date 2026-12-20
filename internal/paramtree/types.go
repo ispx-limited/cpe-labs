@@ -2,6 +2,7 @@ package paramtree
 
 import (
 	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"strconv"
 	"strings"
@@ -56,12 +57,14 @@ var typeFns = map[Type]struct {
 	validate validator
 	marshal  marshaler
 }{
-	TypeString:      {validateString, marshalIdentity},
-	TypeInt:         {validateInt32, marshalIdentity},
-	TypeUnsignedInt: {validateUint32, marshalIdentity},
-	TypeBoolean:     {validateBoolean, marshalBoolean},
-	TypeDateTime:    {validateDateTime, marshalDateTime},
-	TypeBase64:      {validateBase64, marshalIdentity},
+	TypeString:       {validateString, marshalIdentity},
+	TypeInt:          {validateInt32, marshalIdentity},
+	TypeUnsignedInt:  {validateUint32, marshalIdentity},
+	TypeBoolean:      {validateBoolean, marshalBoolean},
+	TypeDateTime:     {validateDateTime, marshalDateTime},
+	TypeBase64:       {validateBase64, marshalIdentity},
+	TypeUnsignedLong: {validateUint64, marshalIdentity},
+	TypeHexBinary:    {validateHexBinary, marshalIdentity},
 }
 
 // marshalIdentity returns raw unchanged. Most types canonicalize
@@ -79,6 +82,22 @@ func validateString(raw string) error {
 
 func validateInt32(raw string) error {
 	if _, err := strconv.ParseInt(raw, 10, 32); err != nil {
+		return err
+	}
+	return nil
+}
+
+func validateUint64(raw string) error {
+	if _, err := strconv.ParseUint(raw, 10, 64); err != nil {
+		return err
+	}
+	return nil
+}
+
+// validateHexBinary accepts an even number of hex digits in either
+// case; empty is the zero-length value.
+func validateHexBinary(raw string) error {
+	if _, err := hex.DecodeString(raw); err != nil {
 		return err
 	}
 	return nil
