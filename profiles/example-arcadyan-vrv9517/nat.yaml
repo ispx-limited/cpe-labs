@@ -1,0 +1,57 @@
+# Device.NAT.PortMapping: empty on the surveyed unit, and writable, so
+# an ACS creates rows with AddObject. The unit had no mappings to read
+# its leaf set from, so the children are TR-181 2.10's.
+
+parameters:
+  - path: Device.NAT.PortMappingNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+
+objects:
+  - path: Device.NAT.PortMapping
+    instances: 0
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "false"
+        writable: true
+      - path: Status
+        value: "Disabled"
+      - path: Alias
+        value: ""
+        writable: true
+      - path: Interface
+        value: ""
+        writable: true
+      - path: AllInterfaces
+        type: xsd:boolean
+        value: "false"
+        writable: true
+      - path: LeaseDuration
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+      - path: RemoteHost
+        value: ""
+        writable: true
+      - path: ExternalPort
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+      - path: ExternalPortEndRange
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+      - path: InternalPort
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+      - path: Protocol
+        value: "TCP"
+        writable: true
+      - path: InternalClient
+        value: ""
+        writable: true
+      - path: Description
+        value: ""
+        writable: true

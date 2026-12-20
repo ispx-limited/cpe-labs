@@ -1,0 +1,408 @@
+# Everything else the unit reports: Time, CaptivePortal, Cellular (an
+# empty USB modem slot), USB, Security certificates, SelfTestDiagnostics
+# and Services (no voice or storage service).
+
+parameters:
+  - path: Device.CaptivePortal.AllowedList
+    value: ""
+    writable: true
+  - path: Device.CaptivePortal.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.CaptivePortal.Status
+    value: ""
+  - path: Device.CaptivePortal.URL
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.APN
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Interface
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Password
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Proxy
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.ProxyPort
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Cellular.AccessPoint.1.Username
+    value: ""
+    writable: true
+  - path: Device.Cellular.AccessPointNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Cellular.Interface.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Cellular.Interface.1.AvailableNetworks
+    value: ""
+  - path: Device.Cellular.Interface.1.CurrentAccessTechnology
+    value: ""
+  - path: Device.Cellular.Interface.1.DownstreamMaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Cellular.Interface.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Cellular.Interface.1.IMEI
+    value: ""
+  - path: Device.Cellular.Interface.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Cellular.Interface.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Cellular.Interface.1.Name
+    value: ""
+  - path: Device.Cellular.Interface.1.NetworkInUse
+    value: ""
+  - path: Device.Cellular.Interface.1.NetworkRequested
+    value: ""
+    writable: true
+  - path: Device.Cellular.Interface.1.PreferredAccessTechnology
+    value: ""
+    writable: true
+  - path: Device.Cellular.Interface.1.RSSI
+    type: xsd:int
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.ErrorsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.ErrorsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Cellular.Interface.1.Status
+    value: ""
+  - path: Device.Cellular.Interface.1.SupportedAccessTechnologies
+    value: ""
+  - path: Device.Cellular.Interface.1.USIM.ICCID
+    value: ""
+  - path: Device.Cellular.Interface.1.USIM.IMSI
+    value: ""
+  - path: Device.Cellular.Interface.1.USIM.MSISDN
+    value: ""
+  - path: Device.Cellular.Interface.1.USIM.PIN
+    value: ""
+    writable: true
+  - path: Device.Cellular.Interface.1.USIM.PINCheck
+    value: ""
+    writable: true
+  - path: Device.Cellular.Interface.1.USIM.Status
+    value: ""
+  - path: Device.Cellular.Interface.1.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Cellular.Interface.1.UpstreamMaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Cellular.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Cellular.RoamingEnabled
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Cellular.RoamingStatus
+    value: ""
+  - path: Device.Security.Certificate.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Security.Certificate.1.Issuer
+    value: "VeriSign Class 3 Public Primary Certification Authority - G5"
+  - path: Device.Security.Certificate.1.LastModif
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Security.Certificate.1.NotAfter
+    type: xsd:dateTime
+    value: "2020-02-07T23:59:59Z"
+  - path: Device.Security.Certificate.1.NotBefore
+    type: xsd:dateTime
+    value: "2010-02-08T00:00:00Z"
+  - path: Device.Security.Certificate.1.SerialNumber
+    value: "6ECC7AA5A7032009B8CEBCF4E952D491"
+  - path: Device.Security.Certificate.1.SignatureAlgorithm
+    value: "sha1WithRSAEncryption"
+  - path: Device.Security.Certificate.1.Subject
+    value: "VeriSign Class 3 Secure Server CA - G3"
+  - path: Device.Security.Certificate.1.SubjectAlt
+    value: ""
+  - path: Device.Security.Certificate.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Security.Certificate.2.Issuer
+    value: "Entrust Root Certification Authority - G2"
+  - path: Device.Security.Certificate.2.LastModif
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Security.Certificate.2.NotAfter
+    type: xsd:dateTime
+    value: "2024-10-23T07:33:22Z"
+  - path: Device.Security.Certificate.2.NotBefore
+    type: xsd:dateTime
+    value: "2014-10-22T17:05:14Z"
+  - path: Device.Security.Certificate.2.SerialNumber
+    value: "51D360EE"
+  - path: Device.Security.Certificate.2.SignatureAlgorithm
+    value: "sha256WithRSAEncryption"
+  - path: Device.Security.Certificate.2.Subject
+    value: "Entrust Certification Authority - L1K"
+  - path: Device.Security.Certificate.2.SubjectAlt
+    value: ""
+  - path: Device.Security.Certificate.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Security.Certificate.3.Issuer
+    value: "VeriSign Class 3 Public Primary Certification Authority - G5"
+  - path: Device.Security.Certificate.3.LastModif
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Security.Certificate.3.NotAfter
+    type: xsd:dateTime
+    value: "2036-07-16T23:59:59Z"
+  - path: Device.Security.Certificate.3.NotBefore
+    type: xsd:dateTime
+    value: "2006-11-08T00:00:00Z"
+  - path: Device.Security.Certificate.3.SerialNumber
+    value: "18DAD19E267DE8BB4A2158CDCC6B3B4A"
+  - path: Device.Security.Certificate.3.SignatureAlgorithm
+    value: "sha1WithRSAEncryption"
+  - path: Device.Security.Certificate.3.Subject
+    value: "VeriSign Class 3 Public Primary Certification Authority - G5"
+  - path: Device.Security.Certificate.3.SubjectAlt
+    value: ""
+  - path: Device.Security.Certificate.4.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Security.Certificate.4.Issuer
+    value: "PlatformVOIP"
+  - path: Device.Security.Certificate.4.LastModif
+    type: xsd:dateTime
+    value: "0001-01-01T00:00:00Z"
+  - path: Device.Security.Certificate.4.NotAfter
+    type: xsd:dateTime
+    value: "2038-01-02T12:29:05Z"
+  - path: Device.Security.Certificate.4.NotBefore
+    type: xsd:dateTime
+    value: "2010-04-29T12:29:05Z"
+  - path: Device.Security.Certificate.4.SerialNumber
+    value: "F126D6EBAEF0BF88"
+  - path: Device.Security.Certificate.4.SignatureAlgorithm
+    value: "sha1WithRSAEncryption"
+  - path: Device.Security.Certificate.4.Subject
+    value: "PlatformVOIP"
+  - path: Device.Security.Certificate.4.SubjectAlt
+    value: ""
+  - path: Device.Security.CertificateNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.SelfTestDiagnostics.DiagnosticsState
+    value: ""
+    writable: true
+  - path: Device.SelfTestDiagnostics.Results
+    value: ""
+  - path: Device.Services.StorageServiceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Services.VoiceServiceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Time.CurrentLocalTime
+    type: xsd:dateTime
+    value: "2026-12-18T09:18:52Z"
+  - path: Device.Time.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Time.LocalTimeZone
+    value: "NZST-12NZDT,M9.5.0,M4.1.0/3"
+    writable: true
+  - path: Device.Time.NTPServer1
+    value: "0.pool.ntp.org"
+    writable: true
+  - path: Device.Time.NTPServer2
+    value: "1.pool.ntp.org"
+    writable: true
+  - path: Device.Time.NTPServer3
+    value: ""
+    writable: true
+  - path: Device.Time.NTPServer4
+    value: ""
+    writable: true
+  - path: Device.Time.NTPServer5
+    value: ""
+    writable: true
+  - path: Device.Time.Status
+    value: "Synchronized"
+  - path: Device.USB.Port.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.USB.Port.1.Name
+    value: "USBPort1"
+  - path: Device.USB.Port.1.Power
+    value: "Unknown"
+  - path: Device.USB.Port.1.Rate
+    value: "High"
+  - path: Device.USB.Port.1.Receptacle
+    value: "Standard-A"
+  - path: Device.USB.Port.1.Standard
+    value: "2.0"
+  - path: Device.USB.Port.1.Type
+    value: "Host"
+  - path: Device.USB.Port.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.USB.Port.2.Name
+    value: "USBPort2"
+  - path: Device.USB.Port.2.Power
+    value: "Unknown"
+  - path: Device.USB.Port.2.Rate
+    value: "High"
+  - path: Device.USB.Port.2.Receptacle
+    value: "Standard-A"
+  - path: Device.USB.Port.2.Standard
+    value: "2.0"
+  - path: Device.USB.Port.2.Type
+    value: "Host"
+  - path: Device.USB.PortNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.USB.USBHosts.Host.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.USB.USBHosts.Host.1.Device.1.Configuration.1.ConfigurationNumber
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.Configuration.1.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.ConfigurationNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.USB.USBHosts.Host.1.Device.1.DeviceClass
+    type: xsd:hexBinary
+    value: "09"
+  - path: Device.USB.USBHosts.Host.1.Device.1.DeviceNumber
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.USB.USBHosts.Host.1.Device.1.DeviceProtocol
+    type: xsd:hexBinary
+    value: "00"
+  - path: Device.USB.USBHosts.Host.1.Device.1.DeviceSubClass
+    type: xsd:hexBinary
+    value: "00"
+  - path: Device.USB.USBHosts.Host.1.Device.1.DeviceVersion
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.IsSelfPowered
+    type: xsd:boolean
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.IsSuspended
+    type: xsd:boolean
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.Manufacturer
+    value: ""
+  - path: Device.USB.USBHosts.Host.1.Device.1.MaxChildren
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.USB.USBHosts.Host.1.Device.1.Parent
+    value: ""
+  - path: Device.USB.USBHosts.Host.1.Device.1.Port
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.ProductClass
+    value: ""
+  - path: Device.USB.USBHosts.Host.1.Device.1.ProductID
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.USB.USBHosts.Host.1.Device.1.Rate
+    value: "High"
+  - path: Device.USB.USBHosts.Host.1.Device.1.SerialNumber
+    value: ""
+  - path: Device.USB.USBHosts.Host.1.Device.1.USBPort
+    value: "Device.USB.Port.1"
+  - path: Device.USB.USBHosts.Host.1.Device.1.USBVersion
+    value: "2.00"
+  - path: Device.USB.USBHosts.Host.1.Device.1.VendorID
+    type: xsd:unsignedInt
+    value: "7531"
+  - path: Device.USB.USBHosts.Host.1.DeviceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.USB.USBHosts.Host.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.USB.USBHosts.Host.1.Name
+    value: "USBHost1"
+  - path: Device.USB.USBHosts.Host.1.PowerManagementEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.USB.USBHosts.Host.1.Reset
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.USB.USBHosts.Host.1.Type
+    value: "EHCI"
+  - path: Device.USB.USBHosts.Host.1.USBVersion
+    value: "2.0"
+  - path: Device.USB.USBHosts.HostNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"

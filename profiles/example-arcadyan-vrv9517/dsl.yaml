@@ -1,0 +1,1173 @@
+# Device.DSL, ATM and PTM. One VDSL line, idle (NoSignal) because the
+# surveyed unit runs its uplink on the Ethernet WAN port.
+
+parameters:
+  - path: Device.ATM.Diagnostics.F5Loopback.AverageResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Diagnostics.F5Loopback.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.ATM.Diagnostics.F5Loopback.FailureCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Diagnostics.F5Loopback.Interface
+    value: ""
+    writable: true
+  - path: Device.ATM.Diagnostics.F5Loopback.MaximumResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Diagnostics.F5Loopback.MinimumResponseTime
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Diagnostics.F5Loopback.NumberOfRepetitions
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Diagnostics.F5Loopback.SuccessCount
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Diagnostics.F5Loopback.Timeout
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.1.AAL
+    value: "ALL5"
+  - path: Device.ATM.Link.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.ATM.Link.1.AutoConfig
+    type: xsd:boolean
+    value: "0"
+  - path: Device.ATM.Link.1.DestinationAddress
+    value: "PVC: 0/100"
+    writable: true
+  - path: Device.ATM.Link.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.1.Encapsulation
+    value: "LLC"
+    writable: true
+  - path: Device.ATM.Link.1.FCSPreserved
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ATM.Link.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.LinkType
+    value: "EoA"
+    writable: true
+  - path: Device.ATM.Link.1.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.ATM.Link.1.Name
+    value: "VC1"
+  - path: Device.ATM.Link.1.QoS.MaximumBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.1.QoS.PeakCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.1.QoS.QoSClass
+    value: "UBR"
+    writable: true
+  - path: Device.ATM.Link.1.QoS.SustainableCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.CRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.HECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.ReceivedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.TransmittedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.1.Status
+    value: "Down"
+  - path: Device.ATM.Link.1.VCSearchList
+    value: "0/100,0/0,0/0"
+    writable: true
+  - path: Device.ATM.Link.2.AAL
+    value: "ALL5"
+  - path: Device.ATM.Link.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.ATM.Link.2.AutoConfig
+    type: xsd:boolean
+    value: "0"
+  - path: Device.ATM.Link.2.DestinationAddress
+    value: "PVC: 0/0"
+    writable: true
+  - path: Device.ATM.Link.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.2.Encapsulation
+    value: "LLC"
+    writable: true
+  - path: Device.ATM.Link.2.FCSPreserved
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ATM.Link.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.LinkType
+    value: "EoA"
+    writable: true
+  - path: Device.ATM.Link.2.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.ATM.Link.2.Name
+    value: "VC2"
+  - path: Device.ATM.Link.2.QoS.MaximumBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.2.QoS.PeakCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.2.QoS.QoSClass
+    value: ""
+    writable: true
+  - path: Device.ATM.Link.2.QoS.SustainableCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.CRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.HECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.ReceivedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.TransmittedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.2.Status
+    value: "Down"
+  - path: Device.ATM.Link.2.VCSearchList
+    value: "0/100,0/0,0/0"
+    writable: true
+  - path: Device.ATM.Link.3.AAL
+    value: "ALL5"
+  - path: Device.ATM.Link.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.ATM.Link.3.AutoConfig
+    type: xsd:boolean
+    value: "0"
+  - path: Device.ATM.Link.3.DestinationAddress
+    value: "PVC: 0/0"
+    writable: true
+  - path: Device.ATM.Link.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.3.Encapsulation
+    value: "LLC"
+    writable: true
+  - path: Device.ATM.Link.3.FCSPreserved
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.ATM.Link.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.LinkType
+    value: "EoA"
+    writable: true
+  - path: Device.ATM.Link.3.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.ATM.Link.3.Name
+    value: "VC3"
+  - path: Device.ATM.Link.3.QoS.MaximumBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.3.QoS.PeakCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.3.QoS.QoSClass
+    value: ""
+    writable: true
+  - path: Device.ATM.Link.3.QoS.SustainableCellRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.ATM.Link.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.CRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.HECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.ReceivedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.TransmittedBlocks
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.ATM.Link.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.ATM.Link.3.Status
+    value: "Down"
+  - path: Device.ATM.Link.3.VCSearchList
+    value: "0/100,0/0,0/0"
+    writable: true
+  - path: Device.ATM.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.DSL.BondingGroupNumberOfEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.ACTINP
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Channel.1.ACTINPREIN
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.ACTNDR
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.ActualInterleavingDelay
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DSL.Channel.1.DownstreamCurrRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DSL.Channel.1.INPREPORT
+    type: xsd:boolean
+    value: "0"
+  - path: Device.DSL.Channel.1.INTLVBLOCK
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Channel.1.INTLVDEPTH
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.LPATH
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.LSYMB
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Channel.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.LinkEncapsulationSupported
+    value: "G.992.3_Annex_K_ATM,G.993.2_Annex_K_PTM"
+  - path: Device.DSL.Channel.1.LinkEncapsulationUsed
+    value: ""
+  - path: Device.DSL.Channel.1.LowerLayers
+    value: "Device.DSL.Line.1"
+  - path: Device.DSL.Channel.1.NFEC
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Channel.1.Name
+    value: "dsl-chanel1"
+  - path: Device.DSL.Channel.1.RFEC
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTUCCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTUCFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTUCHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTURCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTURFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDay.XTURHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.CurrentDayStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTUCCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTUCFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTUCHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTURCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTURFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtime.XTURHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.LastShowtimeStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTUCCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTUCFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTUCHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTURCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTURFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHour.XTURHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.QuarterHourStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTUCCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTUCFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTUCHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTURCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTURFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Showtime.XTURHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.ShowtimeStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTUCCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTUCFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTUCHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTURCRCErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTURFECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.Total.XTURHECErrors
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Stats.TotalStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Channel.1.Status
+    value: "Down"
+  - path: Device.DSL.Channel.1.UpstreamCurrRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.ChannelNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.ACTATPds
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.ACTATPus
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.ACTPSDds
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.ACTPSDus
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.BITSpsds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.BITSpsus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.DiagnosticsState
+    value: "None"
+    writable: true
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINSCds
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINSCus
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINpsds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLINpsus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGpsds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.HLOGpsus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.Interface
+    value: ""
+    writable: true
+  - path: Device.DSL.Diagnostics.ADSLLineTest.LATNpbds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.LATNpbus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNpsds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.QLNpsus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SATNds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SATNus
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRpsds
+    value: ""
+  - path: Device.DSL.Diagnostics.ADSLLineTest.SNRpsus
+    value: ""
+  - path: Device.DSL.Line.1.ACTINPROCds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTINPROCus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTRAMODEds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTRAMODEus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTSNRMODEds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTSNRMODEus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.ACTUALCE
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.DSL.Line.1.AllowedProfiles
+    value: "8a,8b,8c,8d,12a,12b,17a,17b,30a"
+  - path: Device.DSL.Line.1.CurrentProfile
+    value: ""
+  - path: Device.DSL.Line.1.DataGathering.ActLoggingDepthReportingR
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.DataGathering.EventTraceBufferR
+    value: ""
+  - path: Device.DSL.Line.1.DataGathering.LoggingDepthR
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.DownstreamAttenuation
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.DownstreamMaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.DownstreamNoiseMargin
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.DownstreamPower
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.DSL.Line.1.EnableDataGathering
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.DSL.Line.1.FirmwareVersion
+    value: "A2pvfbH045o.d27f"
+  - path: Device.DSL.Line.1.INMCCds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.INMIATOds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.INMIATSds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.INMINPEQMODEds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.LIMITMASK
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.LastStateTransmittedDownstream
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.LastStateTransmittedUpstream
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.LineEncoding
+    value: "QAM"
+  - path: Device.DSL.Line.1.LineNumber
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.LinkStatus
+    value: "NoSignal"
+  - path: Device.DSL.Line.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.DSL.Line.1.MREFPSDds
+    type: xsd:base64
+    value: ""
+  - path: Device.DSL.Line.1.MREFPSDus
+    type: xsd:base64
+    value: ""
+  - path: Device.DSL.Line.1.Name
+    value: "dsl-line1"
+  - path: Device.DSL.Line.1.PowerManagementState
+    value: ""
+  - path: Device.DSL.Line.1.RXTHRSHds
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.SNRMROCds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.SNRMROCus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.SNRMpbds
+    value: ""
+  - path: Device.DSL.Line.1.SNRMpbus
+    value: ""
+  - path: Device.DSL.Line.1.StandardUsed
+    value: ""
+  - path: Device.DSL.Line.1.StandardsSupported
+    value: "G.993.2_Annex_B,G.992.1_Annex_A,G.992.2,G.992.3_Annex_A,G.992.5_Annex_A,G.992.3_Annex_L,G.992.3_Annex_I,G.992.5_Annex_I,G.992.3_Annex_M,G.992.5_Annex_M,G.992.1_Annex_B,G.992.3_Annex_B,G.992.5_Annex_B,G.992.3_Annex_J,G.992.5_Annex_J"
+  - path: Device.DSL.Line.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.CurrentDay.ErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.CurrentDay.SeverelyErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.CurrentDayStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.LastShowtime.ErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.LastShowtime.SeverelyErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.LastShowtimeStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.QuarterHour.ErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.QuarterHour.SeverelyErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.QuarterHourStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.Showtime.ErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.Showtime.SeverelyErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.ShowtimeStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.Total.ErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.Total.SeverelyErroredSecs
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Stats.TotalStart
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Status
+    value: "Down"
+  - path: Device.DSL.Line.1.SuccessFailureCause
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TRELLISds
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.TRELLISus
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.HLOGGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.HLOGGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.HLOGMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.HLOGMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.HLOGpsds
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.HLOGpsus
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.LATNds
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.LATNus
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.QLNGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.QLNGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.QLNMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.QLNMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.QLNpsds
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.QLNpsus
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.SATNds
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.SATNus
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.SNRGds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.SNRGus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.SNRMTds
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.SNRMTus
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.TestParams.SNRpsds
+    value: ""
+  - path: Device.DSL.Line.1.TestParams.SNRpsus
+    value: ""
+  - path: Device.DSL.Line.1.UPBOKLE
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.UPBOKLEPb
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.UPBOKLER
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.UPBOKLERPb
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.US0MASK
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.Upstream
+    type: xsd:boolean
+    value: "1"
+  - path: Device.DSL.Line.1.UpstreamAttenuation
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.UpstreamMaxBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.UpstreamNoiseMargin
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.UpstreamPower
+    type: xsd:int
+    value: "0"
+  - path: Device.DSL.Line.1.VirtualNoisePSDds
+    type: xsd:base64
+    value: ""
+  - path: Device.DSL.Line.1.VirtualNoisePSDus
+    type: xsd:base64
+    value: ""
+  - path: Device.DSL.Line.1.XTSE
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DSL.Line.1.XTSUsed
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DSL.Line.1.XTUCANSIRev
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.XTUCANSIStd
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.XTUCCountry
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DSL.Line.1.XTUCVendor
+    type: xsd:hexBinary
+    value: ""
+  - path: Device.DSL.Line.1.XTURANSIRev
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.XTURANSIStd
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.DSL.Line.1.XTURCountry
+    type: xsd:hexBinary
+    value: "2600"
+  - path: Device.DSL.Line.1.XTURVendor
+    type: xsd:hexBinary
+    value: "4143444E"
+  - path: Device.DSL.LineNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.PTM.Link.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.PTM.Link.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PTM.Link.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.PTM.Link.1.MACAddress
+    value: ""
+  - path: Device.PTM.Link.1.Name
+    value: "PTM1"
+  - path: Device.PTM.Link.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.1.Status
+    value: "Down"
+  - path: Device.PTM.Link.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.PTM.Link.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PTM.Link.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.PTM.Link.2.MACAddress
+    value: ""
+  - path: Device.PTM.Link.2.Name
+    value: "PTM2"
+  - path: Device.PTM.Link.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.2.Status
+    value: "Down"
+  - path: Device.PTM.Link.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.PTM.Link.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.PTM.Link.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.LowerLayers
+    value: "Device.DSL.Channel.1"
+    writable: true
+  - path: Device.PTM.Link.3.MACAddress
+    value: ""
+  - path: Device.PTM.Link.3.Name
+    value: "PTM3"
+  - path: Device.PTM.Link.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.PTM.Link.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.PTM.Link.3.Status
+    value: "Down"
+  - path: Device.PTM.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"

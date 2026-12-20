@@ -1,0 +1,766 @@
+# Device.Ethernet. Interfaces 1 to 3 are the LAN ports and 5 is the
+# uplink (eth0, alias WAN, Upstream true). There is no Interface.4,
+# although Bridging.Bridge.1.Port.5 still names it as a lower layer.
+# Byte and packet counters are xsd:unsignedLong, as the unit reports
+# them.
+
+parameters:
+  - path: Device.Ethernet.Interface.1.Alias
+    value: "LAN1"
+    writable: true
+  - path: Device.Ethernet.Interface.1.CurrentBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.DuplexMode
+    value: "Auto"
+    writable: true
+  - path: Device.Ethernet.Interface.1.EEECapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.1.EEEEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Interface.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Interface.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.Interface.1.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.Ethernet.Interface.1.MaxBitRate
+    type: xsd:int
+    value: "-1"
+    writable: true
+  - path: Device.Ethernet.Interface.1.Name
+    value: "eth1"
+  - path: Device.Ethernet.Interface.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.1.Status
+    value: "Down"
+  - path: Device.Ethernet.Interface.1.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Alias
+    value: "LAN2"
+    writable: true
+  - path: Device.Ethernet.Interface.2.CurrentBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.DuplexMode
+    value: "Auto"
+    writable: true
+  - path: Device.Ethernet.Interface.2.EEECapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.2.EEEEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Interface.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Interface.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.Interface.2.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.Ethernet.Interface.2.MaxBitRate
+    type: xsd:int
+    value: "-1"
+    writable: true
+  - path: Device.Ethernet.Interface.2.Name
+    value: "eth2"
+  - path: Device.Ethernet.Interface.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.2.Status
+    value: "Down"
+  - path: Device.Ethernet.Interface.2.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Alias
+    value: "LAN3"
+    writable: true
+  - path: Device.Ethernet.Interface.3.CurrentBitRate
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.DuplexMode
+    value: "Auto"
+    writable: true
+  - path: Device.Ethernet.Interface.3.EEECapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.3.EEEEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Interface.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Interface.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.Interface.3.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.Ethernet.Interface.3.MaxBitRate
+    type: xsd:int
+    value: "-1"
+    writable: true
+  - path: Device.Ethernet.Interface.3.Name
+    value: "eth3"
+  - path: Device.Ethernet.Interface.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.3.Status
+    value: "Down"
+  - path: Device.Ethernet.Interface.3.Upstream
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Alias
+    value: "WAN"
+    writable: true
+  - path: Device.Ethernet.Interface.5.CurrentBitRate
+    type: xsd:unsignedInt
+    value: "1000"
+  - path: Device.Ethernet.Interface.5.DuplexMode
+    value: "Auto"
+    writable: true
+  - path: Device.Ethernet.Interface.5.EEECapability
+    type: xsd:boolean
+    value: "0"
+  - path: Device.Ethernet.Interface.5.EEEEnable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Interface.5.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Interface.5.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.5.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.Interface.5.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BE"
+  - path: Device.Ethernet.Interface.5.MaxBitRate
+    type: xsd:int
+    value: "1000"
+    writable: true
+  - path: Device.Ethernet.Interface.5.Name
+    value: "eth0"
+  - path: Device.Ethernet.Interface.5.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "84758"
+  - path: Device.Ethernet.Interface.5.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "2797439"
+  - path: Device.Ethernet.Interface.5.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "11"
+  - path: Device.Ethernet.Interface.5.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "619"
+  - path: Device.Ethernet.Interface.5.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "1890"
+  - path: Device.Ethernet.Interface.5.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Interface.5.Status
+    value: "Up"
+  - path: Device.Ethernet.Interface.5.Upstream
+    type: xsd:boolean
+    value: "1"
+  - path: Device.Ethernet.InterfaceNumberOfEntries
+    type: xsd:unsignedInt
+    value: "4"
+  - path: Device.Ethernet.Link.1.Alias
+    value: "LAN"
+    writable: true
+  - path: Device.Ethernet.Link.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Link.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.LowerLayers
+    value: "Device.Bridging.Bridge.1.Port.1"
+    writable: true
+  - path: Device.Ethernet.Link.1.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BF"
+  - path: Device.Ethernet.Link.1.Name
+    value: "Link1"
+  - path: Device.Ethernet.Link.1.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Link.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "827212108"
+  - path: Device.Ethernet.Link.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "525284"
+  - path: Device.Ethernet.Link.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "4752"
+  - path: Device.Ethernet.Link.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "22545"
+  - path: Device.Ethernet.Link.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "1"
+  - path: Device.Ethernet.Link.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "30"
+  - path: Device.Ethernet.Link.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "123"
+  - path: Device.Ethernet.Link.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.1.Status
+    value: "Up"
+  - path: Device.Ethernet.Link.2.Alias
+    value: "WAN"
+    writable: true
+  - path: Device.Ethernet.Link.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Link.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.LowerLayers
+    value: "Device.Ethernet.Interface.5"
+    writable: true
+  - path: Device.Ethernet.Link.2.MACAddress
+    value: "F0:86:20:{cpe:mac:2}:BE"
+  - path: Device.Ethernet.Link.2.Name
+    value: "Link2"
+  - path: Device.Ethernet.Link.2.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Link.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "36581"
+  - path: Device.Ethernet.Link.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "8118"
+  - path: Device.Ethernet.Link.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "202"
+  - path: Device.Ethernet.Link.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "22"
+  - path: Device.Ethernet.Link.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.2.Status
+    value: "Up"
+  - path: Device.Ethernet.Link.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.Ethernet.Link.3.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.Link.3.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.LowerLayers
+    value: "Device.Ethernet.Interface.5"
+    writable: true
+  - path: Device.Ethernet.Link.3.MACAddress
+    value: ""
+  - path: Device.Ethernet.Link.3.Name
+    value: "Link3"
+  - path: Device.Ethernet.Link.3.PriorityTagging
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.Link.3.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "36581"
+  - path: Device.Ethernet.Link.3.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "8118"
+  - path: Device.Ethernet.Link.3.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "202"
+  - path: Device.Ethernet.Link.3.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "22"
+  - path: Device.Ethernet.Link.3.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.Link.3.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.Link.3.Status
+    value: "Up"
+  - path: Device.Ethernet.LinkNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.Ethernet.RMONStats.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Ethernet.RMONStats.1.AllQueues
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.RMONStats.1.BroadcastPackets
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.CRCErroredPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.DropEvents
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.RMONStats.1.Interface
+    value: "Device.Ethernet.Link.1"
+    writable: true
+  - path: Device.Ethernet.RMONStats.1.MulticastPackets
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Name
+    value: "bcmsw"
+  - path: Device.Ethernet.RMONStats.1.OversizePackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets1024to1518Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets128to255Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets256to511Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets512to1023Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets64Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Packets65to127Bytes
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.Queue
+    value: ""
+    writable: true
+  - path: Device.Ethernet.RMONStats.1.Status
+    value: "Enabled"
+  - path: Device.Ethernet.RMONStats.1.UndersizePackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.RMONStats.1.VLANID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.RMONStatsNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.Ethernet.VLANTermination.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.1.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.1.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.VLANTermination.1.Name
+    value: "VLAN7"
+  - path: Device.Ethernet.VLANTermination.1.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.1.Status
+    value: "Up"
+  - path: Device.Ethernet.VLANTermination.1.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.1.VLANID
+    type: xsd:unsignedInt
+    value: "10"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.2.Enable
+    type: xsd:boolean
+    value: "1"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.2.LastChange
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.LowerLayers
+    value: ""
+    writable: true
+  - path: Device.Ethernet.VLANTermination.2.Name
+    value: "VLAN8"
+  - path: Device.Ethernet.VLANTermination.2.Stats.BroadcastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.BroadcastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.BytesReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.BytesSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.DiscardPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.DiscardPacketsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.ErrorsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.ErrorsSent
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.MulticastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.MulticastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.PacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.PacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.UnicastPacketsReceived
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.UnicastPacketsSent
+    type: xsd:unsignedLong
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Stats.UnknownProtoPacketsReceived
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.Ethernet.VLANTermination.2.Status
+    value: "Up"
+  - path: Device.Ethernet.VLANTermination.2.TPID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.VLANTermination.2.VLANID
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.Ethernet.VLANTerminationNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"

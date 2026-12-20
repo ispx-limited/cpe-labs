@@ -1,0 +1,5784 @@
+# Device.QoS, as the unit reports it.
+
+parameters:
+  - path: Device.QoS.App.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.App.1.DefaultDSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.DefaultEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.DefaultForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.DefaultInnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.DefaultPolicer
+    value: ""
+    writable: true
+  - path: Device.QoS.App.1.DefaultTrafficClass
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.App.1.Name
+    value: ""
+    writable: true
+  - path: Device.QoS.App.1.ProtocolIdentifier
+    value: ""
+    writable: true
+  - path: Device.QoS.App.1.Status
+    value: ""
+  - path: Device.QoS.AppNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.QoS.AvailableAppList
+    value: ""
+  - path: Device.QoS.Classification.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.Classification.1.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.Status
+    value: ""
+  - path: Device.QoS.Classification.1.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.1.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Alias
+    value: "cpe-10"
+    writable: true
+  - path: Device.QoS.Classification.10.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.Status
+    value: ""
+  - path: Device.QoS.Classification.10.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.10.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Alias
+    value: "cpe-11"
+    writable: true
+  - path: Device.QoS.Classification.11.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.Status
+    value: ""
+  - path: Device.QoS.Classification.11.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.11.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Alias
+    value: "cpe-12"
+    writable: true
+  - path: Device.QoS.Classification.12.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.Status
+    value: ""
+  - path: Device.QoS.Classification.12.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.12.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Alias
+    value: "cpe-13"
+    writable: true
+  - path: Device.QoS.Classification.13.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.Status
+    value: ""
+  - path: Device.QoS.Classification.13.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.13.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Alias
+    value: "cpe-14"
+    writable: true
+  - path: Device.QoS.Classification.14.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.Status
+    value: ""
+  - path: Device.QoS.Classification.14.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.14.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Alias
+    value: "cpe-15"
+    writable: true
+  - path: Device.QoS.Classification.15.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.Status
+    value: ""
+  - path: Device.QoS.Classification.15.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.15.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Alias
+    value: "cpe-16"
+    writable: true
+  - path: Device.QoS.Classification.16.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.Status
+    value: ""
+  - path: Device.QoS.Classification.16.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.16.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.QoS.Classification.2.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.Status
+    value: ""
+  - path: Device.QoS.Classification.2.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.2.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.QoS.Classification.3.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.Status
+    value: ""
+  - path: Device.QoS.Classification.3.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.3.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.QoS.Classification.4.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.Status
+    value: ""
+  - path: Device.QoS.Classification.4.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.4.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Alias
+    value: "cpe-5"
+    writable: true
+  - path: Device.QoS.Classification.5.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.Status
+    value: ""
+  - path: Device.QoS.Classification.5.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.5.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Alias
+    value: "cpe-6"
+    writable: true
+  - path: Device.QoS.Classification.6.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.Status
+    value: ""
+  - path: Device.QoS.Classification.6.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.6.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Alias
+    value: "cpe-7"
+    writable: true
+  - path: Device.QoS.Classification.7.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.Status
+    value: ""
+  - path: Device.QoS.Classification.7.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.7.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Alias
+    value: "cpe-8"
+    writable: true
+  - path: Device.QoS.Classification.8.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.Status
+    value: ""
+  - path: Device.QoS.Classification.8.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.8.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Alias
+    value: "cpe-9"
+    writable: true
+  - path: Device.QoS.Classification.9.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DHCPType
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DSCPCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DSCPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestPort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestPortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestPortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.DestVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthernetDEICheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthernetDEIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Ethertype
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.EthertypeExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.IPLengthExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.IPLengthMax
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.IPLengthMin
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.InnerEthernetPriorityCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.InnerEthernetPriorityExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.LLCControl
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.LLCControlExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Order
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.OutOfBandInfo
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.Protocol
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.ProtocolExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SNAPOUI
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SNAPOUIExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SSAP
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SSAPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceClientID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceClientIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceIP
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceIPExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceMACAddress
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceMACExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceMACMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceMask
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourcePort
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourcePortExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourcePortRangeMax
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceUserClassID
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceUserClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorClassID
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorClassIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorClassIDMode
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorClassIDv6
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorSpecificInfo
+    type: xsd:hexBinary
+    value: ""
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorSpecificInfoEnterprise
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorSpecificInfoExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.SourceVendorSpecificInfoSubOption
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.Status
+    value: ""
+  - path: Device.QoS.Classification.9.TCPACK
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.TCPACKExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.TrafficClass
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.VLANIDCheck
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Classification.9.VLANIDExclude
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.ClassificationNumberOfEntries
+    type: xsd:unsignedInt
+    value: "16"
+  - path: Device.QoS.DefaultDSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.DefaultEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.DefaultForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.DefaultInnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.DefaultPolicer
+    value: ""
+    writable: true
+  - path: Device.QoS.DefaultQueue
+    value: ""
+    writable: true
+  - path: Device.QoS.DefaultTrafficClass
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.Flow.1.App
+    value: ""
+    writable: true
+  - path: Device.QoS.Flow.1.DSCPMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.EthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.ForwardingPolicy
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.InnerEthernetPriorityMark
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.Name
+    value: ""
+    writable: true
+  - path: Device.QoS.Flow.1.Policer
+    value: ""
+    writable: true
+  - path: Device.QoS.Flow.1.Status
+    value: ""
+  - path: Device.QoS.Flow.1.TrafficClass
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Flow.1.Type
+    value: ""
+    writable: true
+  - path: Device.QoS.Flow.1.TypeParameters
+    value: ""
+    writable: true
+  - path: Device.QoS.FlowNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.QoS.MaxAppEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.MaxClassificationEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.MaxFlowEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.MaxPolicerEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.MaxQueueEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.MaxShaperEntries
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.Policer.1.CommittedBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.CommittedRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.ConformingAction
+    value: ""
+    writable: true
+  - path: Device.QoS.Policer.1.ConformingCountedBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.ConformingCountedPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.ExcessBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.MeterType
+    value: ""
+    writable: true
+  - path: Device.QoS.Policer.1.NonConformingAction
+    value: ""
+    writable: true
+  - path: Device.QoS.Policer.1.NonConformingCountedBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.NonConformingCountedPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.PartialConformingAction
+    value: ""
+    writable: true
+  - path: Device.QoS.Policer.1.PartiallyConformingCountedBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.PartiallyConformingCountedPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.PeakBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.PeakRate
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Policer.1.PossibleMeterTypes
+    value: ""
+  - path: Device.QoS.Policer.1.Status
+    value: ""
+  - path: Device.QoS.Policer.1.TotalCountedBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Policer.1.TotalCountedPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.PolicerNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.QoS.Queue.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.Queue.1.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.1.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.1.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.1.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.1.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.1.Status
+    value: ""
+  - path: Device.QoS.Queue.1.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.1.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.Alias
+    value: "cpe-2"
+    writable: true
+  - path: Device.QoS.Queue.2.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.2.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.2.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.2.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.2.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.2.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.2.Status
+    value: ""
+  - path: Device.QoS.Queue.2.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.2.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.Alias
+    value: "cpe-3"
+    writable: true
+  - path: Device.QoS.Queue.3.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.3.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.3.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.3.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.3.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.3.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.3.Status
+    value: ""
+  - path: Device.QoS.Queue.3.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.3.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.Alias
+    value: "cpe-4"
+    writable: true
+  - path: Device.QoS.Queue.4.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.4.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.4.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.4.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.4.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.4.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.4.Status
+    value: ""
+  - path: Device.QoS.Queue.4.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.4.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.Alias
+    value: "cpe-5"
+    writable: true
+  - path: Device.QoS.Queue.5.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.5.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.5.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.5.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.5.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.5.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.5.Status
+    value: ""
+  - path: Device.QoS.Queue.5.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.5.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.Alias
+    value: "cpe-6"
+    writable: true
+  - path: Device.QoS.Queue.6.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.6.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.6.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.6.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.6.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.6.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.6.Status
+    value: ""
+  - path: Device.QoS.Queue.6.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.6.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.Alias
+    value: "cpe-7"
+    writable: true
+  - path: Device.QoS.Queue.7.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.7.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.7.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.7.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.7.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.7.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.7.Status
+    value: ""
+  - path: Device.QoS.Queue.7.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.7.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.Alias
+    value: "cpe-8"
+    writable: true
+  - path: Device.QoS.Queue.8.AllInterfaces
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.BufferLength
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.Queue.8.DropAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.8.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.HardwareAssisted
+    type: xsd:boolean
+    value: "0"
+  - path: Device.QoS.Queue.8.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.8.Precedence
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.REDPercentage
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.REDThreshold
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.SchedulerAlgorithm
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.8.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Queue.8.Status
+    value: ""
+  - path: Device.QoS.Queue.8.TrafficClasses
+    value: ""
+    writable: true
+  - path: Device.QoS.Queue.8.Weight
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.QueueNumberOfEntries
+    type: xsd:unsignedInt
+    value: "8"
+  - path: Device.QoS.QueueStats.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.QueueStats.1.DroppedBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.DroppedPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.QueueStats.1.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.QueueStats.1.OutputBytes
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.OutputPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.Queue
+    value: ""
+    writable: true
+  - path: Device.QoS.QueueStats.1.QueueOccupancyPackets
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.QueueOccupancyPercentage
+    type: xsd:unsignedInt
+    value: "0"
+  - path: Device.QoS.QueueStats.1.Status
+    value: ""
+  - path: Device.QoS.QueueStatsNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"
+  - path: Device.QoS.Shaper.1.Alias
+    value: "cpe-1"
+    writable: true
+  - path: Device.QoS.Shaper.1.Enable
+    type: xsd:boolean
+    value: "0"
+    writable: true
+  - path: Device.QoS.Shaper.1.Interface
+    value: ""
+    writable: true
+  - path: Device.QoS.Shaper.1.ShapingBurstSize
+    type: xsd:unsignedInt
+    value: "0"
+    writable: true
+  - path: Device.QoS.Shaper.1.ShapingRate
+    type: xsd:int
+    value: "0"
+    writable: true
+  - path: Device.QoS.Shaper.1.Status
+    value: ""
+  - path: Device.QoS.ShaperNumberOfEntries
+    type: xsd:unsignedInt
+    value: "1"

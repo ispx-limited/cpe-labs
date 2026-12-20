@@ -337,3 +337,39 @@ func TestLoadProfileTransferFirmwareCrossFileConflict(t *testing.T) {
 		t.Errorf("error should mention transfer: %v", err)
 	}
 }
+
+// The VRV9517 is converted from a real unit's dump, and these are the
+// shapes that make it worth simulating.
+func TestLoadExampleArcadyanVRV9517(t *testing.T) {
+	t.Parallel()
+
+	prof, err := paramtree.LoadProfile("../../profiles/example-arcadyan-vrv9517")
+	if err != nil {
+		t.Fatalf("LoadProfile: %v", err)
+	}
+	want := map[string]string{
+		"Device.DeviceInfo.ProductClass":                         "VRV9517",
+		"Device.DeviceInfo.SoftwareVersion":                      "v6.00.18_build02",
+		"Device.Ethernet.Interface.5.Upstream":                   "1",
+		"Device.Ethernet.Interface.1.Upstream":                   "0",
+		"Device.Routing.Router.1.IPv4Forwarding.1.DestIPAddress": "0.0.0.0",
+		"Device.Routing.Router.1.IPv4Forwarding.1.Interface":     "Device.IP.Interface.2",
+	}
+	for path, raw := range want {
+		if v, err := prof.Tree.Get(path); err != nil || v.Raw != raw {
+			t.Errorf("%s = %+v err=%v, want %q", path, v, err, raw)
+		}
+	}
+	// The uplink is Interface.5 and there is no Interface.4.
+	if _, err := prof.Tree.Get("Device.Ethernet.Interface.4.Upstream"); err == nil {
+		t.Error("Device.Ethernet.Interface.4 exists; the unit has none")
+	}
+	// TR-181 byte counters are StatsCounter64.
+	if v, err := prof.Tree.Get("Device.Ethernet.Interface.5.Stats.BytesSent"); err != nil || v.Type != paramtree.TypeUnsignedLong {
+		t.Errorf("Interface.5 BytesSent = %+v err=%v, want xsd:unsignedLong", v, err)
+	}
+	// No neighbour scan on this firmware.
+	if _, err := prof.Tree.Get("Device.WiFi.NeighboringWiFiDiagnostic.DiagnosticsState"); err == nil {
+		t.Error("NeighboringWiFiDiagnostic exists; the unit has none")
+	}
+}
