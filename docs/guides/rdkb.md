@@ -81,6 +81,10 @@ is a power cycle, a fresh volume a factory-new device.
 | `USP_MQTT_USERNAME` / `USP_MQTT_PASSWORD` | Broker credentials | the endpoint id / empty |
 | `CPUS` / `MEMORY` | vCPUs and MiB of RAM | 4 / 2048 |
 | `WAN_IFACE` / `WAN_VLAN` | Put the WAN port on a real segment, behind a BNG: see [A gateway behind a real BNG](behind-a-bng.md) | unset |
+| `HOME_DEVICE` | `1` puts a device on the gateway's LAN, as on the [prplOS harness](prplos.md#a-device-in-the-home). Needs `--cap-add NET_ADMIN --device /dev/net/tun` | unset |
+| `HOME_MAC` | The home device's MAC address | `02:00:00:00:00:10` |
+| `HOME_NAME` | The host name it sends in DHCP | `Pixel-8` |
+| `HOME_VENDOR_CLASS` | The vendor class it sends in DHCP; empty sends none | `android-dhcp-14` |
 
 The manufacturer and OUI are compiled in, not set at run time: RDK-B's
 data model reports the values in its vendor header. The build sets them
@@ -125,6 +129,23 @@ RDK-B builds for its reference board as published, except:
   patch, in `meta-cpe-labs`, makes each behave as TR-181 describes.
 - **`strace`** is added to the image, for looking inside from the
   console.
+- **Container networking that survives the firewall.** Dobby routes a
+  container out of the interfaces in `/etc/dobby.json`, which names
+  `eth0`; the harness names this board's WAN. Utopia's firewall rebuilds
+  every table from syscfg and sysevent whenever it restarts, a DHCP
+  change is enough, and that dropped the rules Dobby adds for a
+  container and cut it off. The harness gives the same rules to the
+  firewall through its own rule pools (`NatFirewallRule`,
+  `GeneralPurposeFirewallRule`), from a unit that runs at every boot.
+- **`XDNS_ENABLE=true`** in `/etc/device.properties`, a board property
+  RDK-B broadband builds set. Without it dnsmasq starts without the
+  XDNS options, and `Device.X_RDKCENTRAL-COM_XDNS.`, which sends the
+  home's DNS to a resolver such as an app's, has no effect.
+- **The parental control tables over USP.** The USP agent's config
+  exposes `ManagedSites` and `ManagedServices` with only their `Enable`
+  switches and entry counts, so nothing could add a blocked site or
+  service over USP. The harness lists `BlockedSite.{i}.` and
+  `Service.{i}.` with their parameters.
 
 ## Installing apps
 
@@ -159,7 +180,7 @@ then registers its objects with the Broker like any USP Service (see
 [USP Services](usp-services.md)). `Uninstall()` stops a running app
 before removing it.
 
-Three things `dsm` does that an install has to allow for:
+Four things `dsm` does that an install has to allow for:
 
 - It keeps a package by its URL. Installing again from the same URL
   uses the package it already has, not what the URL serves now, so a
@@ -168,6 +189,14 @@ Three things `dsm` does that an install has to allow for:
   execution unit. Check that the execution unit exists and is `Active`.
 - An execution unit is sometimes left `Idle` after an install.
   `SetRequestedState(RequestedState=Active)` starts it.
+- `DeploymentUnit.Update()` is not implemented: the request is never
+  answered. Uninstall and install again from a new URL.
+
+An app that sends the home's DNS through XDNS sets
+`Device.DeviceInfo.X_RDKCENTRAL-COM_EnableXDNS` first, then
+`Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.AvoidUnNecesaryXDNSretries.Enable`,
+which is refused before XDNS is on. Without the second, dnsmasq 2.93
+keeps forwarding to its usual servers.
 
 ## Authenticating with an ACS
 

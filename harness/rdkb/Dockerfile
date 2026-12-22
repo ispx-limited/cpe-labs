@@ -11,11 +11,14 @@ FROM ${RDKB_IMAGE} AS image
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
         qemu-system-arm qemu-utils iproute2 python3 \
+        udhcpc iputils-ping curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=image /rdkb.qcow2 /u-boot.bin /opt/rdkb/
-COPY rdkctl start.sh /usr/local/bin/
-RUN chmod +x /usr/local/bin/rdkctl /usr/local/bin/start.sh
+COPY rdkctl start.sh home /usr/local/bin/
+COPY home-lease /usr/local/lib/rdkb/home-lease
+COPY usp-pa/*.conf /usr/local/lib/rdkb/
+RUN chmod +x /usr/local/bin/rdkctl /usr/local/bin/start.sh /usr/local/bin/home /usr/local/lib/rdkb/home-lease
 
 VOLUME /var/lib/rdkb
 ENTRYPOINT ["/usr/local/bin/start.sh"]

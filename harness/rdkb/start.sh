@@ -10,6 +10,8 @@ LOG=/var/log/rdkb
 mkdir -p "$STATE" "$RUN" "$LOG"
 export RDKB_CONSOLE="$RUN/console.sock"
 
+HOME_UID=1000
+
 log() { echo "rdkb-harness: $*"; }
 dev() { rdkctl run "$1" "${2:-60}"; }
 
@@ -26,6 +28,30 @@ fi
 LAN_MAC="${MAC:-52:54:00:12:34:56}"
 WAN_MAC=$(python3 -c 'import sys; m=int(sys.argv[1].replace(":",""),16)+1; print(":".join("%02x"%((m>>s)&255) for s in range(40,-1,-8)))' "$LAN_MAC")
 SERIAL="${SERIAL:-SN$(echo "$LAN_MAC" | tr -d : | tr a-f A-F)}"
+
+# The LAN is QEMU user networking, unless HOME_DEVICE=1: then it is a
+# real Ethernet segment, a tap in this container, with one device on it
+# that takes a lease from the gateway the way a phone does. Anything run
+# with `home` is that device: its traffic leaves by the tap, through the
+# gateway's LAN port, and is routed, filtered and translated by the
+# firmware. Only NET_ADMIN and /dev/net/tun are needed, given to this
+# container.
+LAN_NETDEV=(-netdev user,id=lan,net=10.0.3.0/24)
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    if [ ! -c /dev/net/tun ] || ! ip tuntap add dev lantap mode tap 2>/dev/null; then
+        log "HOME_DEVICE=1 needs --cap-add NET_ADMIN --device /dev/net/tun"
+        exit 1
+    fi
+    HOME_MAC="${HOME_MAC:-02:00:00:00:00:10}"
+    ip link set lantap address "$HOME_MAC"
+    ip link set lantap up
+    # The device is a user of this container, not a namespace: whatever
+    # that user sends is routed by table 100, out of the tap. Root and
+    # QEMU keep the container's own routes.
+    ip rule add uidrange "$HOME_UID-$HOME_UID" lookup 100 priority 100
+    ip rule add uidrange "$HOME_UID-$HOME_UID" unreachable priority 101
+    LAN_NETDEV=(-netdev tap,id=lan,ifname=lantap,script=no,downscript=no)
+fi
 
 # The WAN is QEMU user networking unless WAN_IFACE names an interface
 # of this container: then the gateway's WAN port is put on that segment
@@ -80,7 +106,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a57 -smp "${CPUS:-4}" -m "${MEMORY:-2048
     -chardev "socket,id=con,path=$RDKB_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
     -serial chardev:con \
     -drive "if=virtio,file=$DISK,format=qcow2" \
-    -netdev user,id=lan,net=10.0.3.0/24 -device "virtio-net-pci,netdev=lan,mac=$LAN_MAC,romfile=" \
+    "${LAN_NETDEV[@]}" -device "virtio-net-pci,netdev=lan,mac=$LAN_MAC,romfile=" \
     "${WAN_NETDEV[@]}" -device "virtio-net-pci,netdev=wan,mac=$WAN_MAC,romfile=" &
 QEMU=$!
 trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
@@ -215,6 +241,15 @@ Device.LocalAgent.MTP.2.Enable "true"
 Device.LocalAgent.MTP.2.Protocol "UDS"
 Device.LocalAgent.MTP.2.UDS.UnixDomainSocketRef "Device.UnixDomainSockets.UnixDomainSocket.2"
 EOF
+    # RDK-B builds its firewall's site and service blocks from the
+    # parental control tables, and the agent's shipped config exposes
+    # only their Enable switches and entry counts, so nothing reaching
+    # the agent over USP could add a row. The tables are added to the
+    # config here, once.
+    for f in objs params; do
+        rdkctl put "/tmp/usp_dm_$f-parental-control.conf" < "/usr/local/lib/rdkb/usp_dm_$f-parental-control.conf"
+        dev "grep -qF \"\$(head -1 /tmp/usp_dm_$f-parental-control.conf)\" /etc/usp-pa/usp_dm_$f.conf || cat /tmp/usp_dm_$f-parental-control.conf >> /etc/usp-pa/usp_dm_$f.conf" >/dev/null
+    done
     dev "systemctl stop usp-pa; rm -f /nvram/usp-pa.db; systemctl start usp-pa" 60 >/dev/null
     log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
     # A fresh database has none of the Controller's subscriptions, and a
@@ -232,6 +267,69 @@ EOF
         fi
         sleep 5
     done
+fi
+
+# Containers. Dobby gives each one an address on dobby0 and adds its
+# own iptables rules when it starts one, routed out of the interfaces
+# its config names; the image names eth0, and this board's WAN is the
+# one the WAN manager brought up. Utopia's firewall rebuilds every
+# table from syscfg and sysevent whenever it restarts (a DHCP or WAN
+# change is enough), which drops Dobby's rules and cuts the containers
+# off, so the same rules are handed to the firewall through its own
+# rule pools as well, and every rebuild keeps them. The pools are
+# sysevent and gone at reboot, so a unit sets them at every boot.
+#
+# XDNS_ENABLE is a board property RDK-B broadband builds set: without it
+# dnsmasq runs without the XDNS options and the ACS's
+# Device.X_RDKCENTRAL-COM_XDNS settings, which send LAN DNS to a
+# resolver such as a container's, have no effect.
+rdkctl put /usr/bin/cpe-labs-containers <<'EOF'
+#!/bin/sh
+grep -q '^XDNS_ENABLE=true' /etc/device.properties || echo XDNS_ENABLE=true >> /etc/device.properties
+[ "$(sysevent get cpe-labs-containers)" = done ] && exit 0
+until w=$(sysevent get current_wan_ifname) && [ -n "$w" ]; do sleep 2; done
+grep -q "\"$w\"" /etc/dobby.json || {
+    sed -i "s#\"externalInterfaces\": *\[[^]]*\]#\"externalInterfaces\": [ \"$w\" ]#" /etc/dobby.json
+    systemctl try-restart dobby.service
+}
+net=$(sed -n 's/.*"addressRange": *"\([0-9.]*\)".*/\1/p' /etc/dobby.json)/24
+sysevent setunique NatFirewallRule " -A POSTROUTING -s $net -o \$WAN_IFNAME -j MASQUERADE" >/dev/null
+sysevent setunique GeneralPurposeFirewallRule " -A FORWARD -i dobby0 -o \$WAN_IFNAME -j ACCEPT" >/dev/null
+sysevent setunique GeneralPurposeFirewallRule " -A FORWARD -i \$WAN_IFNAME -o dobby0 -m state --state ESTABLISHED,RELATED -j ACCEPT" >/dev/null
+sysevent set cpe-labs-containers done
+sysevent set firewall-restart
+EOF
+rdkctl put /etc/systemd/system/cpe-labs-containers.service <<'EOF'
+[Unit]
+Description=cpe-labs container networking
+After=CcspPandMSsp.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cpe-labs-containers
+[Install]
+WantedBy=multi-user.target
+EOF
+dev "chmod +x /usr/bin/cpe-labs-containers; systemctl daemon-reload; systemctl enable cpe-labs-containers.service; systemctl start cpe-labs-containers.service" 120 >/dev/null
+log "container networking out of $(dev 'sysevent get current_wan_ifname')"
+
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    # Renewed for as long as the container runs, as a real device would.
+    # The default is an Android phone: Android names itself and sends
+    # android-dhcp-<version> as its vendor class. -V is always given:
+    # without it udhcpc sends its own "udhcp x.y", and an empty value is
+    # how udhcpc is told to send none.
+    udhcpc -i lantap -x "hostname:${HOME_NAME:-Pixel-8}" -V "${HOME_VENDOR_CLASS-android-dhcp-14}" -s /usr/local/lib/rdkb/home-lease -b -t 30 -T 3 -A 5 -p "$RUN/udhcpc.pid" >/dev/null 2>&1
+    addr=""
+    for _ in $(seq 1 60); do
+        addr=$(ip -4 -o addr show dev lantap | awk '{print $4}')
+        [ -n "$addr" ] && break
+        sleep 2
+    done
+    if [ -n "$addr" ]; then
+        log "home device $HOME_MAC has $addr from the gateway"
+    else
+        log "home device $HOME_MAC got no lease from the gateway"
+    fi
 fi
 
 log "ready"
