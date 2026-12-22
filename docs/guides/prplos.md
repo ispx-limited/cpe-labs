@@ -3,7 +3,8 @@
 cpe-sim imitates a CPE, and the icwmp harness runs a real TR-069 client
 on a borrowed userland. The prplOS harness goes one step further and
 runs a whole gateway: the prpl Foundation's prplOS firmware for x86-64,
-unmodified, booted under QEMU inside a container. Its TR-069 client,
+booted under QEMU inside a container, with one plugin patched (see
+[What the harness changes](#what-the-harness-changes-on-the-device)). Its TR-069 client,
 its USP agent (obuspa) and its container runtime are the ones that
 ship on prplOS hardware.
 
@@ -233,6 +234,24 @@ a gateway:
   `https://` URL is passed through unchanged, since the certificate is
   checked against the name, and the client will not reach it unless
   the URL already holds an address.
+- **PacketInterception's socket**, by a patch. The plugin hands an app
+  the packets it asks for on a Unix socket it creates with its process
+  umask, which only its own user can connect to, so an app in an
+  unprivileged container could not use it at all. The harness builds
+  the plugin at the version prplOS 5.2.1 ships (packet-interception
+  v0.11.1) with a `Mode` parameter added to
+  `PacketInterception.CommunicationConfig.Socket.{i}.`, the octal
+  permissions given to the socket each time it is created, and installs
+  it at the first boot. The build is in `harness/prplos/packet-interception/`.
+- **The software module manager after Cthulhu restarts.** The pty change
+  restarts Cthulhu, and timingila can lose the execution environments
+  it read from it, after which an install fails with "Unknown Execution
+  Environment". The harness restarts timingila too and waits for
+  `generic` to be back.
+- **Nothing typed into GRUB.** The harness waits for Linux's console
+  before it sends anything: on a loaded host GRUB's menu is still up
+  when the first command arrives, and a key there drops GRUB to its
+  command line, where the device never boots.
 - **The USP Controller.** The shipped agent points at a STOMP test
   Controller. The harness replaces it with the MQTT Controller from the
   environment and keeps the agent's Unix domain sockets, which is where
