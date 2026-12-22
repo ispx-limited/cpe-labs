@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/ispx-limited/cpe-labs/compare/v0.20.2...v0.21.0) (2026-12-22)
+
+
+### Added
+
+* **profiles:** a Wi-Fi analytics gateway profile and a fleet that behaves like homes, with no ACS needed ([#129](https://github.com/ispx-limited/cpe-labs/issues/129)) ([3b7bf07](https://github.com/ispx-limited/cpe-labs/commit/3b7bf0785d27f986ddfb5fe495b447aa58d40f96))
+
 ## [0.20.2](https://github.com/ispx-limited/cpe-labs/compare/v0.20.1...v0.20.2) (2026-12-22)
 
 
