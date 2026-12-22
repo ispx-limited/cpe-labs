@@ -549,14 +549,14 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 //	{cpe:pick:a,b,c}, deterministic per-instance choice from the list (wraps)
 //	{cpe:rpick:a,b,c}, deterministic per-device random choice (binomial counts)
 //	{cpe:ago:SECONDS}, the UTC time that long before the simulator started (RFC 3339)
-//	{cpe:hostname:KIND}, a home device's own name (iphone, android, tv, ...), stable per device
+//	{cpe:hostname:KIND}, a host name for a device of KIND from the profile's hostNames, stable per device
 //	{cpe_id}, assigned CPE ID (e.g. "cpe-3")
 //	{<named-pool>}, value resolved from fleet.pools[<named-pool>]
 //
 // Existing path-template {i} (table-instance index) is unrelated and
 // is fully resolved at profile-load time before this runs.
-func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, pools map[string]paramtree.FleetPool, rng *cperng.Source) error {
-	resolved, err := resolveFleetPools(pools, instance)
+func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, fleet paramtree.FleetConfig, rng *cperng.Source) error {
+	resolved, err := resolveFleetPools(fleet.Pools, instance)
 	if err != nil {
 		return err
 	}
@@ -567,7 +567,7 @@ func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, po
 		if !hasFleetPlaceholder(v.Raw, resolved) {
 			return nil
 		}
-		next, sErr := substituteFleetPlaceholders(v.Raw, instance, cpeID, resolved, rng)
+		next, sErr := substituteFleetPlaceholders(v.Raw, instance, cpeID, resolved, fleet.HostNames, rng)
 		if sErr != nil {
 			return fmt.Errorf("substitute %q: %w", path, sErr)
 		}
@@ -619,13 +619,13 @@ func hasFleetPlaceholder(s string, resolved map[string]string) bool {
 // serial-material identity bytes, and stampSerial routes through this
 // same function, so the same form in a leaf value reproduces the same
 // token the serial pattern drew.
-func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved map[string]string, rng *cperng.Source) (string, error) {
+func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved map[string]string, names *paramtree.HostNames, rng *cperng.Source) (string, error) {
 	out := strings.ReplaceAll(s, "{cpe_id}", cpeID)
 	out = strings.ReplaceAll(out, "{cpe}", strconv.Itoa(instance))
 	for name, v := range resolved {
 		out = strings.ReplaceAll(out, "{"+name+"}", v)
 	}
-	return expandCPEFormPlaceholders(out, instance, func() *rand.Rand {
+	return expandCPEFormPlaceholders(out, instance, names, func() *rand.Rand {
 		return rng.ForCPE(cpeID + ":serial")
 	}, func(spec string) *rand.Rand {
 		// Salted per spec so two different rpick lists on one device
@@ -656,7 +656,7 @@ func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved 
 // independent of tree-walk order and means the same form at the same
 // position reproduces the same token for a given CPE wherever it
 // appears.
-func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, error) {
+func expandCPEFormPlaceholders(s string, instance int, names *paramtree.HostNames, newAlnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, error) {
 	var stream *rand.Rand
 	alnumRNG := func() *rand.Rand {
 		if stream == nil {
@@ -679,7 +679,7 @@ func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.
 		}
 		j += i
 		spec := s[i+len(marker) : j]
-		expanded, ok, err := evalCPEForm(spec, instance, alnumRNG, newSpecRNG)
+		expanded, ok, err := evalCPEForm(spec, instance, names, alnumRNG, newSpecRNG)
 		if err != nil {
 			return "", fmt.Errorf("{cpe:%s}: %w", spec, err)
 		}
@@ -698,7 +698,7 @@ func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.
 // recognized=false means the spec didn't match any known form so the
 // caller leaves it literal; err is non-nil only when a recognized form
 // has invalid arguments (bad CIDR, sublen out of range, etc.).
-func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, bool, error) {
+func evalCPEForm(spec string, instance int, names *paramtree.HostNames, alnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, bool, error) {
 	// Plain decimal width: {cpe:N}.
 	if w, err := strconv.Atoi(spec); err == nil && w >= 0 {
 		return fmt.Sprintf("%0*d", w, instance), true, nil
@@ -716,7 +716,7 @@ func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecR
 		if newSpecRNG == nil {
 			return "", true, fmt.Errorf("hostname %q: no per-device stream available", arg)
 		}
-		name, err := hostName(arg, newSpecRNG(spec))
+		name, err := hostName(names, arg, newSpecRNG(spec))
 		return name, true, err
 	case "ago":
 		// A time that stays recent whenever the fleet starts: when a
@@ -875,7 +875,7 @@ func stampSerial(pattern, baseSerial string, instance int, cpeID string, pools m
 		if err != nil {
 			return "", err
 		}
-		out, err = substituteFleetPlaceholders(out, instance, cpeID, resolved, rng)
+		out, err = substituteFleetPlaceholders(out, instance, cpeID, resolved, nil, rng)
 		if err != nil {
 			return "", err
 		}
@@ -1074,7 +1074,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 	// across the fleet either via inline forms ({cpe}, {cpe:hex:N},
 	// {cpe:ipv4:CIDR}, ...) or named pools ({wan_ipv4}) declared in
 	// fleet.pools.
-	if subErr := applyFleetPlaceholders(prof.Tree, in.instance, in.id, prof.Fleet.Pools, in.rngSource); subErr != nil {
+	if subErr := applyFleetPlaceholders(prof.Tree, in.instance, in.id, prof.Fleet, in.rngSource); subErr != nil {
 		return nil, fmt.Errorf("fleet placeholder substitution: %w", subErr)
 	}
 

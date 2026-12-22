@@ -1016,7 +1016,7 @@ func TestSubstituteFleetPlaceholders(t *testing.T) {
 		{"{cpe:alnum}", 1, "cpe-1", "{cpe:alnum}"},
 	}
 	for _, tc := range cases {
-		got, err := substituteFleetPlaceholders(tc.in, tc.instance, tc.cpeID, pools, cperng.New(1))
+		got, err := substituteFleetPlaceholders(tc.in, tc.instance, tc.cpeID, pools, nil, cperng.New(1))
 		if err != nil {
 			t.Errorf("substituteFleetPlaceholders(%q): %v", tc.in, err)
 			continue
@@ -1035,7 +1035,7 @@ func TestAlnumPlaceholder(t *testing.T) {
 	t.Parallel()
 	expand := func(seed int64, cpeID, in string) string {
 		t.Helper()
-		got, err := substituteFleetPlaceholders(in, 1, cpeID, nil, cperng.New(seed))
+		got, err := substituteFleetPlaceholders(in, 1, cpeID, nil, nil, cperng.New(seed))
 		if err != nil {
 			t.Fatalf("substituteFleetPlaceholders(%q): %v", in, err)
 		}
@@ -1073,10 +1073,10 @@ func TestAlnumPlaceholder(t *testing.T) {
 	}
 
 	// Invalid width is an error, not silence.
-	if _, err := substituteFleetPlaceholders("{cpe:alnum:x}", 1, "cpe-1", nil, cperng.New(1)); err == nil {
+	if _, err := substituteFleetPlaceholders("{cpe:alnum:x}", 1, "cpe-1", nil, nil, cperng.New(1)); err == nil {
 		t.Error("alnum with non-numeric width: want error")
 	}
-	if _, err := substituteFleetPlaceholders("{cpe:alnum:0}", 1, "cpe-1", nil, cperng.New(1)); err == nil {
+	if _, err := substituteFleetPlaceholders("{cpe:alnum:0}", 1, "cpe-1", nil, nil, cperng.New(1)); err == nil {
 		t.Error("alnum with width 0: want error")
 	}
 }
@@ -3015,7 +3015,7 @@ func TestPickPlaceholder(t *testing.T) {
 	rng := cperng.New(1)
 	got := make([]string, 0, 5)
 	for instance := 1; instance <= 5; instance++ {
-		out, err := substituteFleetPlaceholders("{cpe:pick:1,6,11}", instance, "cpe-x", nil, rng)
+		out, err := substituteFleetPlaceholders("{cpe:pick:1,6,11}", instance, "cpe-x", nil, nil, rng)
 		if err != nil {
 			t.Fatalf("instance %d: %v", instance, err)
 		}
@@ -3028,11 +3028,11 @@ func TestPickPlaceholder(t *testing.T) {
 		}
 	}
 
-	if out, err := substituteFleetPlaceholders("ch{cpe:pick: 36 , 149 }", 2, "cpe-x", nil, rng); err != nil || out != "ch149" {
+	if out, err := substituteFleetPlaceholders("ch{cpe:pick: 36 , 149 }", 2, "cpe-x", nil, nil, rng); err != nil || out != "ch149" {
 		t.Errorf("whitespace options: got %q err %v, want ch149", out, err)
 	}
 
-	if _, err := substituteFleetPlaceholders("{cpe:pick:}", 1, "cpe-x", nil, rng); err == nil {
+	if _, err := substituteFleetPlaceholders("{cpe:pick:}", 1, "cpe-x", nil, nil, rng); err == nil {
 		t.Error("empty option list must error")
 	}
 }
@@ -3040,11 +3040,11 @@ func TestPickPlaceholder(t *testing.T) {
 func TestRpickPlaceholder(t *testing.T) {
 	rng := cperng.New(7)
 
-	a1, err := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", 1, "cpe-9", nil, rng)
+	a1, err := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", 1, "cpe-9", nil, nil, rng)
 	if err != nil {
 		t.Fatal(err)
 	}
-	a2, _ := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", 1, "cpe-9", nil, rng)
+	a2, _ := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", 1, "cpe-9", nil, nil, rng)
 	if a1 != a2 {
 		t.Errorf("same device same list must reproduce: %q vs %q", a1, a2)
 	}
@@ -3052,7 +3052,7 @@ func TestRpickPlaceholder(t *testing.T) {
 	// Distribution: over many devices the choice must not stride.
 	counts := map[string]int{}
 	for i := 1; i <= 300; i++ {
-		v, err := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", i, "cpe-"+strconv.Itoa(i), nil, rng)
+		v, err := substituteFleetPlaceholders("{cpe:rpick:1,6,11}", i, "cpe-"+strconv.Itoa(i), nil, nil, rng)
 		if err != nil {
 			t.Fatal(err)
 		}

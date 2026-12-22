@@ -253,8 +253,9 @@ TR-069 device delivers it (TR-157 A.4), whether the device is managed over
 USP or CWMP or neither: a JSON body, the `BBF-Report-Format` header, Basic
 authentication with `HTTP.Username` and `HTTP.Password`, and the query
 parameters `HTTP.RequestURIParameter.{i}.` names (`oui`, `pc` and `sn` by
-convention, each the value of its `Reference`). A failed POST is logged and
-not retried; the next report carries current values. A profile may ship with
+convention, each the value of its `Reference`). A POST the collector does
+not answer with a 2xx is retained the same way as a `Push!` no Controller
+took, up to `NumberOfRetainedFailedReports`. A profile may ship with
 one already configured, for a collector to receive reports without an ACS
 setting it up.
 

@@ -76,6 +76,9 @@ type FleetConfig struct {
 	// Overlapping windows mint duplicate identities at the ACS.
 	Offset int
 
+	// HostNames is the profile's hostNames: block, nil when it has none.
+	HostNames *HostNames
+
 	// SerialPattern is the template applied to each CPE's
 	// SerialNumber leaf. Recognized placeholders:
 	//   {base}, the SerialNumber the profile declares (template default)
@@ -600,6 +603,7 @@ type profile struct {
 	Diagnostics         []rawDiagnostic         `yaml:"diagnostics"`
 	SoftwareModules     *rawSoftwareModules     `yaml:"softwareModules"`
 	BulkData            *rawBulkData            `yaml:"bulkData"`
+	HostNames           *rawHostNames           `yaml:"hostNames"`
 	Faults              *rawFaults              `yaml:"faults"`
 
 	// App is only valid in an app manifest (see LoadAppManifest).
@@ -1611,6 +1615,27 @@ func mergeFiles(tree *Tree, files []*loadedFile) (mergedConfig, error) {
 	}
 	if fleetCfg.SerialPattern == "" {
 		fleetCfg.SerialPattern = "{base}-{i}"
+	}
+
+	// hostNames: one file may declare it, like bulkData, and it rides on
+	// the fleet config because it is what {cpe:hostname:KIND} reads.
+	var hnSource string
+	for _, lf := range files {
+		raw := lf.prof.HostNames
+		if raw == nil {
+			continue
+		}
+		if hnSource != "" {
+			return mergedConfig{}, cpeerr.Wrap("paramtree.LoadProfile", cpeerr.KindInvalidArgument,
+				fmt.Errorf("%s and %s both declare hostNames", hnSource, lf.path))
+		}
+		hn, verr := validateHostNames(raw)
+		if verr != nil {
+			return mergedConfig{}, cpeerr.Wrap("paramtree.LoadProfile", cpeerr.KindInvalidArgument,
+				fmt.Errorf("%s: hostNames: %w", lf.path, verr))
+		}
+		fleetCfg.HostNames = hn
+		hnSource = lf.path
 	}
 
 	// Merge bulkData and mount it. One profile file may declare it, the

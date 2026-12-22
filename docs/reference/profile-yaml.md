@@ -24,6 +24,7 @@ acsCredentialPaths:   # leaves holding the credential the CPE presents to the AC
 deferredParameters:   # writable leaves applied only after the session that sets them
 generators:           # top-level generators list
 fleet:                # fleet count + offset + pools + serial pattern
+hostNames:            # host names by kind of device, for {cpe:hostname:KIND}
 connectionRequest:    # CR listener auth + throttle
 transfer:             # Download / Upload TransferComplete defaults + faults + firmware
 softwareModules:      # TR-157 software module lifecycle (ChangeDUState, InstallDU())
@@ -262,6 +263,31 @@ fleet:
 ```
 
 Pool capacity is checked at load, against the highest index the run will reach, which is `offset + count` rather than `count`. `fleet.count: 1001` against a `/24` rejects with a precise error, and so does `offset: 200` with `count: 100` against the same `/24`: pools are sized for the whole fleet, not for one shard. The check runs again once flags and environment have settled the effective offset, so a CLI override cannot push a shard past the end of a pool unnoticed. See [Multi-CPE Fleets](../guides/multi-cpe.md) for the full placeholder list and [Running a large fleet](../guides/large-fleets.md) for the sharding contract.
+
+## `hostNames`
+
+The host names `{cpe:hostname:KIND}` draws from: for each kind of home device, the names that kind gives itself. Kinds are whatever the profile names; a row asking for one the block does not have fails at startup with the kinds there are. One profile file may declare it.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `lists` | map of string lists | Named lists a pattern picks from with `{NAME}`. A name is a letter, then letters, digits or `_`. |
+| `kinds` | map of pattern lists | Per kind, the patterns it picks from. An entry is a pattern string (weight 1) or `{ pattern, weight }`. |
+
+A pattern is literal text with placeholders: `{NAME}` picks from a list, `{hex:N}` and `{HEX:N}` are N hex digits, `{alnum:N}` and `{ALNUM:N}` are N letters and digits, `{num:A-B}` is a number from A to B. Every placeholder is checked at load.
+
+```yaml
+hostNames:
+  lists:
+    first: [Olivia, Noah, Priya]
+    samsung: [S23, S24, A54]
+  kinds:
+    android:
+      - { pattern: "{first}-s-{samsung}", weight: 3 }
+      - "android-{hex:16}"
+    laptop: ["DESKTOP-{ALNUM:7}", "{first}s-Air"]
+```
+
+`profiles/example-wifi-analytics/hostnames.yaml` is a full set: phones, tablets, watches, laptops, TVs, streaming sticks, consoles, speakers, smart-home kit, doorbells, cameras, printers and extenders.
 
 ## `connectionRequest`
 

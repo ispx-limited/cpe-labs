@@ -57,7 +57,7 @@ Recognized in **any leaf value** when `fleet.count > 1`:
 | `{cpe:ipv6:CIDR}` | Nth host in the IPv6 CIDR | `2001:db8::7` for `{cpe:ipv6:2001:db8::/64}` |
 | `{cpe:ipv6prefix:SUPER,SUBLEN}` | Nth /SUBLEN prefix from SUPER | `2001:db8:cafe:700::/56` for `{cpe:ipv6prefix:2001:db8:cafe::/48,56}` |
 | `{cpe:ago:SECONDS}` | The UTC time that long before the simulator started, RFC 3339, so a client's association time or a channel change stays recent whenever the fleet starts | `2026-12-22T08:00:00Z` for `{cpe:ago:3600}` at 09:00 |
-| `{cpe:hostname:KIND}` | A home device's own host name, the way phones, laptops, TVs and smart-home kit name themselves, stable per device; KIND is `iphone`, `android`, `tablet`, `watch`, `laptop`, `tv`, `stick`, `console`, `speaker`, `smarthome`, `doorbell`, `camera`, `printer` or `extender`, and anything after a dot only tells rows apart | `Leo-s-S23` for `{cpe:hostname:android.1}` |
+| `{cpe:hostname:KIND}` | A host name for a device of KIND, drawn from the profile's [`hostNames`](../reference/profile-yaml.md#hostnames) block, stable per device; anything after a dot only tells rows apart | `Leo-s-S23` for `{cpe:hostname:android.1}` |
 | `{cpe_id}` | Assigned CPE ID | `cpe-7` |
 
 ### Named pools (referenced from many leaves)

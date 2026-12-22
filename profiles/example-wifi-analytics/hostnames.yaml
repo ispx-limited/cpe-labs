@@ -1,0 +1,42 @@
+# Host names as home devices give themselves, for {cpe:hostname:KIND} in
+# hosts.yaml and wifi.yaml: Samsung's "Name-s-Model", Apple's bare
+# "iPhone" or "Names-iPad", Windows' DESKTOP-XXXXXXX, and the vendor
+# prefix and hex of smart-home kit. The first names are invented.
+#
+# Add a kind here and use it in a row; change a mix by its weights.
+
+hostNames:
+  lists:
+    first: [Olivia, Amelia, Isla, Ava, Lily, Grace, Mia, Ella, Sophie, Ruby,
+            Evie, Chloe, Noah, Oliver, George, Leo, Harry, Jack, Charlie, Alfie,
+            Theo, Arthur, Daniel, Ryan, Sam, Priya, Aisha, Tom, Ben, Zara,
+            Hannah, Josh, Megan, Rhys]
+    samsung: [S23, S23-Ultra, S24, S24-Ultra, S22, A54, A35, A15, A25, Z-Flip5, Z-Fold5, S21-FE]
+    android: [POCO-C40, REDMI-12C, Pixel-8, Pixel-7a, Samsung]
+    tv: [LGwebOSTV, TOSHIBA-TV, Android TV, RokuExpress4K]
+
+  kinds:
+    android:
+      - { pattern: "{first}-s-{samsung}", weight: 10 }
+      - { pattern: "Galaxy-{samsung}", weight: 3 }
+      - { pattern: "{android}", weight: 4 }
+      - { pattern: "android-{hex:16}", weight: 3 }
+    iphone:
+      - { pattern: "iPhone", weight: 3 }
+      - { pattern: "{first}s-iPhone", weight: 2 }
+    tablet: ["iPad", "{first}s-iPad", "Galaxy-Tab-A9", "{first}-s-Tab-S9"]
+    watch:
+      - { pattern: "Watch", weight: 2 }
+      - "Galaxy-Watch6"
+    laptop: ["DESKTOP-{ALNUM:7}", "LAPTOP-{ALNUM:8}", "{first}s-Air", "MacBookAir"]
+    tv:
+      - { pattern: "{tv}", weight: 4 }
+      - "{num:40-75}HisenseRokuTV"
+    stick: ["firestick-{hex:12}", "amazon-{hex:12}", "Chromecast"]
+    console: ["XBOX", "XBOXONE", "XBOXONEX", "PS5-{num:100-999}"]
+    speaker: ["Google-Nest-Mini", "amazon-{hex:12}", "Sonos-One", "Echo-Dot-{hex:4}"]
+    smarthome: ["myHivehub", "tado", "wiz_{hex:6}", "ESP_{HEX:6}", "Philips-hue"]
+    doorbell: ["Ring-{hex:6}", "RingDoorbell-{hex:2}"]
+    camera: ["RingFloodlightCam-{hex:2}", "Ring-{hex:6}"]
+    printer: ["EPSON{HEX:6}", "HP{HEX:6}", "BRW{HEX:12}"]
+    extender: ["x5042-{hex:4}"]
