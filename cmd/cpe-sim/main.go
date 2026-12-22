@@ -513,6 +513,7 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 //	{cpe:pick:a,b,c}, deterministic per-instance choice from the list (wraps)
 //	{cpe:rpick:a,b,c}, deterministic per-device random choice (binomial counts)
 //	{cpe:ago:SECONDS}, the UTC time that long before the simulator started (RFC 3339)
+//	{cpe:hostname:KIND}, a home device's own name (iphone, android, tv, ...), stable per device
 //	{cpe_id}, assigned CPE ID (e.g. "cpe-3")
 //	{<named-pool>}, value resolved from fleet.pools[<named-pool>]
 //
@@ -673,6 +674,14 @@ func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecR
 	}
 	kind, arg := spec[:colon], spec[colon+1:]
 	switch kind {
+	case "hostname":
+		// A device's own name, as a phone or a smart plug would give it:
+		// stable per device and per spec, so each row keeps its name.
+		if newSpecRNG == nil {
+			return "", true, fmt.Errorf("hostname %q: no per-device stream available", arg)
+		}
+		name, err := hostName(arg, newSpecRNG(spec))
+		return name, true, err
 	case "ago":
 		// A time that stays recent whenever the fleet starts: when a
 		// client associated, when a radio last changed channel.

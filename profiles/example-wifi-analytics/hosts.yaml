@@ -1,4 +1,5 @@
-# Device.Hosts.*: every client in the home by the name it gives itself,
+# Device.Hosts.*: every client in the home by the name it gives itself
+# ({cpe:hostname:KIND}, different on each gateway of a fleet),
 # the Wi-Fi ones with the MAC their access point lists, the wired ones
 # with the MAC the bridge learned, so a collector joins the three.
 
@@ -34,7 +35,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:01:00:01"
       - path: HostName
-        value: "Galaxy-S23"
+        value: "{cpe:hostname:android.1}"
       - path: IPAddress
         value: "192.168.1.101"
       - path: Layer1Interface
@@ -44,7 +45,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:01:00:02"
       - path: HostName
-        value: "Ring-Doorbell"
+        value: "{cpe:hostname:doorbell}"
       - path: IPAddress
         value: "192.168.1.102"
       - path: Layer1Interface
@@ -54,7 +55,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:01:00:03"
       - path: HostName
-        value: "Lenovo-ThinkPad"
+        value: "{cpe:hostname:laptop.1}"
       - path: IPAddress
         value: "192.168.1.103"
       - path: Layer1Interface
@@ -64,7 +65,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:02:00:01"
       - path: HostName
-        value: "LGwebOSTV"
+        value: "{cpe:hostname:tv}"
       - path: IPAddress
         value: "192.168.1.104"
       - path: Layer1Interface
@@ -74,7 +75,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:02:00:02"
       - path: HostName
-        value: "iPhone-15"
+        value: "{cpe:hostname:iphone}"
       - path: IPAddress
         value: "192.168.1.105"
       - path: Layer1Interface
@@ -84,7 +85,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:02:00:03"
       - path: HostName
-        value: "MacBook-Air"
+        value: "{cpe:hostname:laptop.2}"
       - path: IPAddress
         value: "192.168.1.106"
       - path: Layer1Interface
@@ -94,7 +95,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:02:00:04"
       - path: HostName
-        value: "iPad-Air"
+        value: "{cpe:hostname:tablet}"
       - path: IPAddress
         value: "192.168.1.107"
       - path: Layer1Interface
@@ -104,7 +105,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:02:00:05"
       - path: HostName
-        value: "Pixel-8"
+        value: "{cpe:hostname:android.2}"
       - path: IPAddress
         value: "192.168.1.108"
       - path: Layer1Interface
@@ -114,7 +115,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:03:00:01"
       - path: HostName
-        value: "mesh-extender"
+        value: "{cpe:hostname:extender}"
       - path: IPAddress
         value: "192.168.1.109"
       - path: Layer1Interface
@@ -134,7 +135,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:0e:00:02"
       - path: HostName
-        value: "DESKTOP-7Q2K9P"
+        value: "{cpe:hostname:laptop.3}"
       - path: IPAddress
         value: "192.168.1.111"
       - path: Layer1Interface
@@ -144,7 +145,7 @@ groups:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:0e:00:03"
       - path: HostName
-        value: "PS5-412"
+        value: "{cpe:hostname:console}"
       - path: IPAddress
         value: "192.168.1.112"
       - path: Layer1Interface
