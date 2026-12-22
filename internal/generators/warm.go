@@ -50,10 +50,12 @@ func fromConfigAt(cfg paramtree.GeneratorConfig, at func() time.Time) (Generator
 	switch cfg.Type {
 	case "counter":
 		return NewCounter(CounterConfig{Path: cfg.Path, Min: cfg.Counter.Min, Max: cfg.Counter.Max, Step: cfg.Counter.Step,
-			Jitter: cfg.Counter.Jitter, Ceiling: cfg.Counter.Ceiling, Daily: cfg.Counter.Daily, Now: at})
+			Jitter: cfg.Counter.Jitter, Ceiling: cfg.Counter.Ceiling, Daily: cfg.Counter.Daily, Vary: cfg.Counter.Vary, Now: at})
 	case "drift":
 		return NewDrift(DriftConfig{Path: cfg.Path, Min: cfg.Drift.Min, Max: cfg.Drift.Max, StepMax: cfg.Drift.StepMax,
-			Center: cfg.Drift.Center, Pull: cfg.Drift.Pull, Daily: cfg.Drift.Daily, Now: at})
+			Center: cfg.Drift.Center, Pull: cfg.Drift.Pull, Daily: cfg.Drift.Daily, Vary: cfg.Drift.Vary, Now: at})
+	case "presence":
+		return NewPresence(PresenceConfig{Path: cfg.Path, Pattern: cfg.Presence.Pattern, Share: cfg.Presence.Share, Group: cfg.Presence.Group, Now: at})
 	case "uptime":
 		return NewTimestamp(TimestampConfig{Path: cfg.Path, Kind: TimestampUptime, Now: at})
 	case "wallclock":

@@ -23,6 +23,7 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			Step:    cfg.Counter.Step,
 			Jitter:  cfg.Counter.Jitter,
 			Daily:   cfg.Counter.Daily,
+			Vary:    cfg.Counter.Vary,
 			Ceiling: cfg.Counter.Ceiling,
 		})
 	case "drift":
@@ -37,6 +38,7 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			Center:  cfg.Drift.Center,
 			Pull:    cfg.Drift.Pull,
 			Daily:   cfg.Drift.Daily,
+			Vary:    cfg.Drift.Vary,
 		})
 	case "enum":
 		if cfg.Enum == nil {
@@ -47,6 +49,11 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			Values: cfg.Enum.Values,
 			Mode:   cfg.Enum.Mode,
 		})
+	case "presence":
+		if cfg.Presence == nil {
+			return nil, fmt.Errorf("generator %q: presence block missing", cfg.Path)
+		}
+		return NewPresence(PresenceConfig{Path: cfg.Path, Pattern: cfg.Presence.Pattern, Share: cfg.Presence.Share, Group: cfg.Presence.Group})
 	case "uptime":
 		return NewTimestamp(TimestampConfig{Path: cfg.Path, Kind: TimestampUptime})
 	case "wallclock":

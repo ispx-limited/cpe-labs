@@ -155,6 +155,25 @@ type GeneratorConfig struct {
 
 	// Enum is populated when Type == "enum". Nil otherwise.
 	Enum *EnumParams
+
+	// Presence is populated when Type == "presence". Nil otherwise.
+	Presence *PresenceParams
+}
+
+// PresenceParams configures a presence generator (Type == "presence"):
+// whether a home's device is connected, on a daily pattern. Target leaf
+// must be xsd:boolean, such as an AssociatedDevice's Active.
+type PresenceParams struct {
+	// Pattern is when the device is home and on: always, commute (out on
+	// weekday working hours), school (out on weekday school hours),
+	// evening, daytime (off at night) or visitor (some afternoons).
+	Pattern string
+	// Share is the chance the device is in a given home at all, decided
+	// once per CPE: a fleet's homes then differ in what they have.
+	Share float64
+	// Group makes rows decide Share together: an extender and the devices
+	// behind it are in the same homes.
+	Group string
 }
 
 // CounterParams configures a counter generator (Type == "counter").
@@ -186,6 +205,10 @@ type CounterParams struct {
 	// is scaled between 1-Daily in the small hours and 1+Daily in the
 	// evening, local time. 0 keeps it flat. A home's traffic does this.
 	Daily float64
+
+	// Vary scales the step once per CPE, by up to Vary either way, so a
+	// fleet's homes do not all use the same amount. In [0.0, 1.0].
+	Vary float64
 }
 
 // DriftParams configures a drift generator (Type == "drift"). Each
@@ -213,6 +236,10 @@ type DriftParams struct {
 	// down in the small hours, up in the evening, local time. A channel's
 	// load or a radio's temperature does this.
 	Daily float64
+
+	// Vary moves Center once per CPE, by up to Vary either way, so a
+	// fleet's homes sit at different levels.
+	Vary int64
 }
 
 // EnumParams configures an enum-cycle generator (Type == "enum").
@@ -655,6 +682,12 @@ type rawGenerator struct {
 	Center  *int64   `yaml:"center"`
 	Pull    *float64 `yaml:"pull"`
 	Daily   *float64 `yaml:"daily"`
+	Vary    *float64 `yaml:"vary"`
+
+	// presence knobs.
+	Pattern string   `yaml:"pattern"`
+	Share   *float64 `yaml:"share"`
+	Group   string   `yaml:"group"`
 
 	// enum knobs.
 	Values []string `yaml:"values"`
@@ -757,6 +790,10 @@ type rawInlineGenerator struct {
 	Center   *int64   `yaml:"center"`
 	Pull     *float64 `yaml:"pull"`
 	Daily    *float64 `yaml:"daily"`
+	Vary     *float64 `yaml:"vary"`
+	Pattern  string   `yaml:"pattern"`
+	Share    *float64 `yaml:"share"`
+	Group    string   `yaml:"group"`
 	Values   []string `yaml:"values"`
 	Mode     string   `yaml:"mode"`
 }
@@ -1501,6 +1538,10 @@ func mergeFiles(tree *Tree, files []*loadedFile) (mergedConfig, error) {
 				Center:   ig.Center,
 				Pull:     ig.Pull,
 				Daily:    ig.Daily,
+				Vary:     ig.Vary,
+				Pattern:  ig.Pattern,
+				Share:    ig.Share,
+				Group:    ig.Group,
 				Values:   ig.Values,
 				Mode:     ig.Mode,
 			}
@@ -1753,6 +1794,12 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		if cp.Daily < 0 || cp.Daily > 1 {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter daily must be in [0.0, 1.0], got %g", where, cp.Daily)
 		}
+		if raw.Vary != nil {
+			cp.Vary = *raw.Vary
+		}
+		if cp.Vary < 0 || cp.Vary > 1 {
+			return GeneratorConfig{}, fmt.Errorf("%s: counter vary must be in [0.0, 1.0], got %g", where, cp.Vary)
+		}
 		if raw.Center != nil || raw.Pull != nil {
 			return GeneratorConfig{}, fmt.Errorf("%s: center and pull are drift knobs", where)
 		}
@@ -1784,6 +1831,12 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		}
 		if raw.Daily != nil {
 			dp.Daily = *raw.Daily
+		}
+		if raw.Vary != nil {
+			dp.Vary = int64(*raw.Vary)
+		}
+		if dp.Vary < 0 || dp.Vary > dp.Max-dp.Min {
+			return GeneratorConfig{}, fmt.Errorf("%s: drift vary must be 0 to the band's width", where)
 		}
 		if dp.Center < dp.Min || dp.Center > dp.Max {
 			return GeneratorConfig{}, fmt.Errorf("%s: drift center %d is outside [%d, %d]", where, dp.Center, dp.Min, dp.Max)
@@ -1828,8 +1881,29 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 			return GeneratorConfig{}, fmt.Errorf("%s: wallclock target must be %s, got %s", where, TypeDateTime, leaf.Type)
 		}
 
+	case "presence":
+		if leaf.Type != TypeBoolean {
+			return GeneratorConfig{}, fmt.Errorf("%s: presence target must be %s, got %s", where, TypeBoolean, leaf.Type)
+		}
+		pp := PresenceParams{Pattern: raw.Pattern, Share: 1, Group: raw.Group}
+		if pp.Pattern == "" {
+			pp.Pattern = "always"
+		}
+		switch pp.Pattern {
+		case "always", "commute", "school", "evening", "daytime", "visitor":
+		default:
+			return GeneratorConfig{}, fmt.Errorf("%s: presence pattern %q invalid (want always|commute|school|evening|daytime|visitor)", where, pp.Pattern)
+		}
+		if raw.Share != nil {
+			pp.Share = *raw.Share
+		}
+		if pp.Share < 0 || pp.Share > 1 {
+			return GeneratorConfig{}, fmt.Errorf("%s: presence share must be in [0.0, 1.0], got %g", where, pp.Share)
+		}
+		gen.Presence = &pp
+
 	default:
-		return GeneratorConfig{}, fmt.Errorf("%s: type %q unsupported (want counter|drift|enum|uptime|wallclock)",
+		return GeneratorConfig{}, fmt.Errorf("%s: type %q unsupported (want counter|drift|enum|presence|uptime|wallclock)",
 			where, raw.Type)
 	}
 	return gen, nil

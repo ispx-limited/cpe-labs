@@ -33,7 +33,7 @@ groups:
         type: xsd:unsignedInt
         value: "6200"
         writable: true
-        generator: {type: drift, interval: 60s, min: 3500, max: 60000, stepMax: 500, center: 6500, pull: 0.3, daily: 0.04}
+        generator: {type: drift, interval: 60s, min: 3500, max: 60000, stepMax: 500, center: 6500, pull: 0.3, daily: 0.04, vary: 26000}
       - path: MinimumResponseTimeDetailed
         type: xsd:unsignedInt
         value: "4900"

@@ -55,7 +55,7 @@ groups:
         type: xsd:unsignedInt
         value: "271360"
         writable: true
-        generator: {type: drift, interval: 60s, min: 150000, max: 330000, stepMax: 2500, center: 265000, pull: 0.1}
+        generator: {type: drift, interval: 60s, min: 20000, max: 330000, stepMax: 2500, center: 245000, pull: 0.1, vary: 210000}
 
   - prefix: Device.DeviceInfo.ProcessStatus
     parameters:
@@ -63,7 +63,7 @@ groups:
         type: xsd:unsignedInt
         value: "14"
         writable: true
-        generator: {type: drift, interval: 60s, min: 2, max: 95, stepMax: 4, center: 12, pull: 0.3, daily: 0.15}
+        generator: {type: drift, interval: 60s, min: 2, max: 95, stepMax: 4, center: 12, pull: 0.3, daily: 0.15, vary: 25}
 
 objects:
   - path: Device.DeviceInfo.Processor

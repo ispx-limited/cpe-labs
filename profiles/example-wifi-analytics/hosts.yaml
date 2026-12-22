@@ -1,16 +1,16 @@
-# Device.Hosts.*: every client in the home by the name it gives itself
-# ({cpe:hostname:KIND}, different on each gateway of a fleet),
-# the Wi-Fi ones with the MAC their access point lists, the wired ones
-# with the MAC the bridge learned, so a collector joins the three.
+# Device.Hosts.*: every device a home may have, by the name it gives itself
+# ({cpe:hostname:KIND}, different on each gateway of a fleet), the Wi-Fi ones
+# with the MAC their access point lists and the wired ones with the MAC the
+# bridge learned, so a collector joins the three.
 
 parameters:
   - path: Device.Hosts.HostNumberOfEntries
     type: xsd:unsignedInt
-    value: "12"
+    value: "24"
 
 objects:
   - path: Device.Hosts.Host
-    instances: 12
+    instances: 24
     parameters:
       - path: Active
         type: xsd:boolean
@@ -33,9 +33,9 @@ groups:
   - prefix: Device.Hosts.Host.1
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:01"
+        value: "02:5e:{cpe:hex:2}:01:00:1"
       - path: HostName
-        value: "{cpe:hostname:android.1}"
+        value: "{cpe:hostname:android.11}"
       - path: IPAddress
         value: "192.168.1.101"
       - path: Layer1Interface
@@ -43,9 +43,9 @@ groups:
   - prefix: Device.Hosts.Host.2
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:02"
+        value: "02:5e:{cpe:hex:2}:01:00:2"
       - path: HostName
-        value: "{cpe:hostname:doorbell}"
+        value: "{cpe:hostname:doorbell.12}"
       - path: IPAddress
         value: "192.168.1.102"
       - path: Layer1Interface
@@ -53,9 +53,9 @@ groups:
   - prefix: Device.Hosts.Host.3
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:03"
+        value: "02:5e:{cpe:hex:2}:01:00:3"
       - path: HostName
-        value: "{cpe:hostname:laptop.1}"
+        value: "{cpe:hostname:smarthome.13}"
       - path: IPAddress
         value: "192.168.1.103"
       - path: Layer1Interface
@@ -63,49 +63,49 @@ groups:
   - prefix: Device.Hosts.Host.4
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:01"
+        value: "02:5e:{cpe:hex:2}:01:00:4"
       - path: HostName
-        value: "{cpe:hostname:tv}"
+        value: "{cpe:hostname:smarthome.14}"
       - path: IPAddress
         value: "192.168.1.104"
       - path: Layer1Interface
-        value: "Device.WiFi.SSID.2"
+        value: "Device.WiFi.SSID.1"
   - prefix: Device.Hosts.Host.5
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:02"
+        value: "02:5e:{cpe:hex:2}:01:00:5"
       - path: HostName
-        value: "{cpe:hostname:iphone}"
+        value: "{cpe:hostname:speaker.15}"
       - path: IPAddress
         value: "192.168.1.105"
       - path: Layer1Interface
-        value: "Device.WiFi.SSID.2"
+        value: "Device.WiFi.SSID.1"
   - prefix: Device.Hosts.Host.6
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:03"
+        value: "02:5e:{cpe:hex:2}:01:00:6"
       - path: HostName
-        value: "{cpe:hostname:laptop.2}"
+        value: "{cpe:hostname:printer.16}"
       - path: IPAddress
         value: "192.168.1.106"
       - path: Layer1Interface
-        value: "Device.WiFi.SSID.2"
+        value: "Device.WiFi.SSID.1"
   - prefix: Device.Hosts.Host.7
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:04"
+        value: "02:5e:{cpe:hex:2}:01:00:7"
       - path: HostName
-        value: "{cpe:hostname:tablet}"
+        value: "{cpe:hostname:iphone.17}"
       - path: IPAddress
         value: "192.168.1.107"
       - path: Layer1Interface
-        value: "Device.WiFi.SSID.2"
+        value: "Device.WiFi.SSID.1"
   - prefix: Device.Hosts.Host.8
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:05"
+        value: "02:5e:{cpe:hex:2}:02:00:1"
       - path: HostName
-        value: "{cpe:hostname:android.2}"
+        value: "{cpe:hostname:iphone.21}"
       - path: IPAddress
         value: "192.168.1.108"
       - path: Layer1Interface
@@ -113,40 +113,160 @@ groups:
   - prefix: Device.Hosts.Host.9
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:03:00:01"
+        value: "02:5e:{cpe:hex:2}:02:00:2"
       - path: HostName
-        value: "{cpe:hostname:extender}"
+        value: "{cpe:hostname:android.22}"
       - path: IPAddress
         value: "192.168.1.109"
       - path: Layer1Interface
-        value: "Device.WiFi.SSID.3"
+        value: "Device.WiFi.SSID.2"
   - prefix: Device.Hosts.Host.10
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:3"
+      - path: HostName
+        value: "{cpe:hostname:tablet.23}"
+      - path: IPAddress
+        value: "192.168.1.110"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.11
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:4"
+      - path: HostName
+        value: "{cpe:hostname:laptop.24}"
+      - path: IPAddress
+        value: "192.168.1.111"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.12
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:5"
+      - path: HostName
+        value: "{cpe:hostname:tv.25}"
+      - path: IPAddress
+        value: "192.168.1.112"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.13
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:6"
+      - path: HostName
+        value: "{cpe:hostname:stick.26}"
+      - path: IPAddress
+        value: "192.168.1.113"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.14
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:7"
+      - path: HostName
+        value: "{cpe:hostname:console.27}"
+      - path: IPAddress
+        value: "192.168.1.114"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.15
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:8"
+      - path: HostName
+        value: "{cpe:hostname:laptop.28}"
+      - path: IPAddress
+        value: "192.168.1.115"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.16
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:9"
+      - path: HostName
+        value: "{cpe:hostname:watch.29}"
+      - path: IPAddress
+        value: "192.168.1.116"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.17
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:02:00:10"
+      - path: HostName
+        value: "{cpe:hostname:iphone.210}"
+      - path: IPAddress
+        value: "192.168.1.117"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.2"
+  - prefix: Device.Hosts.Host.18
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:03:00:1"
+      - path: HostName
+        value: "{cpe:hostname:extender.31}"
+      - path: IPAddress
+        value: "192.168.1.118"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.3"
+  - prefix: Device.Hosts.Host.19
     parameters:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:0e:00:01"
       - path: HostName
-        value: "synology-nas"
+        value: "{cpe:rpick:synology-nas,DS920plus,WDMyCloud}"
       - path: IPAddress
-        value: "192.168.1.110"
+        value: "192.168.1.119"
       - path: Layer1Interface
         value: "Device.Ethernet.Interface.2"
-  - prefix: Device.Hosts.Host.11
+  - prefix: Device.Hosts.Host.20
     parameters:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:0e:00:02"
       - path: HostName
-        value: "{cpe:hostname:laptop.3}"
+        value: "{cpe:hostname:laptop.w2}"
       - path: IPAddress
-        value: "192.168.1.111"
+        value: "192.168.1.120"
       - path: Layer1Interface
         value: "Device.Ethernet.Interface.3"
-  - prefix: Device.Hosts.Host.12
+  - prefix: Device.Hosts.Host.21
     parameters:
       - path: PhysAddress
         value: "02:5e:{cpe:hex:2}:0e:00:03"
       - path: HostName
-        value: "{cpe:hostname:console}"
+        value: "{cpe:hostname:console.w3}"
       - path: IPAddress
-        value: "192.168.1.112"
+        value: "192.168.1.121"
       - path: Layer1Interface
         value: "Device.Ethernet.Interface.3"
+  - prefix: Device.Hosts.Host.22
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:01"
+      - path: HostName
+        value: "{cpe:hostname:tv.b1}"
+      - path: IPAddress
+        value: "192.168.1.122"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.3"
+  - prefix: Device.Hosts.Host.23
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:02"
+      - path: HostName
+        value: "{cpe:hostname:tablet.b2}"
+      - path: IPAddress
+        value: "192.168.1.123"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.3"
+  - prefix: Device.Hosts.Host.24
+    parameters:
+      - path: PhysAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:03"
+      - path: HostName
+        value: "{cpe:hostname:console.b3}"
+      - path: IPAddress
+        value: "192.168.1.124"
+      - path: Layer1Interface
+        value: "Device.WiFi.SSID.3"

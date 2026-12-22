@@ -22,6 +22,8 @@ type DriftConfig struct {
 	Center int64
 	Pull   float64
 	Daily  float64
+	// Vary moves Center once, by up to Vary either way.
+	Vary int64
 	// Now is the time source for Daily; nil is time.Now.
 	Now func() time.Time
 }
@@ -49,6 +51,8 @@ func NewDrift(cfg DriftConfig) (Generator, error) {
 
 type driftGen struct {
 	cfg DriftConfig
+	// shifted is whether Vary has moved Center for this CPE yet.
+	shifted bool
 }
 
 func (g *driftGen) Path() string { return g.cfg.Path }
@@ -74,6 +78,10 @@ func (g *driftGen) Tick(tree *paramtree.Tree, rng *rand.Rand) (string, error) {
 		// Uniform in [-StepMax, +StepMax].
 		span := 2*g.cfg.StepMax + 1
 		delta = rng.Int63n(span) - g.cfg.StepMax
+	}
+	if g.cfg.Vary > 0 && rng != nil && !g.shifted {
+		g.cfg.Center = max(g.cfg.Min, min(g.cfg.Max, g.cfg.Center+rng.Int63n(2*g.cfg.Vary+1)-g.cfg.Vary))
+		g.shifted = true
 	}
 	if g.cfg.Pull > 0 {
 		target := float64(g.cfg.Center)
