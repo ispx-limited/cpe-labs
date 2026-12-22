@@ -1,0 +1,60 @@
+From: cpe-labs <cpe-labs@localhost>
+Subject: [PATCH] parental control: delete a row that was never committed
+
+A row is added to the parental control tables in memory and reaches
+syscfg only when its parameters commit. Deleting it always asked syscfg
+to delete it too, which fails for a row syscfg has never seen, so the
+row could not be deleted by anyone: not by dmcli, not by the USP agent
+rolling back an Add whose parameters were refused. Every refused Add of
+a blocked site, service, device or trusted user left an empty row behind
+for good.
+
+A row that was never committed is now only taken out of memory.
+---
+--- a/source/TR-181/middle_layer_src/cosa_x_comcast_com_parentalcontrol_dml.c
++++ b/source/TR-181/middle_layer_src/cosa_x_comcast_com_parentalcontrol_dml.c
+@@ -504,7 +504,7 @@
+     AnscTraceWarning(("%s...\n", __FUNCTION__));
+ 
+     AnscTraceWarning(("%s-%d RDKB_PCONTROL[URL]:%lu\n", __FUNCTION__, __LINE__, pLinkObj->InstanceNumber));
+-    if (CosaDmlBlkURL_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
++    if (!pLinkObj->bNew && CosaDmlBlkURL_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
+         return -1;
+ 
+     AnscSListPopEntryByLink((PSLIST_HEADER)&pParCtrl->BlkUrlList, &pLinkObj->Linkage);
+@@ -1091,7 +1091,7 @@
+     COSA_DML_TRUSTEDUSER             *pTrustedUser    = (COSA_DML_TRUSTEDUSER*)pLinkObj->hContext;
+ 
+     AnscTraceWarning(("%s-%d RDKB_PCONTROL[TUSER]:%lu\n", __FUNCTION__, __LINE__, pLinkObj->InstanceNumber));
+-    if (CosaDmlTrustedUser_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
++    if (!pLinkObj->bNew && CosaDmlTrustedUser_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
+         return -1;
+ 
+     AnscSListPopEntryByLink((PSLIST_HEADER)&pParCtrl->TrustedUserList, &pLinkObj->Linkage);
+@@ -1432,7 +1432,7 @@
+     COSA_DML_MS_SERV             *pMSServ    = (COSA_DML_MS_SERV*)pLinkObj->hContext;
+ 
+     AnscTraceWarning(("%s-%d RDKB_PCONTROL[MSSERV]:%lu\n", __FUNCTION__, __LINE__, pLinkObj->InstanceNumber));
+-    if (CosaDmlMSServ_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
++    if (!pLinkObj->bNew && CosaDmlMSServ_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
+         return -1;
+ 
+     AnscSListPopEntryByLink((PSLIST_HEADER)&pParCtrl->MSServList, &pLinkObj->Linkage);
+@@ -1895,7 +1895,7 @@
+     COSA_DML_MS_TRUSTEDUSER             *pMSTrustedUser    = (COSA_DML_MS_TRUSTEDUSER*)pLinkObj->hContext;
+ 
+     AnscTraceWarning(("%s-%d RDKB_PCONTROL[MSTUSER]:%lu\n", __FUNCTION__, __LINE__, pLinkObj->InstanceNumber));
+-    if (CosaDmlMSTrustedUser_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
++    if (!pLinkObj->bNew && CosaDmlMSTrustedUser_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
+         return -1;
+ 
+     AnscSListPopEntryByLink((PSLIST_HEADER)&pParCtrl->MSTrustedUserList, &pLinkObj->Linkage);
+@@ -2239,7 +2239,7 @@
+     COSA_DML_MD_DEV             *pMDDev    = (COSA_DML_MD_DEV*)pLinkObj->hContext;
+ 
+     AnscTraceWarning(("%s-%d RDKB_PCONTROL[MDDEV]:%lu\n", __FUNCTION__, __LINE__, pLinkObj->InstanceNumber));
+-    if (CosaDmlMDDev_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
++    if (!pLinkObj->bNew && CosaDmlMDDev_DelEntry(pLinkObj->InstanceNumber) != ANSC_STATUS_SUCCESS)
+         return -1;
+ 
+     AnscSListPopEntryByLink((PSLIST_HEADER)&pParCtrl->MDDevList, &pLinkObj->Linkage);
