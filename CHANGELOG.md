@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.20.0](https://github.com/ispx-limited/cpe-labs/compare/v0.19.0...v0.20.0) (2026-12-22)
+
+
+### Added
+
+* **prplos:** apps can use PacketInterception, and the harness boots and installs on a loaded host ([#126](https://github.com/ispx-limited/cpe-labs/issues/126)) ([69d8682](https://github.com/ispx-limited/cpe-labs/commit/69d86823319faf8c3e020cd38ecf12cf081935bd))
+
+
+### Fixed
+
+* **rdkb:** dsm answers Update() and takes an environment's path, and a refused parental control row is rolled back ([#127](https://github.com/ispx-limited/cpe-labs/issues/127)) ([456d8dc](https://github.com/ispx-limited/cpe-labs/commit/456d8dc17275deedb9f1698b591dd1b3a6795de9))
+
 ## [0.19.0](https://github.com/ispx-limited/cpe-labs/compare/v0.18.0...v0.19.0) (2026-12-22)
 
 
