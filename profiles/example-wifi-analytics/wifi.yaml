@@ -174,7 +174,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "6/20"
       - path: MACAddress
-        value: "{cpe:mac:3}"
+        value: "02:5e:{cpe:hex:2}:01:00:0{i}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
@@ -312,7 +312,7 @@ objects:
         generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
       - path: X_00005E_ConnectedSeconds
         type: xsd:unsignedInt
-        value: "3600"
+        value: "{i}7340"
         writable: true
         generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
 
@@ -325,7 +325,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "100/80"
       - path: MACAddress
-        value: "{cpe:mac:3}"
+        value: "02:5e:{cpe:hex:2}:02:00:0{i}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
@@ -463,7 +463,7 @@ objects:
         generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
       - path: X_00005E_ConnectedSeconds
         type: xsd:unsignedInt
-        value: "3600"
+        value: "{i}7340"
         writable: true
         generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
 
@@ -476,7 +476,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "100/80"
       - path: MACAddress
-        value: "{cpe:mac:3}"
+        value: "02:5e:{cpe:hex:2}:03:00:0{i}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
@@ -614,7 +614,7 @@ objects:
         generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
       - path: X_00005E_ConnectedSeconds
         type: xsd:unsignedInt
-        value: "3600"
+        value: "{i}7340"
         writable: true
         generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
 
@@ -686,11 +686,13 @@ objects:
       - path: ScanStatus
         value: "Success"
 
+  # The bridge's forwarding table: the wired clients, by the LAN port
+  # each is behind (a port's number is Ethernet.Interface.{i}.X_00005E_BridgePort).
   - path: Device.X_00005E_Bridge.Host
-    instances: 10
+    instances: 3
     parameters:
       - path: MACAddress
-        value: "{cpe:mac:3}"
+        value: "02:5e:{cpe:hex:2}:0e:00:0{i}"
       - path: Bridge
         value: "br-lan"
       - path: Local
@@ -1132,47 +1134,12 @@ groups:
     parameters:
       - path: Port
         type: xsd:unsignedInt
-        value: "2"
+        value: "3"
   - prefix: Device.X_00005E_Bridge.Host.3
     parameters:
       - path: Port
         type: xsd:unsignedInt
-        value: "2"
-  - prefix: Device.X_00005E_Bridge.Host.4
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
         value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.5
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.6
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.7
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.8
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.9
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "3"
-  - prefix: Device.X_00005E_Bridge.Host.10
-    parameters:
-      - path: Port
-        type: xsd:unsignedInt
-        value: "4"
   - prefix: Device.WiFi.DataElements.Network.Device.1
     parameters:
       - path: ID

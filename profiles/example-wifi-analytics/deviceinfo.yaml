@@ -40,10 +40,11 @@ groups:
       - path: DeviceLog
         value: ""
 
-  - prefix: Device.DeviceInfo.Processor.1
+  - prefix: Device.DeviceInfo
     parameters:
-      - path: Architecture
-        value: "arm"
+      - path: ProcessorNumberOfEntries
+        type: xsd:unsignedInt
+        value: "4"
 
   - prefix: Device.DeviceInfo.MemoryStatus
     parameters:
@@ -63,3 +64,10 @@ groups:
         value: "14"
         writable: true
         generator: {type: drift, interval: 60s, min: 2, max: 95, stepMax: 4, center: 12, pull: 0.3, daily: 0.15}
+
+objects:
+  - path: Device.DeviceInfo.Processor
+    instances: 4
+    parameters:
+      - path: Architecture
+        value: "arm"

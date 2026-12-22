@@ -192,6 +192,78 @@ groups:
         type: xsd:unsignedInt
         value: "0"
 
+  # The NAS behind this port.
+  - prefix: Device.Ethernet.Interface.2.Stats
+    parameters:
+      - path: BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 9000000, jitter: 0.9, daily: 0.7}
+      - path: BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 60000000, jitter: 0.9, daily: 0.7}
+      - path: PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 7500, jitter: 0.9, daily: 0.7}
+      - path: PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 50000, jitter: 0.9, daily: 0.7}
+      - path: ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+      - path: DiscardPacketsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: DiscardPacketsReceived
+        type: xsd:unsignedInt
+        value: "0"
+
+  # The desktop and console behind this port.
+  - prefix: Device.Ethernet.Interface.3.Stats
+    parameters:
+      - path: BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 3000000, jitter: 0.9, daily: 0.7}
+      - path: BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 24000000, jitter: 0.9, daily: 0.7}
+      - path: PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 2500, jitter: 0.9, daily: 0.7}
+      - path: PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 20000, jitter: 0.9, daily: 0.7}
+      - path: ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+      - path: DiscardPacketsSent
+        type: xsd:unsignedInt
+        value: "0"
+      - path: DiscardPacketsReceived
+        type: xsd:unsignedInt
+        value: "0"
+
   - prefix: Device.IP.Interface.1
     parameters:
       - path: Enable
