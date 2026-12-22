@@ -1,6 +1,6 @@
 --- a/files/etc/swmodd/run.sh
 +++ b/files/etc/swmodd/run.sh
-@@ -133,7 +133,11 @@
+@@ -133,11 +133,18 @@
  	cd "${BUNDLE}/${NAME}"
  	if cat config.json |jsonfilter -e '@.linux.namespaces[@.type="network"].path' |grep -q ${NAME}; then
  		# If netns already configured and no additional permission bit assigned, exit from here
@@ -13,7 +13,14 @@
  			exit 0;
  		fi
  	fi
-@@ -196,10 +200,37 @@
+ 
++	# The image's own config, kept from the first pass for the sysctls
++	# below. Added by the cpe-labs harness.
++	[ -f config_image.json ] || cp config.json config_image.json
+ 	mv config.json config_orig.json
+ 	json_init
+ 	json_load_file "config_orig.json"
+@@ -196,10 +203,46 @@
  		json_select ..
  	fi
  
@@ -39,19 +46,28 @@
  	json_select linux
 +	# An unprivileged ICMP socket, for apps that time round trips by ping
 +	# (the cpecontainers ping-socket feature). The sysctl is per network
-+	# namespace, so it reaches only this app. Added by the cpe-labs harness.
-+	if ! jsonfilter -i config_orig.json -e "@.linux.sysctl" | grep -q .; then
-+		json_add_object sysctl
-+		json_add_string "net.ipv4.ping_group_range" "0 2147483647"
-+		json_close_object
-+	fi
++	# namespace, so it reaches only this app. json_load turns the dots of
++	# a key into underscores, which crun refuses, so on every pass the
++	# sysctls are written again from the image's config, with the ping
++	# range added unless the image sets one. Added by the cpe-labs harness.
++	K=""
++	eval "$(jsonfilter -q -i config_image.json -e 'K=@.linux.sysctl')"
++	json_add_object sysctl
++	for k in ${K}; do
++		json_add_string "${k}" "$(jsonfilter -i config_image.json -e "@.linux.sysctl['${k}']")"
++	done
++	case " ${K} " in
++	*" net.ipv4.ping_group_range "*) ;;
++	*) json_add_string "net.ipv4.ping_group_range" "0 2147483647" ;;
++	esac
++	json_close_object
  	network_ns_updated=0
  	json_for_each_item update_network_ns namespaces
 +	json_select ..
  	json_dump >config.json
  
  	nginx_hack
-@@ -234,6 +265,12 @@
+@@ -234,6 +277,12 @@
  		INSPECT_OPT="--creds ${LOGIN}"
  	fi
  
@@ -64,7 +80,7 @@
  	if ! skopeo --command-timeout ${TIMEOUT:-10}m copy ${OPTS} ${REGURL} oci:${NAME}_tmp:latest >/dev/null 2>&1; then
  		log "Failed to download image: $?"
  		cd -
-@@ -284,7 +321,8 @@
+@@ -284,7 +333,8 @@
  PERM=""
  ENVLIST=""
  

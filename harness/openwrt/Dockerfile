@@ -64,6 +64,14 @@ RUN printf '%s\n' \
 # so every device on the LAN sent the gateway's traffic to a MAC nothing
 # answered on. The patch reads the bridge's MAC when each probe is sent.
 COPY --chown=build hostmngr-arp-source-mac.patch /home/build/sdk/feeds/iopsys/hostmngr/patches/100-arp-source-mac.patch
+# Its Hosts.AccessControl.{i}.ScheduleRef looked schedules up where bbfdm
+# no longer keeps them, so every set was dropped. The patch reads bbfdm's
+# Schedules map.
+COPY --chown=build hostmngr-schedule-ref.patch /home/build/sdk/feeds/iopsys/hostmngr/patches/101-schedule-ref.patch
+# Its firewall script dropped the schedules of every row after the first
+# that had one, so those devices were never blocked.
+COPY --chown=build hostmngr-acl-schedules.patch /home/build/
+RUN patch -d feeds/iopsys/hostmngr -p1 < /home/build/hostmngr-acl-schedules.patch
 RUN for p in curl bbfdm obuspa icwmp crun skopeo umoci util-linux \
              firewallmngr dhcpmngr dnsmngr hostmngr netmngr; do \
         make -j"$(nproc)" "package/$p/compile" >/tmp/build-$p.log 2>&1 || { tail -50 /tmp/build-$p.log; exit 1; }; \

@@ -1,0 +1,48 @@
+Every access control row gets its schedules
+
+handle_schedule loaded the schedules config with config_load while
+handle_access_control was walking the hosts config, and config_load
+clears the list options of the config loaded before it. Every row after
+the first with a schedule lost its access_control_schedule list, got no
+rules, and its device was allowed at all hours. The schedule is read
+with uci instead.
+
+--- a/files/scripts/hosts_acl.sh
++++ b/files/scripts/hosts_acl.sh
+@@ -71,25 +71,29 @@
+ 	day=""
+ 	next_days=""
+ 
+-	config_load schedules
+-
++	# Read with uci, not config_load: loading the schedules config here
++	# cleared the list options of the hosts config being walked, so every
++	# access control row after the first with a schedule lost its
++	# schedules and was allowed at all hours.
+ 	local is_enabled
+-	config_get is_enabled "$schd_section" "enable" 0
+-	if [ "$is_enabled" == "0" ]; then
++	is_enabled="$(uci -q get schedules."$schd_section".enable)"
++	if [ "${is_enabled:-0}" == "0" ]; then
+ 		return
+ 	fi
+ 
+ 	local all_days="Monday Tuesday Wednesday Thursday Friday Saturday Sunday"
+ 	local day_config
+-	config_get day_config "$schd_section" "day" "$all_days"
++	day_config="$(uci -q get schedules."$schd_section".day)"
++	[ -n "$day_config" ] || day_config="$all_days"
+ 
+ 	IFS=" "
+ 	for d in $day_config; do
+ 		handle_day_list "$d"
+ 	done
+ 
+-	config_get start_time "$schd_section" "start_time" "00:00"
+-	config_get duration "$schd_section" "duration"
++	start_time="$(uci -q get schedules."$schd_section".start_time)"
++	[ -n "$start_time" ] || start_time="00:00"
++	duration="$(uci -q get schedules."$schd_section".duration)"
+ 
+ 	local start_ss stop_ss
+ 	start_ss=$(time_to_seconds "$start_time")

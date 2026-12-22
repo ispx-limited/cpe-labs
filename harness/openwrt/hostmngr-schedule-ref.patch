@@ -1,0 +1,68 @@
+An access control row keeps the schedules it names
+
+bbfdm keeps the references of Device.Schedules.Schedule. in its own
+Schedules map: each Alias as __linker__ and the uci section as
+__section_name__. hostmngr looked them up in dmmap_schedules, which
+sysmngr no longer writes, so a set of Hosts.AccessControl.{i}.ScheduleRef
+succeeded, stored nothing and read back empty, and a device whose row
+allowed it only during its schedules was allowed at all hours.
+
+Reading ScheduleRef back, each schedule's path also came with all the
+ones before it, as bbfdm_get_references appends to its buffer.
+
+diff --git a/src/bbf_plugin/hosts.c b/src/bbf_plugin/hosts.c
+index edb4625..56fe647 100644
+--- a/src/bbf_plugin/hosts.c
++++ b/src/bbf_plugin/hosts.c
+@@ -485,14 +485,24 @@ static int get_HostsAccessControl_ScheduleRef(char *refparam, struct dmctx *ctx,
+ 		char s_ref[1024] = {0};
+ 
+ 		uci_foreach_element(val, e) {
++			char section[256] = {0};
++
+ 			if (!e->name) {
+ 				continue;
+ 			}
+-			uci_path_foreach_option_eq(bbfdm, "dmmap_schedules", "schedule", "section_name", e->name, s) {
+-				dmuci_get_value_by_section_string(s, "schedule_alias", &schedule_alias);
++			/* bbfdm keeps the schedules' references in its own Schedules
++			 * map: the Alias as __linker__, the uci section as
++			 * __section_name__. */
++			schedule_alias = NULL;
++			snprintf(section, sizeof(section), "schedules.%s", e->name);
++			uci_path_foreach_option_eq(bbfdm, "Schedules", "Schedule", "__section_name__", section, s) {
++				dmuci_get_value_by_section_string(s, "__linker__", &schedule_alias);
+ 			}
+ 
+ 			if (schedule_alias != NULL) {
++				/* bbfdm_get_references appends to lbuf, so each schedule's
++				 * path came back with every one before it. */
++				lbuf[0] = '\0';
+ 				bbfdm_get_references(ctx, MATCH_ALL, "Device.Schedules.Schedule.", "Alias", schedule_alias, lbuf, sizeof(lbuf));
+ 				strncat(s_ref, lbuf, sizeof(s_ref) - strlen(s_ref) - 1);
+ 				strncat(s_ref, ",", sizeof(s_ref) - strlen(s_ref) - 1);
+@@ -554,17 +564,16 @@ static int set_HostsAccessControl_ScheduleRef(char *refparam, struct dmctx *ctx,
+ 				if (DM_STRLEN(reference.path) == 0 || DM_STRLEN(reference.value) == 0)
+ 					continue;
+ 
+-				// the following logic is necessary since we want to
+-				// avoid refering to schedule_alias which only exists
+-				// in dmmap_schedules from hosts uci file. So, we are
+-				// extracting the section name to populate the uci
++				// The hosts config names each schedule by its section
++				// in the schedules config, which bbfdm's Schedules map
++				// gives for the referenced Alias.
+ 				struct uci_section *s = NULL;
+ 				char *section_name = NULL;
+-				uci_path_foreach_option_eq(bbfdm, "dmmap_schedules", "schedule", "schedule_alias", reference.value, s) {
+-					dmuci_get_value_by_section_string(s, "section_name", &section_name);
+-					if (section_name == NULL)
++				uci_path_foreach_option_eq(bbfdm, "Schedules", "Schedule", "__linker__", reference.value, s) {
++					dmuci_get_value_by_section_string(s, "__section_name__", &section_name);
++					if (DM_STRLEN(section_name) == 0 || strncmp(section_name, "schedules.", 10) != 0)
+ 						continue;
+-					dmuci_add_list_value_by_section(((struct dm_data *)data)->config_section, "access_control_schedule", section_name);
++					dmuci_add_list_value_by_section(((struct dm_data *)data)->config_section, "access_control_schedule", section_name + 10);
+ 				}
+ 			}
+ 

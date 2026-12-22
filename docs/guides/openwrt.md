@@ -124,6 +124,10 @@ breaks the harness rather than describing a gateway:
   writes it with each install. It also applies an install's
   `EnvVariable`: at the pinned commit the runner returns before adding
   them on a first install, so the app starts without its settings.
+  Adding them reads the container's configuration back, and jshn turns
+  the dots of its sysctl names into underscores, which crun refuses, so
+  the runner writes the sysctls again from the image's own
+  configuration each time.
 - **Stopping a container**, by a second patch to the runner and to
   swmodd's `crun` init script. procd stopped a container by signalling
   the runner's shell, which passed nothing on, and the init script then
@@ -165,6 +169,19 @@ breaks the harness rather than describing a gateway:
   the gateway's address lived at a MAC nothing answered on. Their
   traffic to the gateway was lost until the entry aged out. The patch
   reads the bridge's MAC as each probe is sent.
+- **hostmngr's `ScheduleRef`**, by a source patch: it looked
+  `Device.Schedules.Schedule.` rows up in a `dmmap_schedules` file
+  that this bbfdm no longer writes, so a set of
+  `Device.Hosts.AccessControl.{i}.ScheduleRef` succeeded, stored
+  nothing and read back empty, and a device allowed only during its
+  schedules was allowed at all hours. The patch reads bbfdm's own
+  `Schedules` map, and reads `ScheduleRef` back with each schedule
+  once: each path came with all the ones before it.
+- **hostmngr's firewall script**, by a patch to the feed: it read each
+  schedule with `config_load`, which clears the list options of the
+  hosts configuration it was walking, so every access control row after
+  the first with a schedule got no rules and its device was never
+  blocked. The patch reads schedules with `uci get`.
 - **The Broker's sockets.** The iopsys configuration has no
   setting for a Unix domain socket, so the harness writes
   `Device.UnixDomainSockets.UnixDomainSocket.1` to obuspa's database at
