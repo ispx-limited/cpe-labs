@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.2](https://github.com/ispx-limited/cpe-labs/compare/v0.20.1...v0.20.2) (2026-12-22)
+
+
+### Fixed
+
+* **rdkb:** apps can block devices through parental control, and get time to stop ([#132](https://github.com/ispx-limited/cpe-labs/issues/132)) ([2b3bf39](https://github.com/ispx-limited/cpe-labs/commit/2b3bf39700222572a36310d0c497c7b2c36f096d))
+
 ## [0.20.1](https://github.com/ispx-limited/cpe-labs/compare/v0.20.0...v0.20.1) (2026-12-22)
 
 
