@@ -10,6 +10,8 @@ LOG=/var/log/openwrt
 mkdir -p "$STATE" "$RUN" "$LOG"
 export OPENWRT_CONSOLE="$RUN/console.sock"
 
+HOME_UID=1000
+
 log() { echo "openwrt-harness: $*"; }
 dev() { owrtctl run "$1" "${2:-60}"; }
 
@@ -46,12 +48,35 @@ fi
 # hub: on user networking QEMU's own DHCP server answered on the LAN, and
 # apps bridged onto br-lan took its lease (a gateway with no DNS) instead
 # of the gateway's.
+#
+# With HOME_DEVICE=1 the LAN is a real Ethernet segment instead, a tap in
+# this container, with one device on it that takes a lease from the
+# gateway the way a phone does. Anything run with `home` is that device:
+# its traffic leaves by the tap, through the gateway's LAN port, and is
+# routed, filtered and translated by the firmware. Only NET_ADMIN and
+# /dev/net/tun are needed, given to this container.
+LAN_NETDEV=(-netdev hubport,id=lan,hubid=0)
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    if [ ! -c /dev/net/tun ] || ! ip tuntap add dev lantap mode tap 2>/dev/null; then
+        log "HOME_DEVICE=1 needs --cap-add NET_ADMIN --device /dev/net/tun"
+        exit 1
+    fi
+    HOME_MAC="${HOME_MAC:-02:00:00:00:00:10}"
+    ip link set lantap address "$HOME_MAC"
+    ip link set lantap up
+    # The device is a user of this container, not a namespace: whatever
+    # that user sends is routed by table 100, out of the tap. Root and
+    # QEMU keep the container's own routes.
+    ip rule add uidrange "$HOME_UID-$HOME_UID" lookup 100 priority 100
+    ip rule add uidrange "$HOME_UID-$HOME_UID" unreachable priority 101
+    LAN_NETDEV=(-netdev tap,id=lan,ifname=lantap,script=no,downscript=no)
+fi
 qemu-system-x86_64 "${ACCEL[@]}" -M q35 -smp "${CPUS:-2}" -m "${MEMORY:-2048}" \
     -display none -monitor none -nodefaults \
     -chardev "socket,id=con,path=$OPENWRT_CONSOLE,server=on,wait=off,logfile=$LOG/console.log" \
     -serial chardev:con \
     -drive "file=$DISK,id=d0,if=none,format=raw" -device ide-hd,drive=d0,bus=ide.0 \
-    -netdev hubport,id=lan,hubid=0 -device "e1000,netdev=lan,mac=$LAN_MAC" \
+    "${LAN_NETDEV[@]}" -device "e1000,netdev=lan,mac=$LAN_MAC" \
     -netdev user,id=wan,net=10.0.1.0/24,dhcpstart=10.0.1.10 -device "e1000,netdev=wan,mac=$WAN_MAC" &
 QEMU=$!
 trap 'kill $QEMU 2>/dev/null; wait $QEMU' TERM INT
@@ -137,17 +162,23 @@ EOF
     dev "uci batch < /tmp/obuspa.uci && uci commit obuspa && rm /tmp/obuspa.uci && /etc/init.d/obuspa restart" 60 >/dev/null
     until dev "obuspa -c get Device.LocalAgent.EndpointID" 20 2>/dev/null | grep -q "=> $EID"; do sleep 3; done
 
-    # The USP Broker's Controller socket, where an app registers its
-    # data model as a USP Service: the path TR-369 recommends. The
-    # iopsys UCI has no section for it, and setting it on the running
-    # agent trips an assertion in obuspa, so it goes into the database
-    # while the agent is stopped.
-    if ! dev "obuspa -c get Device.UnixDomainSockets.UnixDomainSocket.1.Path" 20 2>/dev/null | grep -q broker_controller_path; then
+    # The USP Broker's two sockets, at the paths TR-369 recommends: the
+    # Controller socket, where an app registers its data model as a USP
+    # Service, and the agent socket, where an app reads and changes the
+    # gateway's own data model as a client. The iopsys UCI has no section
+    # for either, and setting them on the running agent trips an
+    # assertion in obuspa, so they go into the database while the agent
+    # is stopped.
+    if ! dev "obuspa -c get Device.UnixDomainSockets.UnixDomainSocket.2.Path" 20 2>/dev/null | grep -q broker_agent_path; then
         dev "/etc/init.d/obuspa stop" 60 >/dev/null
         dev "obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.1.Alias cpe-1 && obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.1.Mode Listen && obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.1.Path /var/run/usp/broker_controller_path" 30 >/dev/null
+        dev "obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.2.Alias cpe-2 && obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.2.Mode Listen && obuspa -c dbset Device.UnixDomainSockets.UnixDomainSocket.2.Path /var/run/usp/broker_agent_path" 30 >/dev/null
+        # Without an agent transport on it, obuspa treats every socket as
+        # the Controller path and refuses a client's Get there.
+        dev "obuspa -c dbset Device.LocalAgent.MTP.2.Alias cpe-2 && obuspa -c dbset Device.LocalAgent.MTP.2.Protocol UDS && obuspa -c dbset Device.LocalAgent.MTP.2.UDS.UnixDomainSocketRef Device.UnixDomainSockets.UnixDomainSocket.2 && obuspa -c dbset Device.LocalAgent.MTP.2.Enable true" 30 >/dev/null
         dev "mkdir -p /var/run/usp && /etc/init.d/obuspa start" 60 >/dev/null
     fi
-    until dev "[ -S /var/run/usp/broker_controller_path ]" 10 >/dev/null 2>&1; do sleep 3; done
+    until dev "[ -S /var/run/usp/broker_controller_path ] && [ -S /var/run/usp/broker_agent_path ]" 10 >/dev/null 2>&1; do sleep 3; done
     log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
 
     for _ in $(seq 1 60); do
@@ -158,6 +189,26 @@ EOF
         fi
         sleep 5
     done
+fi
+
+if [ "${HOME_DEVICE:-}" = "1" ]; then
+    # Renewed for as long as the container runs, as a real device would.
+    # The default is an Android phone: Android names itself and sends
+    # android-dhcp-<version> as its vendor class. -V is always given:
+    # without it udhcpc sends its own "udhcp x.y", and an empty value is
+    # how udhcpc is told to send none.
+    udhcpc -i lantap -x "hostname:${HOME_NAME:-Pixel-8}" -V "${HOME_VENDOR_CLASS-android-dhcp-14}" -s /usr/local/lib/openwrt/home-lease -b -t 30 -T 3 -A 5 -p "$RUN/udhcpc.pid" >/dev/null 2>&1
+    addr=""
+    for _ in $(seq 1 60); do
+        addr=$(ip -4 -o addr show dev lantap | awk '{print $4}')
+        [ -n "$addr" ] && break
+        sleep 2
+    done
+    if [ -n "$addr" ]; then
+        log "home device $HOME_MAC has $addr from the gateway"
+    else
+        log "home device $HOME_MAC got no lease from the gateway"
+    fi
 fi
 
 log "ready"

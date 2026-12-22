@@ -14,14 +14,16 @@ second gateway the same app image runs on.
 | TR-069 client | `icwmp` | CWMP over the same data model |
 | Software modules | `swmodd` | `Device.SoftwareModules.`: pulls OCI images with skopeo, unpacks them with umoci |
 | Execution environment | `crun` | Runs each app as an OCI container; the ExecEnv is named `oci` |
+| Network data model | `netmngr`, `firewallmngr`, `dhcpmngr`, `dnsmngr`, `hostmngr` | `Device.IP.`, `Device.Firewall.`, `Device.DHCPv4.`, `Device.DNS.` and `Device.Hosts.` over OpenWrt's own configuration |
 
 swmodd's container runner also needs three OpenWrt packages a minimal
 image leaves out: `rpcd`, through which swmodd tells the runner about an
 install; `ip-full`, for each container's network namespace; and
 `script-utils`, for the pty the runner starts a container on. Each
 container gets a veth on `br-lan` and a DHCP lease from the gateway.
-The LAN port is an empty virtual hub, so nothing but the gateway hands
-out addresses there, and a container's gateway is also its DNS forwarder.
+The LAN port is an empty virtual hub unless `HOME_DEVICE=1` puts a
+device on it, so nothing but the gateway hands out addresses there, and
+a container's gateway is also its DNS forwarder.
 
 Every input is pinned in the Dockerfile: the OpenWrt release and the
 SHA-256 of its SDK and Image Builder, and the iopsys feed commit.
@@ -64,6 +66,10 @@ filesystem is 1 GiB, with about 900 MiB free for apps.
 | `USP_MQTT_USERNAME` / `USP_MQTT_PASSWORD` | Broker credentials | the endpoint id / empty |
 | `REGISTRY_INSECURE` | `1` stops the device verifying registry TLS certificates, for a lab registry with a self-signed one | unset |
 | `CPUS` / `MEMORY` | vCPUs and MiB of RAM | 2 / 2048 |
+| `HOME_DEVICE` | `1` puts a device on the gateway's LAN, as on the [prplOS harness](prplos.md#a-device-in-the-home). Needs `--cap-add NET_ADMIN --device /dev/net/tun` | unset |
+| `HOME_MAC` | The home device's MAC address | `02:00:00:00:00:10` |
+| `HOME_NAME` | The host name it sends in DHCP | `Pixel-8` |
+| `HOME_VENDOR_CLASS` | The vendor class it sends in DHCP; empty sends none | `android-dhcp-14` |
 
 A broker or ACS host without a dot, such as a Docker service name, is
 resolved by the harness and given to the device as an address, because
@@ -118,6 +124,14 @@ breaks the harness rather than describing a gateway:
   writes it with each install. It also applies an install's
   `EnvVariable`: at the pinned commit the runner returns before adding
   them on a first install, so the app starts without its settings.
+- **Stopping a container**, by a second patch to the runner and to
+  swmodd's `crun` init script. procd stopped a container by signalling
+  the runner's shell, which passed nothing on, and the init script then
+  killed the container at once, on an uninstall too, so an app never
+  had a chance to undo what it had set on the gateway. The runner now
+  passes the stop to the container and waits for it, the init script
+  allows 30 seconds before a kill, and the container's DHCP client is
+  stopped with it: every start had left one running, holding a lease.
 - **swmodd's uninstall**, by a source patch: at the pinned commit it
   reads the deployment unit's UUID and status after freeing the
   configuration context that holds them, so its "Installed" check reads
@@ -140,10 +154,26 @@ breaks the harness rather than describing a gateway:
 - **DNS rebinding protection off.** dnsmasq drops answers in private
   ranges, which is every container network, and it can except domains
   but not networks.
-- **The Broker's Controller socket.** The iopsys configuration has no
+- **The network data model.** The iopsys managers for IP, firewall,
+  DHCP, DNS and hosts, with what they run on: OpenWrt's iptables
+  firewall (fw3) in place of firewall4, which `firewallmngr` does not
+  drive, and the full `odhcpd`, which `dhcpmngr` needs. Port triggering
+  is left out, as it needs a kernel module OpenWrt does not ship.
+- **hostmngr's ARP probes**, by a source patch: it took the sender MAC
+  from a copy of `br-lan`'s MAC made at start, before netifd had set
+  the bridge's own, and every probe told the devices on the LAN that
+  the gateway's address lived at a MAC nothing answered on. Their
+  traffic to the gateway was lost until the entry aged out. The patch
+  reads the bridge's MAC as each probe is sent.
+- **The Broker's sockets.** The iopsys configuration has no
   setting for a Unix domain socket, so the harness writes
   `Device.UnixDomainSockets.UnixDomainSocket.1` to obuspa's database at
-  `/var/run/usp/broker_controller_path`, the path TR-369 recommends.
+  `/var/run/usp/broker_controller_path`, the path TR-369 recommends,
+  and the agent socket, `broker_agent_path`, as
+  `UnixDomainSocket.2` with `Device.LocalAgent.MTP.2` on it, so an app
+  can read and write the gateway's data model as a client. Without the
+  MTP, obuspa treats a socket as one for Controllers and refuses an
+  app's Get.
 
 ## Limitations
 

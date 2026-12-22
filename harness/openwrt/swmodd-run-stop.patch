@@ -1,0 +1,104 @@
+--- a/files/etc/init.d/crun
++++ b/files/etc/init.d/crun
+@@ -127,9 +127,7 @@
+ 
+ 	if [ "${du_status}" = "Uninstalling" ]; then
+ 		ubus call service delete "{\"name\":\"crun\",\"instance\":\"${name}\"}"
+-		if is_container_running "${name}"; then
+-			crun kill --all "${name}" 9
+-		fi
++		stop_container "${name}"
+ 		${RUNNER} -c -n "${name}"
+ 		if [ -d "${BUNDLE:?}/${name:?}" ]; then
+ 			rm -rf "${BUNDLE:?}/${name:?}"
+@@ -217,6 +215,11 @@
+         procd_set_param stderr 1
+         procd_set_param command "${RUNNER}"
+         procd_append_param command -b "${BUNDLE}" -n "${name}" -i "${BRIDGE}"
++        # A stop reaches the container's process, which may need longer
++        # than procd's default five seconds to give back what it set on
++        # the gateway (a firewall change alone reloads the firewall).
++        # Changed by the cpe-labs harness.
++        procd_set_param term_timeout 30
+         #procd_set_param respawn
+         procd_close_instance "${name}"
+ }
+@@ -269,13 +272,31 @@
+ 	fi
+ }
+ 
++# Asks the container to stop and gives it time to, as a stop does for
++# any other service, before killing it: a process killed outright cannot
++# give back what it set on the gateway (an app's DNS server handed to the
++# home's devices, its firewall rules). Changed by the cpe-labs harness.
++stop_container() {
++	local name="${1}" waited=0
++
++	crun kill "${name}" TERM 2>/dev/null
++	while is_container_running "${name}" && [ "${waited}" -lt 30 ]; do
++		sleep 1
++		waited=$((waited + 1))
++	done
++	if is_container_running "${name}"; then
++		crun kill --all "${name}" 9
++	fi
++}
++
+ stop_service() {
+ 	local cid
+ 
+ 	cid="$(crun list|tail -n +2 |awk '{printf $1 " "}')"
+ 	for f in $cid; do
+-		crun kill --all "${f}" 9
++		stop_container "${f}" &
+ 	done
++	wait
+ }
+ 
+ reload_service() {
+--- a/files/etc/swmodd/run.sh
++++ b/files/etc/swmodd/run.sh
+@@ -36,6 +36,14 @@
+ 	# clean up
+ 	if ip netns list|grep -qw "${name}"; then
+ 		get_veth_name "${name}"
++		# The container's DHCP client outlives the container unless it is
++		# stopped here: every start left one more, holding a lease for an
++		# address nothing answers on. Changed by the cpe-labs harness.
++		if [ -f "/var/run/crun-udhcpc-${name}.pid" ]; then
++			kill -USR2 "$(cat "/var/run/crun-udhcpc-${name}.pid")" 2>/dev/null
++			kill "$(cat "/var/run/crun-udhcpc-${name}.pid")" 2>/dev/null
++			rm -f "/var/run/crun-udhcpc-${name}.pid"
++		fi
+ 		ip netns del "${name}"
+ 		ip link delete "${VETHNAME}" type veth peer name eth0
+ 	fi
+@@ -66,7 +74,7 @@
+ 	# Link with host bridge
+ 	brctl addif "${bridge_name}" "${VETHNAME}"
+ 	# Get Ip from bridge and make the link ready
+-	ip netns exec "$name" udhcpc -i eth0 -x hostname:"CRUN-${name}"
++	ip netns exec "$name" udhcpc -i eth0 -x hostname:"CRUN-${name}" -p "/var/run/crun-udhcpc-${name}.pid"
+ 	if [ "${du_status}" != "Installed" ]; then
+ 		return 0;
+ 	fi
+@@ -93,7 +101,18 @@
+ 		log "Network not defined in config, using host network..."
+ 	fi
+ 	
+-        script -q -c "crun run -b ${bundle}/${name} ${name}" /dev/null
++	# procd stops the service by signalling this shell, which passes no
++	# signal on, so the container's process was killed when the stop
++	# timed out, with no chance to give back what it had set on the
++	# gateway. The signal goes to the container instead, and the shell
++	# waits for it to finish. Changed by the cpe-labs harness.
++	trap 'crun kill "${name}" TERM 2>/dev/null' TERM INT
++	script -q -c "crun run -b ${bundle}/${name} ${name}" /dev/null &
++	child=$!
++	while kill -0 "${child}" 2>/dev/null; do
++		wait "${child}"
++	done
++	[ -n "${network}" ] && clean_container_network "${name}"
+ }
+ 
+ update_network_ns() {

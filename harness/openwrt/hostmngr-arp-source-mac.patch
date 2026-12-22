@@ -1,0 +1,35 @@
+ARP probes carry the bridge's current MAC
+
+hostmngr filled in the sender of its ARP probes from a copy of the
+bridge's MAC taken when it started, which can be the MAC the bridge has
+before netifd sets its own. Every probe then told each device on the
+LAN that the gateway's address lived at a MAC nothing answers on, and
+the device's traffic to the gateway went nowhere until its ARP entry
+aged out.
+
+diff --git a/src/arping.c b/src/arping.c
+index c8372d9..a582536 100644
+--- a/src/arping.c
++++ b/src/arping.c
+@@ -133,6 +133,21 @@ int arping_send_arp_request(struct neigh_entry *n, char dip[])
+ 	}
+ 	hwaddr_ntoa(n->macaddr, dmac);
+ 
++	/* The interface's MAC as it is now. The copy taken when hostmngr
++	 * started can be the one a bridge has before netifd sets its own,
++	 * and every probe sent with it told the LAN that the gateway's
++	 * address lived at a MAC nothing answers on. */
++	{
++		struct ifreq ifr = {0};
++		int fd = socket(AF_INET, SOCK_DGRAM, 0);
++
++		strncpy(ifr.ifr_name, sifname, IFNAMSIZ - 1);
++		if (fd >= 0 && ioctl(fd, SIOCGIFHWADDR, &ifr) == 0)
++			hwaddr_ntoa((uint8_t *)ifr.ifr_hwaddr.sa_data, smac);
++		if (fd >= 0)
++			close(fd);
++	}
++
+ 	dbg("arping to {ifname: %s, smac: %s, sip: %s, dmac: %s, dip: %s}\n",
+ 			sifname, smac, sip, dmac, dip);
+ 	return send_arp_request(sifname, smac, sip, dmac, dip);
