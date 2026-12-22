@@ -74,7 +74,7 @@ func ensureRequestTable(tree *paramtree.Tree) error {
 // on completion, so existence IS activity; there is no separate bookkeeping
 // to fall out of sync with the data model a controller can read.
 func activeRequestForCommand(tree *paramtree.Tree, commandPath string) string {
-	for _, row := range childInstances(tree, RequestTablePath) {
+	for _, row := range tree.Instances(RequestTablePath) {
 		if v, err := tree.Get(row + requestParamCommand); err == nil && v.Raw == commandPath {
 			return row
 		}

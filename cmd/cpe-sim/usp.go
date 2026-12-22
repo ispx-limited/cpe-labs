@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/ispx-limited/cpe-labs/internal/bulkdata"
 	"github.com/ispx-limited/cpe-labs/internal/cpeconfig"
 	"github.com/ispx-limited/cpe-labs/internal/cwmp/inform"
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
@@ -92,6 +93,9 @@ func startUSPAgent(ctx context.Context, cfg cpeconfig.Config, st *cpeStack, logg
 	// cut, and the agent to report the outage with once it is back.
 	st.uspLink = transport
 	st.uspAgent = runner
+	if st.bulk != nil {
+		st.bulk.Handle(bulkdata.ProtocolUSP, runner.PushBulkData)
+	}
 
 	// One goroutine per agent, mirroring one goroutine per CWMP session: the
 	// runner blocks on ctx, and a connect failure is logged rather than taking

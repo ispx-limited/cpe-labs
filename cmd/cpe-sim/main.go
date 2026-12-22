@@ -29,6 +29,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ispx-limited/cpe-labs/internal/bulkdata"
 	"github.com/ispx-limited/cpe-labs/internal/control"
 	"github.com/ispx-limited/cpe-labs/internal/cpeconfig"
 	"github.com/ispx-limited/cpe-labs/internal/cpelog"
@@ -71,6 +72,8 @@ func main() {
 // simulated CPE; Fleet.Count instances of these run in parallel
 // against the shared scheduler / CR listener / RNG source.
 type cpeStack struct {
+	// bulk sends the device's Bulk Data reports.
+	bulk         *bulkdata.Scheduler
 	id           string
 	serial       string
 	tree         *paramtree.Tree
@@ -409,16 +412,28 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 			return fmt.Errorf("scheduler.Start: %w", startErr)
 		}
 	}
-	// --history: each CPE runs through the span on a simulated clock, then
-	// delivers the Bulk Data reports of it as retained reports.
+	// Bulk Data, for every CPE: one scheduler per device sends each enabled
+	// profile's reports through the transport its Protocol names, HTTP
+	// here and USP once the agent registers. A device without a profile
+	// pays a one-second look at its BulkData table.
+	bulkClient := bulkdata.NewHTTPClient()
+	for _, st := range stacks {
+		st.bulk = bulkdata.NewScheduler(st.tree, logger.With("cpe_id", st.id))
+		st.bulk.Handle(bulkdata.ProtocolHTTP, bulkdata.HTTPSender(bulkClient))
+	}
+
+	// --history: each CPE runs through the span on a simulated clock,
+	// recording the reports its profiles would have sent, delivered once
+	// every transport is up.
+	histories := map[*cpeStack]*bulkdata.History{}
 	if cfg.History > 0 {
 		end := time.Now()
 		for _, st := range stacks {
-			hist := uspagent.NewBulkHistory(st.tree)
+			hist := bulkdata.NewHistory(st.tree)
 			if err := generators.WarmStart(st.tree, st.genConfigs, rngSource.ForCPE(st.id+":history"), end.Add(-cfg.History), end, 15*time.Second, hist.Collect); err != nil {
 				return fmt.Errorf("history (cpe=%s): %w", st.id, err)
 			}
-			go hist.Send(ctx, logger.With("cpe_id", st.id))
+			histories[st] = hist
 		}
 		logger.Info("history run", "span", cfg.History.String(), "cpes", len(stacks))
 	}
@@ -435,13 +450,6 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 				return fmt.Errorf("generators.Start (cpe=%s): %w", st.id, startErr)
 			}
 		}
-	}
-
-	// Bulk Data over HTTP, for every CPE: it acts only on an enabled
-	// profile whose Protocol is HTTP, so a device without one pays a
-	// one-second look at its BulkData table.
-	for _, st := range stacks {
-		go uspagent.RunHTTPBulkData(ctx, st.tree, logger.With("cpe_id", st.id))
 	}
 
 	// STUN clients, one per CPE whose profile models the leaves. They
@@ -485,6 +493,13 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 			uspAgents++
 		}
 		logger.Info("usp agents started", "count", uspAgents, "broker", cfg.USPBroker)
+	}
+
+	for _, st := range stacks {
+		go st.bulk.Run(ctx)
+		if hist := histories[st]; hist != nil {
+			go hist.Send(ctx, st.bulk, logger.With("cpe_id", st.id))
+		}
 	}
 
 	// An uplink outage is armed only when the profile declares one, and

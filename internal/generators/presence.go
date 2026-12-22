@@ -100,4 +100,3 @@ func here(pattern string, t time.Time, days uint8) bool {
 	}
 	return true
 }
-

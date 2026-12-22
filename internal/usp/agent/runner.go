@@ -144,14 +144,12 @@ func (r *Runner) Run(ctx context.Context) error {
 	} else {
 		// Device.BulkData likewise: the capability parameters a controller
 		// surveys and the Profile table it writes sampled-telemetry profiles
-		// into. The collector that pushes their reports runs for the life of
-		// the agent. A USP Service has none: the Broker's own agent does
-		// bulk data for the whole device.
+		// into. The caller's bulkdata.Scheduler sends their reports, through
+		// PushBulkData for the USP ones. A USP Service has none: the
+		// Broker's own agent does bulk data for the whole device.
 		if err := EnsureBulkData(r.cfg.Tree); err != nil {
 			r.log.Warn("usp/agent: could not mount Device.BulkData, bulk data reports are disabled",
 				"err", err.Error())
-		} else {
-			go r.runBulkData(ctx)
 		}
 	}
 

@@ -44,11 +44,11 @@ type Config struct {
 	// Standalone runs every CPE with no ACS and no USP controller: only
 	// its generators and its HTTP Bulk Data profiles, which post to their
 	// collector directly.
-	Standalone bool `yaml:"standalone"`
-	ProfilePath   string        `yaml:"profile"`
-	CRBindAddr    string        `yaml:"crBindAddr"`
-	CRPath        string        `yaml:"crPath"`
-	CRPublishPath string        `yaml:"crPublishPath"`
+	Standalone    bool   `yaml:"standalone"`
+	ProfilePath   string `yaml:"profile"`
+	CRBindAddr    string `yaml:"crBindAddr"`
+	CRPath        string `yaml:"crPath"`
+	CRPublishPath string `yaml:"crPublishPath"`
 
 	// ControlAddr binds the local control API (package control). Empty,
 	// the default, leaves it off: it has no authentication and can

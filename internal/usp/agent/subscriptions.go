@@ -252,7 +252,7 @@ func ensureControllerTable(tree *paramtree.Tree, controllerEndpointID string) er
 		return nil
 	}
 	// Already recorded?
-	for _, child := range childInstances(tree, ControllerTablePath) {
+	for _, child := range tree.Instances(ControllerTablePath) {
 		if v, err := tree.Get(child + "EndpointID"); err == nil && v.Raw == controllerEndpointID {
 			return nil
 		}
@@ -269,24 +269,6 @@ func ensureControllerTable(tree *paramtree.Tree, controllerEndpointID string) er
 		return err
 	}
 	return tree.SetSystem(row+"Enable", "true")
-}
-
-func childInstances(tree *paramtree.Tree, tablePath string) []string {
-	children, err := tree.Children(tablePath)
-	if err != nil {
-		return nil
-	}
-	var out []string
-	for _, c := range children {
-		p := c.Name
-		if !strings.HasSuffix(p, ".") {
-			p += "."
-		}
-		if isInstanceNumber(lastSegment(p)) {
-			out = append(out, p)
-		}
-	}
-	return out
 }
 
 // ensureSubscriptionTable mounts Device.LocalAgent.Subscription. as a
