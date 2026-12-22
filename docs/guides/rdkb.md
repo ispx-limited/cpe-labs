@@ -155,11 +155,15 @@ RDK-B builds for its reference board as published, except:
   XDNS options, and `Device.X_RDKCENTRAL-COM_XDNS.`, which sends the
   home's DNS to a resolver such as an app's, has no effect.
 - **The parental control tables over USP.** The USP agent's config
-  exposes `ManagedSites` and `ManagedServices` with only their `Enable`
-  switches and entry counts, so nothing could add a blocked site or
-  service over USP. The build lists `BlockedSite.{i}.` and
-  `Service.{i}.` with their parameters, and the harness adds them at
-  boot to an image built before that.
+  exposes `ManagedSites`, `ManagedServices` and `ManagedDevices` with
+  only their switches and entry counts, so nothing could add a blocked
+  site, service or device over USP. The build lists `BlockedSite.{i}.`,
+  `Service.{i}.` and `ManagedDevices.Device.{i}.` with their
+  parameters, and the harness adds each line an image lacks at boot.
+- **Dobby's stop**, by a patch. Dobby asked a container to stop with
+  SIGTERM and killed it half a second later, so an app had no time to
+  undo what it had set on the gateway. It now waits 30 seconds, as
+  crun on the OpenWrt harness does.
 
 ## Installing apps
 

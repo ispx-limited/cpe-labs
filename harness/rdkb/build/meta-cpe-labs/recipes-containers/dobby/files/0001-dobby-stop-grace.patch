@@ -1,0 +1,19 @@
+From: cpe-labs
+Subject: [PATCH] Dobby: give a container 30 seconds to stop on SIGTERM
+
+Dobby sent SIGTERM and, half a second later, SIGKILL, so an app had no
+time to remove what it had set on the gateway as it stopped.
+
+--- a/daemon/lib/source/DobbyRunC.cpp
++++ b/daemon/lib/source/DobbyRunC.cpp
+@@ -464,7 +464,9 @@
+     // Fix problem where SIGTERM was masked and containers never exited
+     if(signal == SIGTERM)
+     {
+-        int retryCounter = 10;
++        // 30 seconds, as other runtimes give: half a second left an app
++        // no time to undo what it had set on the gateway before SIGKILL.
++        int retryCounter = 600;
+ 
+         // get current container status
+         ContainerStatus contStatus = state(id);
