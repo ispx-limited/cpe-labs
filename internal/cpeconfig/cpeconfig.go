@@ -37,6 +37,10 @@ type Config struct {
 	LogFormat     string        `yaml:"logFormat"`
 	Concurrency   int           `yaml:"concurrency"`
 	Seed          int64         `yaml:"seed"`
+	// History starts every CPE as if it had been running that long: its
+	// generators run through the span on a simulated clock, and its HTTP
+	// Bulk Data profiles deliver the reports of the span on first contact.
+	History time.Duration `yaml:"history"`
 	ProfilePath   string        `yaml:"profile"`
 	CRBindAddr    string        `yaml:"crBindAddr"`
 	CRPath        string        `yaml:"crPath"`
@@ -284,6 +288,13 @@ func applyEnv(env map[string]string, cfg *Config) error {
 		}
 		cfg.Seed = n
 	}
+	if v, ok := env[envPrefix+"HISTORY"]; ok && v != "" {
+		d, err := time.ParseDuration(v)
+		if err != nil {
+			return fmt.Errorf("env %sHISTORY: %w", envPrefix, err)
+		}
+		cfg.History = d
+	}
 	if v, ok := env[envPrefix+"CR_BIND_ADDR"]; ok && v != "" {
 		cfg.CRBindAddr = v
 	}
@@ -348,6 +359,7 @@ func applyFlags(args []string, cfg *Config) error {
 	logFormat := fs.String("log-format", cfg.LogFormat, "log format: text|json")
 	concurrency := fs.Int("concurrency", cfg.Concurrency, "number of simulated CPEs (>= 1)")
 	seed := fs.Int64("seed", cfg.Seed, "RNG seed (0 = non-deterministic)")
+	history := fs.Duration("history", cfg.History, "start each CPE as if it had been running this long, its Bulk Data reports of the span delivered on first contact (0 = none)")
 	profile := fs.String("profile", cfg.ProfilePath, "vendor profile path")
 	crBindAddr := fs.String("cr-bind-addr", cfg.CRBindAddr, "TCP address to bind the connection-request listener (empty disables daemon mode)")
 	crPath := fs.String("cr-path", cfg.CRPath, "URL path the connection-request listener serves")
@@ -393,6 +405,10 @@ func applyFlags(args []string, cfg *Config) error {
 	cfg.LogFormat = *logFormat
 	cfg.Concurrency = *concurrency
 	cfg.Seed = *seed
+	cfg.History = *history
+	if cfg.History < 0 || cfg.History > 31*24*time.Hour {
+		return fmt.Errorf("--history %s: want 0 to 744h", cfg.History)
+	}
 	cfg.ProfilePath = *profile
 	cfg.CRBindAddr = *crBindAddr
 	cfg.CRPath = *crPath

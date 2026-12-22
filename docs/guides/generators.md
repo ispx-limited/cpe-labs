@@ -102,7 +102,7 @@ generator:
   mode: cycle                       # default; alt: random
 ```
 
-- **Target leaf**: `xsd:string`, writable.
+- **Target leaf**: `xsd:string`, `xsd:boolean`, `xsd:int` or `xsd:unsignedInt`, writable. On a number, repeated values weight it: a count that is nearly always 0 is forty values, two of them not 0.
 - **Behavior (cycle)**: walks `values` in order, wrapping to the first when the end is reached. Per-generator state, so duplicate entries advance correctly.
 - **Behavior (random)**: each tick picks uniformly from `values`. Repeated entries weight the distribution.
 - **Validation**: `values` non-empty, `mode ∈ {cycle, random}`.

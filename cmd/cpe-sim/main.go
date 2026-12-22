@@ -80,6 +80,7 @@ type cpeStack struct {
 	runOpts      *cwmp.RunSessionOptions
 	runner       *sessionRunner
 	genRunner    *generators.Runner
+	genConfigs   []paramtree.GeneratorConfig
 	hasScheduler bool
 
 	// crEndpointPath is the listener path this CPE's connection-request
@@ -250,6 +251,9 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 	}
 
 	rngSource := cperng.New(cfg.Seed)
+	if cfg.History > 0 {
+		generators.BootedAt = time.Now().Add(-cfg.History)
+	}
 	logger.Info("rng initialized",
 		"seed_supplied", cfg.Seed != 0,
 		"root_seed", rngSource.RootSeed())
@@ -402,6 +406,20 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 			return fmt.Errorf("scheduler.Start: %w", startErr)
 		}
 	}
+	// --history: each CPE runs through the span on a simulated clock, then
+	// delivers the Bulk Data reports of it as retained reports.
+	if cfg.History > 0 {
+		end := time.Now()
+		for _, st := range stacks {
+			hist := uspagent.NewBulkHistory(st.tree)
+			if err := generators.WarmStart(st.tree, st.genConfigs, rngSource.ForCPE(st.id+":history"), end.Add(-cfg.History), end, 15*time.Second, hist.Collect); err != nil {
+				return fmt.Errorf("history (cpe=%s): %w", st.id, err)
+			}
+			go hist.Send(ctx, logger.With("cpe_id", st.id))
+		}
+		logger.Info("history run", "span", cfg.History.String(), "cpes", len(stacks))
+	}
+
 	if hasAnyGenerators {
 		if startErr := genSched.Start(ctx); startErr != nil {
 			return fmt.Errorf("generators.Scheduler.Start: %w", startErr)
@@ -1433,6 +1451,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 		runOpts:        runOpts,
 		runner:         runner,
 		genRunner:      genRunner,
+		genConfigs:     prof.Generators,
 		hasScheduler:   hasScheduler,
 		crEndpointPath: crEndpointPath,
 		crPublishPath:  crPublishPath,

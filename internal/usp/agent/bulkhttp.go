@@ -142,15 +142,23 @@ func readHTTPBulkProfile(tree *paramtree.Tree, inst string) *httpBulkProfile {
 // carries current values.
 func (h *httpBulkData) post(ctx context.Context, inst string, p *httpBulkProfile, now time.Time) {
 	entry, n := collectReport(h.tree, p.spec, now, func(string) {})
-	body, err := encodeBulkDataReport([]map[string]any{entry})
+	if h.send(ctx, inst, p, []map[string]any{entry}) {
+		h.log.Info("bulkdata: report delivered", "profile", inst, "parameters", n)
+	}
+}
+
+// send POSTs reports as one JSON document and says whether the collector
+// took them.
+func (h *httpBulkData) send(ctx context.Context, inst string, p *httpBulkProfile, reports []map[string]any) bool {
+	body, err := encodeBulkDataReport(reports)
 	if err != nil {
 		h.log.Warn("bulkdata: report not encodable", "profile", inst, "err", err.Error())
-		return
+		return false
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.url, bytes.NewReader([]byte(body)))
 	if err != nil {
 		h.log.Warn("bulkdata: bad URL", "profile", inst, "err", err.Error())
-		return
+		return false
 	}
 	format := p.spec.format
 	if format == "" {
@@ -164,13 +172,13 @@ func (h *httpBulkData) post(ctx context.Context, inst string, p *httpBulkProfile
 	resp, err := h.client.Do(req)
 	if err != nil {
 		h.log.Warn("bulkdata: report not delivered", "profile", inst, "err", err.Error())
-		return
+		return false
 	}
 	_, _ = io.Copy(io.Discard, resp.Body)
 	_ = resp.Body.Close()
 	if resp.StatusCode/100 != 2 {
 		h.log.Warn("bulkdata: report refused", "profile", inst, "status", fmt.Sprint(resp.StatusCode))
-		return
+		return false
 	}
-	h.log.Info("bulkdata: report delivered", "profile", inst, "parameters", n)
+	return true
 }

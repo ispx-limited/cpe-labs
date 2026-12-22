@@ -1794,8 +1794,12 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		gen.Drift = &dp
 
 	case "enum":
-		if leaf.Type != TypeString && leaf.Type != TypeBoolean {
-			return GeneratorConfig{}, fmt.Errorf("%s: enum target must be %s or %s, got %s", where, TypeString, TypeBoolean, leaf.Type)
+		// A number too: a count that is nearly always 0 and now and then
+		// 1 or 2, such as probes lost, is a weighted list.
+		switch leaf.Type {
+		case TypeString, TypeBoolean, TypeInt, TypeUnsignedInt:
+		default:
+			return GeneratorConfig{}, fmt.Errorf("%s: enum target must be %s, %s, %s or %s, got %s", where, TypeString, TypeBoolean, TypeInt, TypeUnsignedInt, leaf.Type)
 		}
 		if len(raw.Values) == 0 {
 			return GeneratorConfig{}, fmt.Errorf("%s: enum requires non-empty values list", where)

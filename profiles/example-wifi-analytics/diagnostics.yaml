@@ -17,13 +17,17 @@ groups:
       - path: SuccessCount
         type: xsd:unsignedInt
         value: "12"
-        writable: true
-        generator: {type: drift, interval: 60s, min: 9, max: 12, stepMax: 1, center: 12, pull: 0.7}
+      # A probe is lost now and then, not every few minutes.
       - path: FailureCount
         type: xsd:unsignedInt
         value: "0"
         writable: true
-        generator: {type: drift, interval: 60s, min: 0, max: 3, stepMax: 1, center: 0, pull: 0.7}
+        generator:
+          type: enum
+          interval: 60s
+          mode: random
+          values: ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0",
+                   "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "2"]
       # Microseconds: a steady line that queues a little in the evening.
       - path: AverageResponseTimeDetailed
         type: xsd:unsignedInt

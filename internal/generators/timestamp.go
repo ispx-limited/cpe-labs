@@ -29,7 +29,13 @@ const (
 type TimestampConfig struct {
 	Path string
 	Kind TimestampKind
+	// Now is the time source; nil is time.Now.
+	Now func() time.Time
 }
+
+// BootedAt, when set, is when every uptime generator counts from, so a
+// device started with history (cpe-sim --history) has been up as long.
+var BootedAt time.Time
 
 // NewTimestamp validates cfg and returns a Generator.
 func NewTimestamp(cfg TimestampConfig) (Generator, error) {
@@ -39,7 +45,11 @@ func NewTimestamp(cfg TimestampConfig) (Generator, error) {
 	if cfg.Kind != TimestampUptime && cfg.Kind != TimestampWallclock {
 		return nil, errors.New("generators.NewTimestamp: Kind must be TimestampUptime or TimestampWallclock")
 	}
-	return &timestampGen{cfg: cfg, start: time.Now()}, nil
+	start := now(cfg.Now)
+	if !BootedAt.IsZero() {
+		start = BootedAt
+	}
+	return &timestampGen{cfg: cfg, start: start}, nil
 }
 
 type timestampGen struct {
@@ -59,10 +69,10 @@ func (g *timestampGen) Tick(tree *paramtree.Tree, _ *rand.Rand) (string, error) 
 	var raw string
 	switch g.cfg.Kind {
 	case TimestampUptime:
-		secs := uint64(time.Since(g.start).Seconds())
+		secs := uint64(max(0, now(g.cfg.Now).Sub(g.start).Seconds()))
 		raw = strconv.FormatUint(secs, 10)
 	case TimestampWallclock:
-		raw = time.Now().UTC().Format(time.RFC3339)
+		raw = now(g.cfg.Now).UTC().Format(time.RFC3339)
 	default:
 		return "", errors.New("generators.timestamp: unknown kind")
 	}
