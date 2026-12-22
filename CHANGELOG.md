@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/ispx-limited/cpe-labs/compare/v0.20.0...v0.20.1) (2026-12-22)
+
+
+### Fixed
+
+* **openwrt:** an app installed with settings starts, and access control schedules reach the firewall ([#130](https://github.com/ispx-limited/cpe-labs/issues/130)) ([0796b14](https://github.com/ispx-limited/cpe-labs/commit/0796b14ef77f6ae96961be150a77e591255a15c0))
+
 ## [0.20.0](https://github.com/ispx-limited/cpe-labs/compare/v0.19.0...v0.20.0) (2026-12-22)
 
 
