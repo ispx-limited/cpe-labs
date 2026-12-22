@@ -3,8 +3,10 @@ package generators
 import (
 	"errors"
 	"fmt"
+	"math"
 	"math/rand" //nolint:gosec // behavior randomness, not security
 	"strconv"
+	"time"
 
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
 )
@@ -15,6 +17,13 @@ type DriftConfig struct {
 	Min     int64
 	Max     int64
 	StepMax int64
+	// Center, Pull and Daily: see paramtree.DriftParams. A zero Center
+	// with Pull 0 changes nothing.
+	Center int64
+	Pull   float64
+	Daily  float64
+	// Now is the time source for Daily; nil is time.Now.
+	Now func() time.Time
 }
 
 // NewDrift validates cfg and returns a drift Generator.
@@ -65,6 +74,13 @@ func (g *driftGen) Tick(tree *paramtree.Tree, rng *rand.Rand) (string, error) {
 		// Uniform in [-StepMax, +StepMax].
 		span := 2*g.cfg.StepMax + 1
 		delta = rng.Int63n(span) - g.cfg.StepMax
+	}
+	if g.cfg.Pull > 0 {
+		target := float64(g.cfg.Center)
+		if g.cfg.Daily > 0 {
+			target += g.cfg.Daily * float64(g.cfg.Max-g.cfg.Min) / 2 * (2*evening(now(g.cfg.Now)) - 1)
+		}
+		delta += int64(math.Round(g.cfg.Pull * (target - float64(state))))
 	}
 	next := state + delta
 	if next < g.cfg.Min {

@@ -181,6 +181,11 @@ type CounterParams struct {
 	// increment is in [Step*(1-Jitter), Step*(1+Jitter)] uniform.
 	// Range [0.0, 1.0]; 0 disables jitter.
 	Jitter float64
+
+	// Daily is how far the step follows the day, in [0.0, 1.0]: the step
+	// is scaled between 1-Daily in the small hours and 1+Daily in the
+	// evening, local time. 0 keeps it flat. A home's traffic does this.
+	Daily float64
 }
 
 // DriftParams configures a drift generator (Type == "drift"). Each
@@ -197,6 +202,17 @@ type DriftParams struct {
 
 	// StepMax is the maximum |delta| per tick. Must be > 0.
 	StepMax int64
+
+	// Center is where the value settles, and Pull how strongly each tick
+	// draws it back there, in [0.0, 1.0]. With Pull 0 the walk is free
+	// and in time sits at a bound; a signal or a noise floor does not.
+	Center int64
+	Pull   float64
+
+	// Daily moves Center through the day, in [0.0, 1.0] of half the band:
+	// down in the small hours, up in the evening, local time. A channel's
+	// load or a radio's temperature does this.
+	Daily float64
 }
 
 // EnumParams configures an enum-cycle generator (Type == "enum").
@@ -634,8 +650,11 @@ type rawGenerator struct {
 	Step   *uint64  `yaml:"step"`
 	Jitter *float64 `yaml:"jitter"`
 
-	// drift knob (Min/Max above shared with counter).
-	StepMax *int64 `yaml:"stepMax"`
+	// drift knobs (Min/Max above shared with counter).
+	StepMax *int64   `yaml:"stepMax"`
+	Center  *int64   `yaml:"center"`
+	Pull    *float64 `yaml:"pull"`
+	Daily   *float64 `yaml:"daily"`
 
 	// enum knobs.
 	Values []string `yaml:"values"`
@@ -735,6 +754,9 @@ type rawInlineGenerator struct {
 	Step     *uint64  `yaml:"step"`
 	Jitter   *float64 `yaml:"jitter"`
 	StepMax  *int64   `yaml:"stepMax"`
+	Center   *int64   `yaml:"center"`
+	Pull     *float64 `yaml:"pull"`
+	Daily    *float64 `yaml:"daily"`
 	Values   []string `yaml:"values"`
 	Mode     string   `yaml:"mode"`
 }
@@ -1476,6 +1498,9 @@ func mergeFiles(tree *Tree, files []*loadedFile) (mergedConfig, error) {
 				Step:     ig.Step,
 				Jitter:   ig.Jitter,
 				StepMax:  ig.StepMax,
+				Center:   ig.Center,
+				Pull:     ig.Pull,
+				Daily:    ig.Daily,
 				Values:   ig.Values,
 				Mode:     ig.Mode,
 			}
@@ -1722,11 +1747,23 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		if cp.Jitter < 0 || cp.Jitter > 1 {
 			return GeneratorConfig{}, fmt.Errorf("%s: counter jitter must be in [0.0, 1.0], got %g", where, cp.Jitter)
 		}
+		if raw.Daily != nil {
+			cp.Daily = *raw.Daily
+		}
+		if cp.Daily < 0 || cp.Daily > 1 {
+			return GeneratorConfig{}, fmt.Errorf("%s: counter daily must be in [0.0, 1.0], got %g", where, cp.Daily)
+		}
+		if raw.Center != nil || raw.Pull != nil {
+			return GeneratorConfig{}, fmt.Errorf("%s: center and pull are drift knobs", where)
+		}
 		gen.Counter = &cp
 
 	case "drift":
-		if leaf.Type != TypeInt {
-			return GeneratorConfig{}, fmt.Errorf("%s: drift target must be %s (signed gauge), got %s", where, TypeInt, leaf.Type)
+		// An unsigned gauge (a channel's utilisation, CPU%) drifts too,
+		// within a band that never goes below zero.
+		unsigned := leaf.Type == TypeUnsignedInt && raw.Min != nil && *raw.Min >= 0
+		if leaf.Type != TypeInt && !unsigned {
+			return GeneratorConfig{}, fmt.Errorf("%s: drift target must be %s, or %s with min >= 0, got %s", where, TypeInt, TypeUnsignedInt, leaf.Type)
 		}
 		if raw.Min == nil || raw.Max == nil || raw.StepMax == nil {
 			return GeneratorConfig{}, fmt.Errorf("%s: drift requires min, max, stepMax", where)
@@ -1737,6 +1774,22 @@ func validateGenerator(tree *Tree, where string, raw rawGenerator) (GeneratorCon
 		}
 		if dp.StepMax <= 0 {
 			return GeneratorConfig{}, fmt.Errorf("%s: drift stepMax must be > 0, got %d", where, dp.StepMax)
+		}
+		dp.Center = (dp.Min + dp.Max) / 2
+		if raw.Center != nil {
+			dp.Center = *raw.Center
+		}
+		if raw.Pull != nil {
+			dp.Pull = *raw.Pull
+		}
+		if raw.Daily != nil {
+			dp.Daily = *raw.Daily
+		}
+		if dp.Center < dp.Min || dp.Center > dp.Max {
+			return GeneratorConfig{}, fmt.Errorf("%s: drift center %d is outside [%d, %d]", where, dp.Center, dp.Min, dp.Max)
+		}
+		if dp.Pull < 0 || dp.Pull > 1 || dp.Daily < 0 || dp.Daily > 1 {
+			return GeneratorConfig{}, fmt.Errorf("%s: drift pull and daily must be in [0.0, 1.0]", where)
 		}
 		gen.Drift = &dp
 
@@ -2105,6 +2158,15 @@ func samplePickPlaceholders(s string) string {
 			}
 			s = s[:i] + strings.TrimSpace(first) + s[i+j+1:]
 		}
+	}
+	// {cpe:ago:N} becomes a time at boot; any time stands for it here.
+	for {
+		i := strings.Index(s, "{cpe:ago:")
+		j := strings.IndexByte(s[max(i, 0):], '}')
+		if i < 0 || j < 0 {
+			break
+		}
+		s = s[:i] + "2026-01-01T00:00:00Z" + s[i+j+1:]
 	}
 	return s
 }

@@ -356,7 +356,7 @@ func TestBulkDataReportWithNoSubscriberIsRetained(t *testing.T) {
 	}
 }
 
-func TestBulkDataUnsupportedTransportIsReportedOnce(t *testing.T) {
+func TestBulkDataAnHTTPProfileIsNotPushedOverUSP(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	profile := addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime")

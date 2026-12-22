@@ -314,6 +314,9 @@ func readBulkDataProfile(tree *paramtree.Tree, inst string) (*bulkDataSpec, stri
 	if enabled := get(bulkParamEnable); enabled != "true" && enabled != "1" {
 		return nil, ""
 	}
+	if get(bulkParamProtocol) == BulkDataProtocolHTTP {
+		return nil, "" // RunHTTPBulkData sends it
+	}
 	if p := get(bulkParamProtocol); p != BulkDataProtocolUSP {
 		return nil, fmt.Sprintf("Protocol %q is not %s", p, BulkDataProtocolUSP)
 	}
@@ -414,7 +417,15 @@ func (c *bulkDataCollector) push(inst string, spec *bulkDataSpec, st *bulkDataSt
 // A controller that wants to know a path is missing sees it absent from
 // every report, which is what a real device's report looks like too.
 func (c *bulkDataCollector) collect(spec *bulkDataSpec, now time.Time) (map[string]any, int) {
-	tree := c.r.cfg.Tree
+	return collectReport(c.r.cfg.Tree, spec, now, func(reference string) {
+		c.r.log.Debug("usp/agent: bulk data reference not in tree, omitted",
+			"endpoint_id", c.r.cfg.Identity.EndpointID, "reference", reference)
+	})
+}
+
+// collectReport reads a profile's parameters into one report entry,
+// telling missing of each reference that resolves to nothing.
+func collectReport(tree *paramtree.Tree, spec *bulkDataSpec, now time.Time, missing func(string)) (map[string]any, int) {
 	entry := map[string]any{}
 	collected := 0
 	switch spec.timestamp {
@@ -427,8 +438,7 @@ func (c *bulkDataCollector) collect(spec *bulkDataSpec, now time.Time) (map[stri
 	for _, p := range spec.parameters {
 		values := resolveBulkDataReference(tree, p.reference)
 		if len(values) == 0 {
-			c.r.log.Debug("usp/agent: bulk data reference not in tree, omitted",
-				"endpoint_id", c.r.cfg.Identity.EndpointID, "reference", p.reference)
+			missing(p.reference)
 			continue
 		}
 		for _, kv := range values {

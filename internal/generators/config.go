@@ -22,6 +22,7 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			Max:     cfg.Counter.Max,
 			Step:    cfg.Counter.Step,
 			Jitter:  cfg.Counter.Jitter,
+			Daily:   cfg.Counter.Daily,
 			Ceiling: cfg.Counter.Ceiling,
 		})
 	case "drift":
@@ -33,6 +34,9 @@ func FromConfig(cfg paramtree.GeneratorConfig) (Generator, error) {
 			Min:     cfg.Drift.Min,
 			Max:     cfg.Drift.Max,
 			StepMax: cfg.Drift.StepMax,
+			Center:  cfg.Drift.Center,
+			Pull:    cfg.Drift.Pull,
+			Daily:   cfg.Drift.Daily,
 		})
 	case "enum":
 		if cfg.Enum == nil {

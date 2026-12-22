@@ -416,6 +416,13 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 		}
 	}
 
+	// Bulk Data over HTTP, for every CPE: it acts only on an enabled
+	// profile whose Protocol is HTTP, so a device without one pays a
+	// one-second look at its BulkData table.
+	for _, st := range stacks {
+		go uspagent.RunHTTPBulkData(ctx, st.tree, logger.With("cpe_id", st.id))
+	}
+
 	// STUN clients, one per CPE whose profile models the leaves. They
 	// observe the tree from here on and do nothing until the ACS
 	// enables STUN, so a run that never does pays one observer.
@@ -505,6 +512,7 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 //	{cpe:ipv6prefix:SUPER,SUBLEN}, Nth /SUBLEN prefix from SUPER (DHCPv6-PD style)
 //	{cpe:pick:a,b,c}, deterministic per-instance choice from the list (wraps)
 //	{cpe:rpick:a,b,c}, deterministic per-device random choice (binomial counts)
+//	{cpe:ago:SECONDS}, the UTC time that long before the simulator started (RFC 3339)
 //	{cpe_id}, assigned CPE ID (e.g. "cpe-3")
 //	{<named-pool>}, value resolved from fleet.pools[<named-pool>]
 //
@@ -665,6 +673,14 @@ func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecR
 	}
 	kind, arg := spec[:colon], spec[colon+1:]
 	switch kind {
+	case "ago":
+		// A time that stays recent whenever the fleet starts: when a
+		// client associated, when a radio last changed channel.
+		n, err := strconv.ParseInt(arg, 10, 64)
+		if err != nil || n < 0 {
+			return "", true, fmt.Errorf("ago %q: want a whole number of seconds", arg)
+		}
+		return time.Now().UTC().Add(-time.Duration(n) * time.Second).Format(time.RFC3339), true, nil
 	case "rpick":
 		// Per-device random choice, unlike pick's striding: a fleet's
 		// counts land binomially spread around list-share times fleet

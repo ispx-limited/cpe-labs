@@ -4,6 +4,7 @@ import (
 	"math/rand"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
 )
@@ -174,5 +175,26 @@ func TestCounterRejectsUnknownPath(t *testing.T) {
 	rng := rand.New(rand.NewSource(1))
 	if _, err := g.Tick(tree, rng); err == nil {
 		t.Fatal("expected error for unknown path")
+	}
+}
+
+// With Daily, a counter climbs faster in the evening than in the morning.
+func TestCounterFollowsTheDay(t *testing.T) {
+	step := func(hour int) uint64 {
+		at := time.Date(2026, 1, 1, hour, 0, 0, 0, time.Local)
+		g, err := NewCounter(CounterConfig{Path: "Device.Stats.BytesSent", Min: 0, Max: 100000, Step: 1000, Daily: 0.8,
+			Now: func() time.Time { return at }})
+		if err != nil {
+			t.Fatal(err)
+		}
+		v, err := g.Tick(newCounterTree(t, 0), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		n, _ := strconv.ParseUint(v, 10, 64)
+		return n
+	}
+	if morning, evening := step(8), step(20); morning != 200 || evening != 1800 {
+		t.Errorf("steps were %d at 08:00 and %d at 20:00, want 200 and 1800", morning, evening)
 	}
 }
