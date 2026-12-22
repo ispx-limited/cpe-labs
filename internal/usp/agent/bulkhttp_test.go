@@ -107,3 +107,42 @@ func TestBulkHistoryDeliversTheSpan(t *testing.T) {
 		t.Errorf("%d reports, %v to %v", len(times), times[0], times[len(times)-1])
 	}
 }
+
+// A batch of history the collector refuses is sent again, not lost.
+func TestBulkHistoryRetriesARefusedBatch(t *testing.T) {
+	calls := 0
+	var times []float64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		if calls == 1 {
+			http.Error(w, "busy", http.StatusServiceUnavailable)
+			return
+		}
+		var body map[string][]map[string]any
+		b, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(b, &body)
+		for _, e := range body["Report"] {
+			times = append(times, e["CollectionTime"].(float64))
+		}
+	}))
+	defer srv.Close()
+	tree := paramtree.New()
+	for k, v := range map[string]string{
+		"Device.DeviceInfo.UpTime": "1", "Device.BulkData.Profile.1.Enable": "true", "Device.BulkData.Profile.1.Protocol": "HTTP",
+		"Device.BulkData.Profile.1.EncodingType": "JSON", "Device.BulkData.Profile.1.ReportingInterval": "60",
+		"Device.BulkData.Profile.1.HTTP.URL": srv.URL, "Device.BulkData.Profile.1.Parameter.1.Reference": "Device.DeviceInfo.UpTime",
+	} {
+		if err := tree.Mount(k, paramtree.NewLeaf(paramtree.Value{Type: paramtree.TypeString, Raw: v, Writable: true})); err != nil {
+			t.Fatal(err)
+		}
+	}
+	h := NewBulkHistory(tree)
+	t0 := time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)
+	for s := 0; s <= 600; s += 60 {
+		h.Collect(t0.Add(time.Duration(s) * time.Second))
+	}
+	h.Send(t.Context(), slog.New(slog.DiscardHandler))
+	if calls != 2 || len(times) != 11 {
+		t.Errorf("%d posts, %d reports delivered", calls, len(times))
+	}
+}

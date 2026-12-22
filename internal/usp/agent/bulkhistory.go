@@ -43,18 +43,34 @@ func (b *BulkHistory) Collect(t time.Time) {
 	}
 }
 
+// historySenders is how many devices deliver their history at once: a
+// fleet started together would otherwise send a day each to one collector
+// in the same minute.
+var historySenders = make(chan struct{}, 4)
+
 // Send delivers what was recorded, oldest first, a batch of reports per
-// POST so no request is too large for a collector to take.
+// POST so no request is too large for a collector to take. A batch the
+// collector does not take is kept and sent again, as TR-157 A.2.3 has a
+// device retain a failed report, until ctx ends.
 func (b *BulkHistory) Send(ctx context.Context, log *slog.Logger) {
-	h := &httpBulkData{tree: b.tree, log: log, client: &http.Client{Timeout: 60 * time.Second}}
+	select {
+	case historySenders <- struct{}{}:
+		defer func() { <-historySenders }()
+	case <-ctx.Done():
+		return
+	}
+	h := &httpBulkData{tree: b.tree, log: log, client: &http.Client{Timeout: 2 * time.Minute}}
 	const batch = 30
 	for inst, reports := range b.reports {
-		sent := 0
 		for i := 0; i < len(reports); i += batch {
-			if h.send(ctx, inst, b.profile[inst], reports[i:min(i+batch, len(reports))]) {
-				sent += min(batch, len(reports)-i)
+			for wait := time.Second; !h.send(ctx, inst, b.profile[inst], reports[i:min(i+batch, len(reports))]); wait = min(2*wait, time.Minute) {
+				select {
+				case <-ctx.Done():
+					return
+				case <-time.After(wait):
+				}
 			}
 		}
-		log.Info("bulkdata: history delivered", "profile", inst, "reports", sent, "of", len(reports))
+		log.Info("bulkdata: history delivered", "profile", inst, "reports", len(reports))
 	}
 }

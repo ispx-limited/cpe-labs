@@ -172,8 +172,11 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 		return err
 	}
 
-	if cfg.ACSURL == "" && cfg.USPBroker == "" {
-		return fmt.Errorf("--acs-url is required unless --usp-broker is set (TR-369 / USP-only mode)")
+	if cfg.Standalone && (cfg.ACSURL != "" || cfg.USPBroker != "") {
+		return fmt.Errorf("--standalone runs with no ACS and no USP controller: drop --acs-url and --usp-broker")
+	}
+	if cfg.ACSURL == "" && cfg.USPBroker == "" && !cfg.Standalone {
+		return fmt.Errorf("--acs-url is required unless --usp-broker is set (TR-369 / USP-only mode) or --standalone")
 	}
 	if cfg.CRBindAddr != "" && cfg.ACSURL == "" {
 		return fmt.Errorf("--cr-bind-addr requires --acs-url: connection requests are a CWMP (TR-069) mechanism")
