@@ -245,10 +245,11 @@ EOF
     # parental control tables, and the agent's shipped config exposes
     # only their Enable switches and entry counts, so nothing reaching
     # the agent over USP could add a row. The tables are added to the
-    # config here, once.
+    # config here, each line once: an image built with some of them
+    # already has those.
     for f in objs params; do
         rdkctl put "/tmp/usp_dm_$f-parental-control.conf" < "/usr/local/lib/rdkb/usp_dm_$f-parental-control.conf"
-        dev "grep -qF \"\$(head -1 /tmp/usp_dm_$f-parental-control.conf)\" /etc/usp-pa/usp_dm_$f.conf || cat /tmp/usp_dm_$f-parental-control.conf >> /etc/usp-pa/usp_dm_$f.conf" >/dev/null
+        dev "while read -r line; do grep -qxF \"\$line\" /etc/usp-pa/usp_dm_$f.conf || echo \"\$line\" >> /etc/usp-pa/usp_dm_$f.conf; done < /tmp/usp_dm_$f-parental-control.conf" >/dev/null
     done
     dev "systemctl stop usp-pa; rm -f /nvram/usp-pa.db; systemctl start usp-pa" 60 >/dev/null
     log "USP agent $EID pointed at $USP_BROKER for $CONTROLLER"
