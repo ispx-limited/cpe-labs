@@ -1,0 +1,101 @@
+Socket: a Mode for the socket file
+
+The listen socket is created with the process umask, so only this
+process's user can connect. An application in an unprivileged container
+runs as another user and could not connect at all. Mode, an octal
+permission such as 0666, is applied to the socket each time it is
+created; empty leaves it as created.
+
+diff --git a/odl/comm-config/comm-config.odl b/odl/comm-config/comm-config.odl
+index ac44b7f..7d4b6b1 100644
+--- a/odl/comm-config/comm-config.odl
++++ b/odl/comm-config/comm-config.odl
+@@ -102,6 +102,15 @@
+             * URI where the socket is located
+             */
+             %persistent string URI;
++            /**
++            * Permissions of the socket file, in octal, such as 0666. Empty leaves
++            * the socket as created, connectable only by this process's user; an
++            * application in an unprivileged container runs as another user.
++            */
++            %persistent string Mode {
++                on action validate call matches_regexp "^(0?[0-7]{3})?$";
++                default "";
++            }
+ 
+             /** 
+             * Bool to indicate if the connected process only wishes to receive the packets, not judge them.
+diff --git a/src/comm-config/socket.c b/src/comm-config/socket.c
+index 68305aa..d23d001 100644
+--- a/src/comm-config/socket.c
++++ b/src/comm-config/socket.c
+@@ -65,6 +65,7 @@
+ #include <debug/sahtrace.h>
+ #include <debug/sahtrace_macros.h>
+ #include <errno.h>
++#include <sys/stat.h>
+ 
+ #include "interception/ic_comm-config.h"
+ #include "comm-config/socket.h"
+@@ -189,6 +190,36 @@ exit:
+  *       URI is empty, or to INTERCEPTION_ERROR if the listen socket cannot be
+  *       created or added to the event loop.
+  */
++/**
++ * @brief Gives the listen socket the permissions in the Mode parameter.
++ *
++ * The socket is created with the process umask, which lets only this
++ * process's user connect. An application in an unprivileged container
++ * runs as another user, so it cannot connect unless the socket is opened
++ * up. An empty Mode leaves the socket as created.
++ *
++ * @return 0 when the socket has the mode asked for, or no mode was asked for.
++ */
++static int socket_apply_mode(socket_config_t* socket, const char* uri) {
++    const char* mode = object_da_string(socket->common.object, "Mode");
++    char* end = NULL;
++    unsigned long bits = 0;
++
++    if((mode == NULL) || (*mode == 0)) {
++        return 0;
++    }
++    bits = strtoul(mode, &end, 8);
++    if((*end != 0) || (bits > 0777)) {
++        SAH_TRACEZ_ERROR(ME, "Mode [%s] is not an octal permission", mode);
++        return -1;
++    }
++    if(chmod(uri, (mode_t) bits) != 0) {
++        SAH_TRACEZ_ERROR(ME, "Could not set mode %s on [%s]: %s", mode, uri, strerror(errno));
++        return -1;
++    }
++    return 0;
++}
++
+ static void socket_close_and_relisten(socket_config_t* socket) {
+     const char* uri = NULL;
+     int res = -1;
+@@ -211,6 +242,11 @@ static void socket_close_and_relisten(socket_config_t* socket) {
+         set_status(&socket->common, INTERCEPTION_ERROR);
+         goto exit;
+     }
++    if(socket_apply_mode(socket, uri) != 0) {
++        imtp_connection_delete(&socket->listen_conn);
++        set_status(&socket->common, INTERCEPTION_ERROR_MISCONFIG);
++        goto exit;
++    }
+ 
+     res = amxo_connection_add(packetinterception_get_parser(), imtp_connection_get_fd(socket->listen_conn),
+                               socket_accept_cb, uri, AMXO_CUSTOM, socket);
+@@ -532,6 +568,11 @@ bool socket_config_activate(socket_config_t* socket) {
+                 set_status(&socket->common, INTERCEPTION_ERROR);
+                 goto exit;
+             }
++            if(socket_apply_mode(socket, uri) != 0) {
++                imtp_connection_delete(&socket->listen_conn);
++                set_status(&socket->common, INTERCEPTION_ERROR_MISCONFIG);
++                goto exit;
++            }
+ 
+             res = amxo_connection_add(packetinterception_get_parser(), imtp_connection_get_fd(socket->listen_conn),
+                                       socket_accept_cb, uri, AMXO_CUSTOM, socket);

@@ -4,6 +4,7 @@
 prplctl wait [SECONDS]        block until the console answers
 prplctl run COMMAND [SECONDS] run COMMAND, print its output, exit with its status
 prplctl put PATH              write stdin to PATH on the device
+prplctl putb PATH             write stdin, any bytes, to PATH on the device
 
 The console is the only way in that needs no network setup on the
 device, so everything the harness configures goes through it. One
@@ -142,6 +143,26 @@ def main():
             command = "cat > '%s' <<'PRPLCTL_EOF'\n%s\nPRPLCTL_EOF" % (sys.argv[2], data.rstrip("\n"))
             with connect() as s:
                 out, rc = run(s, command, 30)
+            if rc != 0:
+                print(out, file=sys.stderr)
+                return rc or 124
+            return 0
+        if verb == "putb" and len(sys.argv) == 3:
+            # The device has no base64 tool but has openssl. The file goes
+            # over in chunks, each one heredoc, so no command is long.
+            import base64
+            text = base64.encodebytes(sys.stdin.buffer.read()).decode()
+            lines = text.splitlines()
+            tmp = sys.argv[2] + ".b64"
+            with connect() as s:
+                out, rc = run(s, ": > '%s'" % tmp, 30)
+                for i in range(0, len(lines), 1000):
+                    chunk = "\n".join(lines[i:i + 1000])
+                    out, rc = run(s, "cat >> '%s' <<'PRPLCTL_EOF'\n%s\nPRPLCTL_EOF" % (tmp, chunk), 60)
+                    if rc != 0:
+                        print(out, file=sys.stderr)
+                        return rc or 124
+                out, rc = run(s, "openssl base64 -d -in '%s' -out '%s' && rm -f '%s'" % (tmp, sys.argv[2], tmp), 60)
             if rc != 0:
                 print(out, file=sys.stderr)
                 return rc or 124

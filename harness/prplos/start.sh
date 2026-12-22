@@ -128,6 +128,10 @@ until [ -f "$LOG/console.log" ]; do sleep 0.2; done
 tail -n +1 -F "$LOG/console.log" &
 
 log "waiting for the console"
+# Nothing is typed until Linux has its console up: on a loaded host GRUB's
+# menu is still showing when the first probe arrives, and a key there
+# drops GRUB to its command line, where the device never boots.
+timeout "${BOOT_TIMEOUT:-300}" sh -c "until grep -q 'Please press Enter to activate this console' '$LOG/console.log'; do sleep 2; done"
 prplctl wait "${BOOT_TIMEOUT:-300}"
 # Services keep starting after the shell is up; the data model is
 # ready when its management objects answer.
@@ -138,6 +142,12 @@ until dev "ubus-cli 'ManagementServer.EnableCWMP?' | grep -q EnableCWMP=" 10 >/d
 # express, so every container fails to start. No ptys means no devpts
 # mount. Apps that need a pty inside their container will not run here.
 dev "sed -i -e 's/^lxc.pty.max = .*/lxc.pty.max = 0/' -e 's/^lxc.tty.max = .*/lxc.tty.max = 0/' /etc/amx/cthulhu-lxc/default.conf && /etc/init.d/cthulhu restart" 60 >/dev/null
+# The software module manager reads its execution environments from
+# Cthulhu, and can lose them when Cthulhu restarts under it: an install
+# then fails with "Unknown Execution Environment". It is restarted after
+# Cthulhu and the environment waited for.
+dev "/etc/init.d/timingila restart" 60 >/dev/null
+until dev "ubus call SoftwareModules.ExecEnv _get '{\"depth\":1}' | grep -q '\"Name\": \"generic\"'" 10 >/dev/null 2>&1; do sleep 2; done
 
 # The device's resolver drops answers in private ranges (DNS rebinding
 # protection), which is every address on a container network. The
@@ -147,6 +157,21 @@ for net in $(ip -4 -o addr show scope global | awk '{print $4}'); do
     cidr=$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_interface(sys.argv[1]).network)' "$net")
     dev "ubus-cli 'DNS.X_PRPLWARE-COM_RebindProtection.IPExceptions.+{Address=\"$cidr\"}'" >/dev/null
 done
+
+# PacketInterception hands an app the packets it asks for on a Unix
+# socket it creates with its process umask, which only that process's
+# user can connect to; an app in an unprivileged container runs as
+# another user and could not connect at all. The plugin is replaced with
+# the same version patched to give the socket the permissions in its
+# Mode parameter. The root filesystem is an overlay, so this is done
+# once per device.
+PI=/usr/local/lib/prplos/packet-interception
+if ! dev "md5sum /usr/lib/amx/packet-interception/packet-interception.so" 20 | grep -q "$(md5sum < $PI/packet-interception.so | cut -d' ' -f1)"; then
+    prplctl putb /usr/lib/amx/packet-interception/packet-interception.so < $PI/packet-interception.so
+    prplctl put /etc/amx/packet-interception/comm-config/comm-config.odl < $PI/comm-config.odl
+    dev "/etc/init.d/packet-interception restart" 60 >/dev/null
+    log "packet-interception patched: Socket.{i}.Mode"
+fi
 
 # The image puller only speaks HTTPS, so a lab registry has a
 # certificate and, usually, a self-signed one. The setting is read-only
