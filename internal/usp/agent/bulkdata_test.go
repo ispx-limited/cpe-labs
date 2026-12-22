@@ -1,12 +1,14 @@
 package agent
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/ispx-limited/cpe-labs/internal/bulkdata"
 	"github.com/ispx-limited/cpe-labs/internal/usp/codec/usp"
 )
 
@@ -39,19 +41,19 @@ func addBulkProfile(t *testing.T, r *Runner, interval string, retain string, ref
 	objs := []*usp.Add_CreateObject{{
 		ObjPath: BulkDataProfilePath,
 		ParamSettings: settings(map[string]string{
-			bulkParamAlias:    bulkTestAlias,
-			bulkParamName:     "tr181-wan",
-			bulkParamEnable:   "true",
-			bulkParamProtocol: BulkDataProtocolUSP,
-			bulkParamEncoding: BulkDataEncodingJSON,
-			bulkParamInterval: interval,
-			bulkParamRetained: retain,
+			"Alias":                         bulkTestAlias,
+			"Name":                          "tr181-wan",
+			"Enable":                        "true",
+			"Protocol":                      bulkdata.ProtocolUSP,
+			"EncodingType":                  bulkdata.EncodingJSON,
+			"ReportingInterval":             interval,
+			"NumberOfRetainedFailedReports": retain,
 		}),
 	}}
 	for _, ref := range refs {
 		objs = append(objs, &usp.Add_CreateObject{
-			ObjPath:       BulkDataProfilePath + `[Alias=="` + bulkTestAlias + `"].` + bulkParamTable,
-			ParamSettings: settings(map[string]string{bulkParamRefName: ref, bulkParamRefRef: ref}),
+			ObjPath:       BulkDataProfilePath + `[Alias=="` + bulkTestAlias + `"].` + "Parameter.",
+			ParamSettings: settings(map[string]string{"Name": ref, "Reference": ref}),
 		})
 	}
 	resp := HandleAdd(r.cfg.Tree, "add-1", &usp.Add{AllowPartial: false, CreateObjs: objs})
@@ -67,6 +69,18 @@ func addBulkProfile(t *testing.T, r *Runner, interval string, retain string, ref
 	}
 	return profilePath
 }
+
+// bulkScheduler sends the runner's profiles over USP and nothing else, the
+// way cpe-sim registers PushBulkData, with ticks a test drives.
+func bulkScheduler(r *Runner) bulkTicker {
+	s := bulkdata.NewScheduler(r.cfg.Tree, r.log)
+	s.Handle(bulkdata.ProtocolUSP, r.PushBulkData)
+	return bulkTicker{s}
+}
+
+type bulkTicker struct{ s *bulkdata.Scheduler }
+
+func (b bulkTicker) tick(now time.Time) { b.s.Tick(context.Background(), now) }
 
 func subscribePush(t *testing.T, r *Runner) {
 	t.Helper()
@@ -102,8 +116,8 @@ func TestEnsureBulkDataMountsCapabilitiesAndTables(t *testing.T) {
 	tree := r.cfg.Tree
 
 	for leaf, want := range map[string]string{
-		"Protocols":              BulkDataProtocolUSP,
-		"EncodingTypes":          BulkDataEncodingJSON,
+		"Protocols":              bulkdata.ProtocolUSP,
+		"EncodingTypes":          bulkdata.EncodingJSON,
 		"MinReportingInterval":   "1",
 		"ProfileNumberOfEntries": "0",
 	} {
@@ -147,7 +161,7 @@ func TestBulkDataProfilePushesDeclaredParametersOnItsInterval(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 	if len(tr.published) != 0 {
@@ -201,14 +215,14 @@ func TestBulkDataNameValuePairKeysOnTheReference(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	profile := addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime")
-	if err := r.cfg.Tree.SetSystem(profile+bulkParamReportFmt, bulkReportFormatNVP); err != nil {
+	if err := r.cfg.Tree.SetSystem(profile+"JSONEncoding.ReportFormat", bulkdata.FormatNameValuePair); err != nil {
 		t.Fatal(err)
 	}
-	if err := r.cfg.Tree.SetSystem(profile+bulkParamReportTS, bulkReportTSISO); err != nil {
+	if err := r.cfg.Tree.SetSystem(profile+"JSONEncoding.ReportTimestamp", bulkdata.TimestampISO8601); err != nil {
 		t.Fatal(err)
 	}
 
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 	c.tick(t0.Add(time.Second))
@@ -226,10 +240,10 @@ func TestBulkDataDisabledProfileNeverPushes(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	profile := addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime")
-	if err := r.cfg.Tree.SetSystem(profile+bulkParamEnable, "false"); err != nil {
+	if err := r.cfg.Tree.SetSystem(profile+"Enable", "false"); err != nil {
 		t.Fatal(err)
 	}
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	for i := 0; i < 5; i++ {
 		c.tick(t0.Add(time.Duration(i) * time.Second))
@@ -243,7 +257,7 @@ func TestBulkDataMissingReferenceIsOmittedNotFatal(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime", "Device.NoSuch.Thing")
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 	c.tick(t0.Add(time.Second))
@@ -291,7 +305,7 @@ func TestBulkDataRetainsFailedReportsAcrossADeadMTP(t *testing.T) {
 	subscribePush(t, r)
 	addBulkProfile(t, r, "1", "2", "Device.DeviceInfo.UpTime")
 
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 
@@ -336,7 +350,7 @@ func TestBulkDataRetainsFailedReportsAcrossADeadMTP(t *testing.T) {
 func TestBulkDataReportWithNoSubscriberIsRetained(t *testing.T) {
 	r, tr := bulkRunner(t)
 	addBulkProfile(t, r, "1", "-1", "Device.DeviceInfo.UpTime")
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 	c.tick(t0.Add(time.Second))
@@ -356,14 +370,14 @@ func TestBulkDataReportWithNoSubscriberIsRetained(t *testing.T) {
 	}
 }
 
-func TestBulkDataUnsupportedTransportIsReportedOnce(t *testing.T) {
+func TestBulkDataAnHTTPProfileIsNotPushedOverUSP(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	profile := addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime")
-	if err := r.cfg.Tree.SetSystem(profile+bulkParamProtocol, "HTTP"); err != nil {
+	if err := r.cfg.Tree.SetSystem(profile+"Protocol", "HTTP"); err != nil {
 		t.Fatal(err)
 	}
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	for i := 0; i < 3; i++ {
 		c.tick(t0.Add(time.Duration(i) * time.Second))
@@ -372,7 +386,7 @@ func TestBulkDataUnsupportedTransportIsReportedOnce(t *testing.T) {
 		t.Fatalf("an HTTP profile pushed over USP")
 	}
 	// Switching it to USP picks it up without recreating the row.
-	if err := r.cfg.Tree.SetSystem(profile+bulkParamProtocol, BulkDataProtocolUSP); err != nil {
+	if err := r.cfg.Tree.SetSystem(profile+"Protocol", bulkdata.ProtocolUSP); err != nil {
 		t.Fatal(err)
 	}
 	c.tick(t0.Add(3 * time.Second))
@@ -386,7 +400,7 @@ func TestBulkDataDeletedProfileStopsPushing(t *testing.T) {
 	r, tr := bulkRunner(t)
 	subscribePush(t, r)
 	profile := addBulkProfile(t, r, "1", "0", "Device.DeviceInfo.UpTime")
-	c := newBulkDataCollector(r)
+	c := bulkScheduler(r)
 	t0 := time.Date(2026, 8, 21, 12, 0, 0, 0, time.UTC)
 	c.tick(t0)
 	c.tick(t0.Add(time.Second))
@@ -401,20 +415,6 @@ func TestBulkDataDeletedProfileStopsPushing(t *testing.T) {
 	}
 	if v, _ := r.cfg.Tree.Get(BulkDataPath + "ProfileNumberOfEntries"); v.Raw != "0" {
 		t.Errorf("ProfileNumberOfEntries = %q after the delete", v.Raw)
-	}
-}
-
-func TestFirstDueFollowsTimeReference(t *testing.T) {
-	ref := time.Date(2026, 1, 1, 0, 0, 30, 0, time.UTC)
-	spec := &bulkDataSpec{interval: time.Minute, timeRef: ref}
-	now := time.Date(2026, 8, 21, 12, 0, 10, 0, time.UTC)
-	got := firstDue(now, spec)
-	want := time.Date(2026, 8, 21, 12, 0, 30, 0, time.UTC)
-	if !got.Equal(want) {
-		t.Errorf("firstDue = %v, want the next boundary %v", got, want)
-	}
-	if got := firstDue(now, &bulkDataSpec{interval: time.Minute}); !got.Equal(now.Add(time.Minute)) {
-		t.Errorf("without a reference, firstDue = %v, want one interval out", got)
 	}
 }
 
@@ -434,7 +434,7 @@ func TestExpandSearchPathExpressions(t *testing.T) {
 		BulkDataProfilePath + `[garbage].`:                                       nil,
 	}
 	for path, want := range cases {
-		got := ExpandSearchPath(tree, path)
+		got := tree.ExpandSearchPath(path)
 		if strings.Join(got, ",") != strings.Join(want, ",") {
 			t.Errorf("ExpandSearchPath(%q) = %v, want %v", path, got, want)
 		}
@@ -458,7 +458,7 @@ func TestHandleSetAppliesThroughASearchPath(t *testing.T) {
 	profile := addBulkProfile(t, r, "60", "0")
 	resp := HandleSet(r.cfg.Tree, "set-1", &usp.Set{UpdateObjs: []*usp.Set_UpdateObject{{
 		ObjPath:       BulkDataProfilePath + `[Alias=="` + bulkTestAlias + `"].`,
-		ParamSettings: []*usp.Set_UpdateParamSetting{{Param: bulkParamInterval, Value: "30", Required: true}},
+		ParamSettings: []*usp.Set_UpdateParamSetting{{Param: "ReportingInterval", Value: "30", Required: true}},
 	}}})
 	res := resp.GetBody().GetResponse().GetSetResp().GetUpdatedObjResults()[0]
 	ok := res.GetOperStatus().GetOperSuccess()
@@ -468,7 +468,7 @@ func TestHandleSetAppliesThroughASearchPath(t *testing.T) {
 	if got := ok.GetUpdatedInstResults()[0].GetAffectedPath(); got != profile {
 		t.Errorf("affected path = %q, want %q", got, profile)
 	}
-	if v, _ := r.cfg.Tree.Get(profile + bulkParamInterval); v.Raw != "30" {
+	if v, _ := r.cfg.Tree.Get(profile + "ReportingInterval"); v.Raw != "30" {
 		t.Errorf("ReportingInterval = %q after Set, want 30", v.Raw)
 	}
 }

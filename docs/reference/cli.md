@@ -9,7 +9,7 @@ The CLI is parsed by `internal/cpeconfig`. Unknown flags, unknown YAML keys, and
 | Flag | Env | YAML | Notes |
 | --- | --- | --- | --- |
 | `--profile` | `CPE_SIM_PROFILE` | `profile` | Path to a YAML/JSON profile file or directory of YAML files. No built-in fallback; the simulator is vendor-neutral and will not assume a data model. |
-| `--acs-url` | `CPE_SIM_ACS_URL` | `acsURL` | The ACS's CWMP endpoint. Required for TR-069 mode. |
+| `--acs-url` | `CPE_SIM_ACS_URL` | `acsURL` | The ACS's CWMP endpoint. Required for TR-069 mode; one of it, `--usp-broker` or `--standalone` is needed. |
 
 For TR-369 (USP) mode, `--acs-url` may be omitted as long as `--usp-broker` is set; see [USP Agent](../guides/usp.md).
 
@@ -48,6 +48,8 @@ See [Local Control](../guides/local-control.md).
 | Flag | Env | YAML | Default | Notes |
 | --- | --- | --- | --- | --- |
 | `--seed` | `CPE_SIM_SEED` | `seed` | `0` | Root RNG seed for jitter, generators, and per-CPE streams. `0` derives from `time.Now().UnixNano()` and is logged as `root_seed=<N>`. |
+| `--history` | `CPE_SIM_HISTORY` | `history` | `0` | Start each CPE as if it had been running this long (at most `744h`): its generators run through the span on a simulated clock, and its HTTP Bulk Data profiles deliver the span's reports as retained reports on first contact, each with its own `CollectionTime`. A collector started from empty then shows that much history. |
+| `--standalone` | `CPE_SIM_STANDALONE` | `standalone` | `false` | Run with no ACS and no USP controller: only the generators and the HTTP Bulk Data profiles, which post to their collector directly. Refused together with `--acs-url` or `--usp-broker`. |
 | `--fleet-offset` | `CPE_SIM_FLEET_OFFSET` | `fleetOffset` | `fleet.offset` from the profile, else `0` | Shifts every instance index this process produces, so N processes running one profile carve disjoint fleets. Serials, placeholders, pool allocations, the `cpe-N` log id and the per-CPE RNG streams all move with it. Must be `>= 0`. See [Running a large fleet](../guides/large-fleets.md). |
 | `--boot-ramp` | `CPE_SIM_BOOT_RAMP` | `bootRamp` | `eventSchedule.bootRamp` from the profile, else `0` | Spreads the fleet's bootstrap Informs evenly across this window: CPE k of N starts at `bootDelay + k*ramp/N`. `0` bootstraps the whole fleet at once. Go duration syntax. |
 | `--concurrency` | `CPE_SIM_CONCURRENCY` | `concurrency` | `1` | Reserved for parallel session control. Nothing reads it today; `fleet.count` from the profile is the per-CPE count. |

@@ -1,0 +1,73 @@
+# What the gateway measures beyond Wi-Fi: the last IP ping diagnostic's
+# result, its load averages and where each port sits in the bridge.
+
+groups:
+  - prefix: Device.IP.Diagnostics.IPPing
+    parameters:
+      - path: DiagnosticsState
+        value: "Complete"
+        writable: true
+      - path: Host
+        value: "192.0.2.1"
+        writable: true
+      - path: NumberOfRepetitions
+        type: xsd:unsignedInt
+        value: "12"
+        writable: true
+      - path: SuccessCount
+        type: xsd:unsignedInt
+        value: "12"
+      # A probe is lost now and then, not every few minutes.
+      - path: FailureCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator:
+          type: enum
+          interval: 60s
+          mode: random
+          values: ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0",
+                   "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "2"]
+      # Microseconds: a steady line that queues a little in the evening.
+      - path: AverageResponseTimeDetailed
+        type: xsd:unsignedInt
+        value: "6200"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 3500, max: 60000, stepMax: 500, center: 6500, pull: 0.3, daily: 0.04, vary: 26000}
+      - path: MinimumResponseTimeDetailed
+        type: xsd:unsignedInt
+        value: "4900"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 3000, max: 9000, stepMax: 200, center: 5000, pull: 0.3}
+      - path: MaximumResponseTimeDetailed
+        type: xsd:unsignedInt
+        value: "11000"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 120000, stepMax: 3000, center: 12000, pull: 0.3, daily: 0.06}
+
+  - prefix: Device.DeviceInfo
+    parameters:
+      - path: X_00005E_LoadAverage
+        value: "0.42 0.51 0.48"
+        writable: true
+        generator:
+          type: enum
+          interval: 60s
+          mode: random
+          values: ["0.31 0.40 0.45", "0.42 0.51 0.48", "0.58 0.55 0.50", "0.77 0.62 0.53", "1.12 0.80 0.61", "0.36 0.44 0.47"]
+
+  - prefix: Device.Ethernet.Interface.2
+    parameters:
+      - path: X_00005E_BridgePort
+        type: xsd:unsignedInt
+        value: "2"
+  - prefix: Device.Ethernet.Interface.3
+    parameters:
+      - path: X_00005E_BridgePort
+        type: xsd:unsignedInt
+        value: "3"
+  - prefix: Device.Ethernet.Interface.4
+    parameters:
+      - path: X_00005E_BridgePort
+        type: xsd:unsignedInt
+        value: "4"

@@ -1,0 +1,1323 @@
+# Device.WiFi.*: a 2.4 GHz and a 5 GHz radio, a client network on each
+# and a 5 GHz backhaul network for an extender, with their clients.
+#
+# Every gauge is pulled towards a typical level and moves with the day:
+# a radio's load and a client's traffic rise into the evening, signal
+# and noise wander a few dB about where they sit. Counters climb faster
+# in the evening for the same reason.
+
+parameters:
+  - path: Device.WiFi.RadioNumberOfEntries
+    type: xsd:unsignedInt
+    value: "2"
+  - path: Device.WiFi.SSIDNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+  - path: Device.WiFi.AccessPointNumberOfEntries
+    type: xsd:unsignedInt
+    value: "3"
+
+objects:
+  - path: Device.WiFi.Radio
+    instances: 2
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: Status
+        value: "Up"
+      - path: Name
+        value: "radio{i}"
+      - path: AutoChannelEnable
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: AutoChannelSupported
+        type: xsd:boolean
+        value: "true"
+      - path: SupportedStandards
+        value: "b,g,n,ac,ax"
+      - path: TransmitPower
+        type: xsd:int
+        value: "100"
+        writable: true
+      - path: RegulatoryDomain
+        value: "GB"
+        writable: true
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 40000000, jitter: 0.7, daily: 0.85}
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 6000000, jitter: 0.7, daily: 0.85}
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 30000, jitter: 0.7, daily: 0.85}
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 9000, jitter: 0.7, daily: 0.85}
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 4, jitter: 1, daily: 0.6}
+      - path: Stats.ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 12, jitter: 1, daily: 0.5}
+      - path: Stats.PLCPErrorCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 90, jitter: 0.9, daily: 0.5}
+      - path: Stats.FCSErrorCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 400, jitter: 0.9, daily: 0.5}
+      - path: Stats.Noise
+        type: xsd:int
+        value: "-91"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -99, max: -70, stepMax: 1, center: -91, pull: 0.4}
+      - path: X_00005E_NoCategory
+        type: xsd:unsignedInt
+        value: "2"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 40, stepMax: 2, center: 2, pull: 0.4}
+      - path: X_00005E_Idle
+        type: xsd:unsignedInt
+        value: "72"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 5, max: 98, stepMax: 3, center: 72, pull: 0.2, daily: 0.3}
+      - path: X_00005E_Glitch
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 900, jitter: 0.9, daily: 0.5}
+      - path: X_00005E_Retransmissions
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 1500, jitter: 0.8, daily: 0.8}
+
+  - path: Device.WiFi.SSID
+    instances: 3
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: Status
+        value: "Up"
+      - path: Name
+        value: "wl{i}"
+      - path: BSSID
+        value: "{cpe:mac:3}"
+      - path: MACAddress
+        value: "{cpe:mac:3}"
+
+  - path: Device.WiFi.AccessPoint
+    instances: 3
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: Status
+        value: "Enabled"
+      - path: SSIDReference
+        value: "Device.WiFi.SSID.{i}"
+        writable: true
+      - path: SSIDAdvertisementEnabled
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: MaxAssociatedDevices
+        type: xsd:unsignedInt
+        value: "64"
+        writable: true
+
+  - path: Device.DeviceInfo.TemperatureStatus.TemperatureSensor
+    instances: 2
+    parameters:
+      - path: Enable
+        type: xsd:boolean
+        value: "true"
+        writable: true
+      - path: Status
+        value: "Enabled"
+      - path: Name
+        value: "radio{i}"
+      - path: Value
+        type: xsd:int
+        value: "50"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 35, max: 80, stepMax: 1, center: 52, pull: 0.15, daily: 0.25}
+
+  # ---- 2.4 GHz clients ----
+  - path: Device.WiFi.AccessPoint.1.AssociatedDevice
+    instances: 7
+    parameters:
+      - path: X_00005E_Band
+        value: "2.4G"
+      - path: X_00005E_Chanspec
+        value: "6/20"
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:01:00:{i}"
+      - path: AuthenticationState
+        type: xsd:boolean
+        value: "true"
+      - path: OperatingStandard
+        value: "{cpe:rpick:ax,ax,n}"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-60"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -88, max: -35, stepMax: 2, center: -60, pull: 0.2, vary: 16}
+      - path: Noise
+        type: xsd:int
+        value: "-89"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -98, max: -75, stepMax: 1, center: -89, pull: 0.4}
+      - path: SNR
+        type: xsd:int
+        value: "32"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 32, pull: 0.2}
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "172080"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 286800, stepMax: 23900, center: 172080, pull: 0.25}
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "143400"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 286800, stepMax: 23900, center: 143400, pull: 0.25}
+      - path: MaxSupportedDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "286800"
+      - path: MaxSupportedDataUplinkRate
+        type: xsd:unsignedInt
+        value: "286800"
+      - path: MaxSupportedBandwidth
+        value: "20MHz"
+      - path: Retransmissions
+        type: xsd:unsignedInt
+        value: "6"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 100, stepMax: 3, center: 11, pull: 0.3, daily: 0.1}
+      - path: AssociationTime
+        type: xsd:dateTime
+        value: "{cpe:ago:14400}"
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 1500000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 300000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 1200, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 400, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.5}
+      - path: Stats.ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 1, jitter: 1, daily: 0.5}
+      - path: Stats.RetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 160, jitter: 0.9, daily: 0.8}
+      - path: Stats.FailedRetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 3, jitter: 1, daily: 0.6}
+      - path: X_00005E_TxMCS
+        type: xsd:int
+        value: "7"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 11, stepMax: 1, center: 7, pull: 0.25}
+      - path: X_00005E_TxNSS
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_Bandwidth
+        type: xsd:unsignedInt
+        value: "20"
+      - path: X_00005E_MaxMCS
+        value: "11,11"
+      - path: X_00005E_AirtimeUse
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 4, pull: 0.25, daily: 0.12}
+      - path: X_00005E_IdleSeconds
+        type: xsd:unsignedInt
+        value: "4"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 120, stepMax: 8, center: 6, pull: 0.3}
+      - path: X_00005E_Capabilities
+        value: "WME N_CAP HE_CAP AMPDU AMSDU"
+      - path: X_00005E_PacketsDropped
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.9}
+      - path: X_00005E_PacketsQueued
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 400, stepMax: 6, center: 4, pull: 0.4, daily: 0.02}
+      - path: X_00005E_Disassociations
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_Deauthentications
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_LinkQuality
+        type: xsd:unsignedInt
+        value: "86"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
+      - path: X_00005E_ConnectedSeconds
+        type: xsd:unsignedInt
+        value: "{i}7340"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
+
+  # ---- 5 GHz clients ----
+  - path: Device.WiFi.AccessPoint.2.AssociatedDevice
+    instances: 10
+    parameters:
+      - path: X_00005E_Band
+        value: "5G"
+      - path: X_00005E_Chanspec
+        value: "100/80"
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:02:00:{i}"
+      - path: AuthenticationState
+        type: xsd:boolean
+        value: "true"
+      - path: OperatingStandard
+        value: "{cpe:rpick:ax,ax,ax,ac}"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-54"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -88, max: -35, stepMax: 2, center: -54, pull: 0.2, vary: 16}
+      - path: Noise
+        type: xsd:int
+        value: "-92"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -98, max: -75, stepMax: 1, center: -92, pull: 0.4}
+      - path: SNR
+        type: xsd:int
+        value: "32"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 32, pull: 0.2}
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "720600"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 1201000, stepMax: 100083, center: 720600, pull: 0.25}
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "600500"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 1201000, stepMax: 100083, center: 600500, pull: 0.25}
+      - path: MaxSupportedDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "1201000"
+      - path: MaxSupportedDataUplinkRate
+        type: xsd:unsignedInt
+        value: "1201000"
+      - path: MaxSupportedBandwidth
+        value: "80MHz"
+      - path: Retransmissions
+        type: xsd:unsignedInt
+        value: "6"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 100, stepMax: 3, center: 6, pull: 0.3, daily: 0.1}
+      - path: AssociationTime
+        type: xsd:dateTime
+        value: "{cpe:ago:14400}"
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 9000000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 900000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 7000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 1500, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.5}
+      - path: Stats.ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 1, jitter: 1, daily: 0.5}
+      - path: Stats.RetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 420, jitter: 0.9, daily: 0.8}
+      - path: Stats.FailedRetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 3, jitter: 1, daily: 0.6}
+      - path: X_00005E_TxMCS
+        type: xsd:int
+        value: "9"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 11, stepMax: 1, center: 9, pull: 0.25}
+      - path: X_00005E_TxNSS
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_Bandwidth
+        type: xsd:unsignedInt
+        value: "80"
+      - path: X_00005E_MaxMCS
+        value: "11,11"
+      - path: X_00005E_AirtimeUse
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 4, pull: 0.25, daily: 0.12}
+      - path: X_00005E_IdleSeconds
+        type: xsd:unsignedInt
+        value: "4"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 120, stepMax: 8, center: 6, pull: 0.3}
+      - path: X_00005E_Capabilities
+        value: "WME N_CAP HE_CAP AMPDU AMSDU"
+      - path: X_00005E_PacketsDropped
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.9}
+      - path: X_00005E_PacketsQueued
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 400, stepMax: 6, center: 4, pull: 0.4, daily: 0.02}
+      - path: X_00005E_Disassociations
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_Deauthentications
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_LinkQuality
+        type: xsd:unsignedInt
+        value: "86"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
+      - path: X_00005E_ConnectedSeconds
+        type: xsd:unsignedInt
+        value: "{i}7340"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
+
+  # ---- 5 GHz backhaul: the extender clients ----
+  - path: Device.WiFi.AccessPoint.3.AssociatedDevice
+    instances: 1
+    parameters:
+      - path: X_00005E_Band
+        value: "5G"
+      - path: X_00005E_Chanspec
+        value: "100/80"
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:03:00:{i}"
+      - path: AuthenticationState
+        type: xsd:boolean
+        value: "true"
+      - path: OperatingStandard
+        value: "{cpe:rpick:ax,ax,ax,ac}"
+      - path: SignalStrength
+        type: xsd:int
+        value: "-54"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -88, max: -35, stepMax: 2, center: -54, pull: 0.2, vary: 16}
+      - path: Noise
+        type: xsd:int
+        value: "-89"
+        writable: true
+        generator: {type: drift, interval: 60s, min: -98, max: -75, stepMax: 1, center: -92, pull: 0.4}
+      - path: SNR
+        type: xsd:int
+        value: "32"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 32, pull: 0.2}
+      - path: LastDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "720600"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 1201000, stepMax: 100083, center: 720600, pull: 0.25}
+      - path: LastDataUplinkRate
+        type: xsd:unsignedInt
+        value: "600500"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 6000, max: 1201000, stepMax: 100083, center: 600500, pull: 0.25}
+      - path: MaxSupportedDataDownlinkRate
+        type: xsd:unsignedInt
+        value: "1201000"
+      - path: MaxSupportedDataUplinkRate
+        type: xsd:unsignedInt
+        value: "1201000"
+      - path: MaxSupportedBandwidth
+        value: "80MHz"
+      - path: Retransmissions
+        type: xsd:unsignedInt
+        value: "6"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 100, stepMax: 3, center: 6, pull: 0.3, daily: 0.1}
+      - path: AssociationTime
+        type: xsd:dateTime
+        value: "{cpe:ago:14400}"
+      - path: Stats.BytesSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 9000000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.BytesReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 900000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsSent
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 7000, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.PacketsReceived
+        type: xsd:unsignedLong
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 9000000000000000000, step: 1500, jitter: 0.9, daily: 0.9, vary: 0.7}
+      - path: Stats.ErrorsSent
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.5}
+      - path: Stats.ErrorsReceived
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 1, jitter: 1, daily: 0.5}
+      - path: Stats.RetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 420, jitter: 0.9, daily: 0.8}
+      - path: Stats.FailedRetransCount
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 3, jitter: 1, daily: 0.6}
+      - path: X_00005E_TxMCS
+        type: xsd:int
+        value: "9"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 11, stepMax: 1, center: 9, pull: 0.25}
+      - path: X_00005E_TxNSS
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_Bandwidth
+        type: xsd:unsignedInt
+        value: "80"
+      - path: X_00005E_MaxMCS
+        value: "11,11"
+      - path: X_00005E_AirtimeUse
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 60, stepMax: 2, center: 4, pull: 0.25, daily: 0.12}
+      - path: X_00005E_IdleSeconds
+        type: xsd:unsignedInt
+        value: "4"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 120, stepMax: 8, center: 6, pull: 0.3}
+      - path: X_00005E_Capabilities
+        value: "WME N_CAP HE_CAP AMPDU AMSDU DWDS_ACTIVE MAP"
+      - path: X_00005E_PacketsDropped
+        type: xsd:unsignedInt
+        value: "0"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 2, jitter: 1, daily: 0.9}
+      - path: X_00005E_PacketsQueued
+        type: xsd:unsignedInt
+        value: "3"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 400, stepMax: 6, center: 4, pull: 0.4, daily: 0.02}
+      - path: X_00005E_Disassociations
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_Deauthentications
+        type: xsd:unsignedInt
+        value: "0"
+      - path: X_00005E_LinkQuality
+        type: xsd:unsignedInt
+        value: "86"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 10, max: 100, stepMax: 3, center: 86, pull: 0.2}
+      - path: X_00005E_ConnectedSeconds
+        type: xsd:unsignedInt
+        value: "{i}7340"
+        writable: true
+        generator: {type: counter, interval: 60s, min: 0, max: 4294967295, step: 60}
+
+  # Wi-Fi Data Elements: each radio's airtime, linearly scaled so 255 is
+  # all of it, and what its last scan found on every channel.
+  - path: Device.WiFi.DataElements.Network.Device.1.Radio
+    instances: 2
+    parameters:
+      - path: ID
+        value: "{cpe:mac:3}"
+      - path: Enabled
+        type: xsd:boolean
+        value: "true"
+      - path: Noise
+        type: xsd:unsignedInt
+        value: "45"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 220, stepMax: 2, center: 44, pull: 0.3}
+      - path: Utilization
+        type: xsd:unsignedInt
+        value: "60"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 8, center: 70, pull: 0.2, daily: 0.4, vary: 110}
+      - path: Transmit
+        type: xsd:unsignedInt
+        value: "20"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 5, center: 22, pull: 0.25, daily: 0.15}
+      - path: ReceiveSelf
+        type: xsd:unsignedInt
+        value: "8"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 120, stepMax: 3, center: 8, pull: 0.25, daily: 0.05}
+      - path: ReceiveOther
+        type: xsd:unsignedInt
+        value: "30"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 6, center: 34, pull: 0.2, daily: 0.25, vary: 70}
+
+  - path: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan
+    instances: 13
+    parameters:
+      - path: Utilization
+        type: xsd:unsignedInt
+        value: "20"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+      - path: Noise
+        type: xsd:unsignedInt
+        value: "40"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 2, center: 40, pull: 0.3}
+      - path: ScanStatus
+        value: "Success"
+
+  - path: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan
+    instances: 18
+    parameters:
+      - path: Utilization
+        type: xsd:unsignedInt
+        value: "20"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+      - path: Noise
+        type: xsd:unsignedInt
+        value: "40"
+        writable: true
+        generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 2, center: 40, pull: 0.3}
+      - path: ScanStatus
+        value: "Success"
+
+  # The bridge's forwarding table: the wired clients, by the LAN port
+  # each is behind (a port's number is Ethernet.Interface.{i}.X_00005E_BridgePort).
+  # The bridge's forwarding table: wired devices by the LAN port they are
+  # behind, and on the backhaul's port (8) what is behind the extender.
+  - path: Device.X_00005E_Bridge.Host
+    instances: 6
+    parameters:
+      - path: Bridge
+        value: "br-lan"
+      - path: Local
+        type: xsd:boolean
+        value: "false"
+
+groups:
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.1
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: commute, share: 0.85}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.2
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.6}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.3
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.8}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.4
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.5}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.5
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.6}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.6
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: daytime, share: 0.4}
+  - prefix: Device.WiFi.AccessPoint.1.AssociatedDevice.7
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: school, share: 0.45}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.1
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: commute, share: 0.95}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.2
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: commute, share: 0.7}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.3
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.6}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.4
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: daytime, share: 0.8}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.5
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.9}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.6
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.6}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.7
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.45}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.8
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: school, share: 0.4}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.9
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: commute, share: 0.35}
+  - prefix: Device.WiFi.AccessPoint.2.AssociatedDevice.10
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: visitor, share: 0.5}
+  - prefix: Device.WiFi.AccessPoint.3.AssociatedDevice.1
+    parameters:
+      - path: Active
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.4, group: extender}
+  - prefix: Device.WiFi.Radio.1
+    parameters:
+      - path: OperatingFrequencyBand
+        value: "2.4GHz"
+      - path: SupportedFrequencyBands
+        value: "2.4GHz"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "{cpe:rpick:1,6,11,6,11,1,6}"
+      - path: OperatingChannelBandwidth
+        value: "20MHz"
+      - path: CurrentOperatingChannelBandwidth
+        value: "20MHz"
+      - path: PossibleChannels
+        value: "1-13"
+      - path: OperatingStandards
+        value: "b,g,n,ax"
+      - path: X_00005E_TxChains
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_RxChains
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_DFSState
+        value: ""
+      - path: X_00005E_RadarChannels
+        value: ""
+  - prefix: Device.WiFi.Radio.2
+    parameters:
+      - path: OperatingFrequencyBand
+        value: "5GHz"
+      - path: SupportedFrequencyBands
+        value: "5GHz"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "{cpe:rpick:36,44,52,100,149,36,149,100}"
+      - path: OperatingChannelBandwidth
+        value: "80MHz"
+      - path: CurrentOperatingChannelBandwidth
+        value: "80MHz"
+      - path: PossibleChannels
+        value: "36-64,100-140"
+      - path: OperatingStandards
+        value: "a,n,ac,ax"
+      - path: X_00005E_TxChains
+        type: xsd:unsignedInt
+        value: "4"
+      - path: X_00005E_RxChains
+        type: xsd:unsignedInt
+        value: "4"
+      - path: X_00005E_DFSState
+        value: "In-Service Monitoring"
+      - path: X_00005E_RadarChannels
+        value: "52-64,100-140"
+  - prefix: Device.WiFi.SSID.1
+    parameters:
+      - path: LowerLayers
+        value: "Device.WiFi.Radio.1"
+      - path: SSID
+        value: "Home-{cpe:hex:4}"
+      - path: X_00005E_Role
+        value: "Fronthaul-BSS"
+      - path: X_00005E_MultiAP
+        value: "0x1"
+  - prefix: Device.WiFi.AccessPoint.1
+    parameters:
+      - path: AssociatedDeviceNumberOfEntries
+        type: xsd:unsignedInt
+        value: "3"
+  - prefix: Device.WiFi.AccessPoint.1.Security
+    parameters:
+      - path: ModeEnabled
+        value: "WPA3-Personal-Transition"
+      - path: ModesSupported
+        value: "None,WPA2-Personal,WPA3-Personal,WPA3-Personal-Transition"
+  - prefix: Device.WiFi.SSID.2
+    parameters:
+      - path: LowerLayers
+        value: "Device.WiFi.Radio.2"
+      - path: SSID
+        value: "Home-{cpe:hex:4}"
+      - path: X_00005E_Role
+        value: "Fronthaul-BSS"
+      - path: X_00005E_MultiAP
+        value: "0x1"
+  - prefix: Device.WiFi.AccessPoint.2
+    parameters:
+      - path: AssociatedDeviceNumberOfEntries
+        type: xsd:unsignedInt
+        value: "5"
+  - prefix: Device.WiFi.AccessPoint.2.Security
+    parameters:
+      - path: ModeEnabled
+        value: "WPA3-Personal-Transition"
+      - path: ModesSupported
+        value: "None,WPA2-Personal,WPA3-Personal,WPA3-Personal-Transition"
+  - prefix: Device.WiFi.SSID.3
+    parameters:
+      - path: X_00005E_BridgePort
+        type: xsd:unsignedInt
+        value: "8"
+      - path: LowerLayers
+        value: "Device.WiFi.Radio.2"
+      - path: SSID
+        value: "bh-{cpe:hex:4}"
+      - path: X_00005E_Role
+        value: "Backhaul-BSS"
+      - path: X_00005E_MultiAP
+        value: "0x2"
+  - prefix: Device.WiFi.AccessPoint.3
+    parameters:
+      - path: AssociatedDeviceNumberOfEntries
+        type: xsd:unsignedInt
+        value: "1"
+  - prefix: Device.WiFi.AccessPoint.3.Security
+    parameters:
+      - path: ModeEnabled
+        value: "WPA3-Personal"
+      - path: ModesSupported
+        value: "None,WPA2-Personal,WPA3-Personal,WPA3-Personal-Transition"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.1
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "1"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "3"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.2
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "2"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.3
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "3"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.4
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "4"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "1"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.5
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "5"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.6
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "6"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "2"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.7
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "7"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.8
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "8"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.9
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "9"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.10
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "10"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.11
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "11"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "4"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.12
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "12"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.13
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "13"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.1
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "36"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "2"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.2
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "40"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.3
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "44"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "1"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.4
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "48"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.5
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "52"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "1"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.6
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "56"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.7
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "60"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.8
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "64"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.9
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "100"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "2"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.10
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "104"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.11
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "108"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.12
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "112"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.13
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "116"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.14
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "132"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.15
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "149"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "3"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.16
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "153"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.17
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "157"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "1"
+  - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.18
+    parameters:
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "161"
+      - path: NeighborBSSNumberOfEntries
+        type: xsd:unsignedInt
+        value: "0"
+  - prefix: Device.WiFi.Radio.1.X_00005E_ChannelChange.1
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:432000}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "1"
+      - path: Reason
+        value: "Initial"
+  - prefix: Device.WiFi.Radio.1.X_00005E_ChannelChange.2
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:172800}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "11"
+      - path: Reason
+        value: "Interference"
+  - prefix: Device.WiFi.Radio.1.X_00005E_ChannelChange.3
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:9000}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "{cpe:rpick:1,6,11,6,11,1,6}"
+      - path: Reason
+        value: "Interference"
+  - prefix: Device.WiFi.Radio.2.X_00005E_ChannelChange.1
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:518400}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "36"
+      - path: Reason
+        value: "Initial"
+  - prefix: Device.WiFi.Radio.2.X_00005E_ChannelChange.2
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:259200}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "52"
+      - path: Reason
+        value: "Interference"
+  - prefix: Device.WiFi.Radio.2.X_00005E_ChannelChange.3
+    parameters:
+      - path: Time
+        type: xsd:dateTime
+        value: "{cpe:ago:40000}"
+      - path: Channel
+        type: xsd:unsignedInt
+        value: "{cpe:rpick:36,44,52,100,149,36,149,100}"
+      - path: Reason
+        value: "DFS"
+  - prefix: Device.X_00005E_Bridge.Host.1
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0e:00:01"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "2"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: always, share: 0.5}
+  - prefix: Device.X_00005E_Bridge.Host.2
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0e:00:02"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "3"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: daytime, share: 0.6}
+  - prefix: Device.X_00005E_Bridge.Host.3
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0e:00:03"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "3"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.5}
+  - prefix: Device.X_00005E_Bridge.Host.4
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:01"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "8"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.4, group: extender}
+  - prefix: Device.X_00005E_Bridge.Host.5
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:02"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "8"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: commute, share: 0.4, group: extender}
+  - prefix: Device.X_00005E_Bridge.Host.6
+    parameters:
+      - path: MACAddress
+        value: "02:5e:{cpe:hex:2}:0b:00:03"
+      - path: Port
+        type: xsd:unsignedInt
+        value: "8"
+      - path: X_00005E_Present
+        type: xsd:boolean
+        value: "true"
+        writable: true
+        generator: {type: presence, interval: 60s, pattern: evening, share: 0.4, group: extender}
+  - prefix: Device.WiFi.DataElements.Network.Device.1
+    parameters:
+      - path: ID
+        value: "{cpe:mac:3}"

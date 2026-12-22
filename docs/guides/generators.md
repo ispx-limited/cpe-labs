@@ -2,7 +2,7 @@
 
 Generators mutate parameter-tree leaves on their own profile-fixed interval, independent of the periodic Inform timer. The next periodic Inform reads the current value via the existing `Tree.Get` path, so the ACS sees moving data without any extra wiring.
 
-Five kinds: counter, drift, enum, uptime, wallclock. All inline on a parameter, all targetable via `parameters:` / `objects:` / `groups:` blocks.
+Six kinds: counter, drift, enum, presence, uptime, wallclock. All inline on a parameter, all targetable via `parameters:` / `objects:` / `groups:` blocks.
 
 ## Inline generator block
 
@@ -64,6 +64,7 @@ generator:
 - **Behavior**: each tick reads current Raw, advances by `step ± jitter*step` (uniform random from per-CPE RNG), wraps `max -> min` when over.
 - **Recovers from SPV-clobber**: if an ACS SPVs the leaf outside `[min, max]`, the next tick clamps to `min` and proceeds.
 - **Validation**: `step > 0`, `min < max`, `jitter ∈ [0, 1]`, and `max` no higher than the target leaf's type holds: 4294967295 for `xsd:unsignedInt`, 9223372036854775807 (the largest a profile can write) for `xsd:unsignedLong`. A TR-181 byte counter is an `xsd:unsignedLong`, so a counter on one runs past 2^32 the way the device's does.
+- **`daily`** (optional, `[0, 1]`): the step follows the time of day, scaled from `1 - daily` at 08:00 to `1 + daily` at 20:00 in the simulator's local time (set `TZ`). A home's traffic climbs into the evening and falls away overnight, and a counter with `daily: 0.8` draws that instead of a straight line.
 
 ## drift
 
@@ -78,10 +79,17 @@ generator:
   stepMax: 3               # max |delta| per tick
 ```
 
-- **Target leaf**: `xsd:int` (signed; supports negative gauges like RSSI), writable.
+- **Target leaf**: `xsd:int` (signed; supports negative gauges like RSSI), or `xsd:unsignedInt` with `min >= 0` (TR-181 types many gauges unsigned: a channel's utilisation, CPU%), writable.
 - **Behavior**: each tick picks a uniform delta in `[-stepMax, +stepMax]` and adds it to the current value, clamping to `[min, max]`.
+- **`center` and `pull`** (optional): with `pull` above 0, each tick also moves the value `pull` of the way back to `center` (default the middle of the band). A free walk ends up at a bound sooner or later; a client's signal or a noise floor wanders a few dB about where it sits, and `pull: 0.2` draws that.
+- **`vary`** (optional): moves `center` once per CPE by up to `vary` either way, so a fleet's homes sit at different levels.
+- **`daily`** (optional, `[0, 1]`, needs `pull`): moves `center` through the day by up to `daily` of half the band, lowest at 08:00 and highest at 20:00 local time. A radio's load and temperature rise into the evening.
 - **Recovers from SPV-clobber**: out-of-band values clamp to the nearest bound on the next tick.
-- **Validation**: `min < max`, `stepMax > 0`.
+- **Validation**: `min < max`, `stepMax > 0`, `center` inside the band, `pull` and `daily` in `[0, 1]`.
+
+```yaml
+generator: {type: drift, interval: 60s, min: -88, max: -35, stepMax: 2, center: -55, pull: 0.2}
+```
 
 ## enum
 
@@ -95,10 +103,23 @@ generator:
   mode: cycle                       # default; alt: random
 ```
 
-- **Target leaf**: `xsd:string`, writable.
+- **Target leaf**: `xsd:string`, `xsd:boolean`, `xsd:int` or `xsd:unsignedInt`, writable. On a number, repeated values weight it: a count that is nearly always 0 is forty values, two of them not 0.
 - **Behavior (cycle)**: walks `values` in order, wrapping to the first when the end is reached. Per-generator state, so duplicate entries advance correctly.
 - **Behavior (random)**: each tick picks uniformly from `values`. Repeated entries weight the distribution.
 - **Validation**: `values` non-empty, `mode ∈ {cycle, random}`.
+
+## presence
+
+Whether a home's device is connected, on a daily pattern. Models a WiFi client coming and going: an `AssociatedDevice.{i}.Active`.
+
+```yaml
+generator: {type: presence, interval: 60s, pattern: commute, share: 0.7}
+```
+
+- **Target leaf**: `xsd:boolean`, writable.
+- **`pattern`**: when the device is home and on, in the simulator's local time: `always`, `commute` (out 08:00 to 17:30 on weekdays), `school` (out 08:30 to 15:30 on weekdays), `evening` (17:00 to 23:30, and from 10:00 at weekends), `daytime` (off overnight) or `visitor` (some afternoons a week). Each device's day is shifted by up to an hour, so a home's phones do not all leave on the same minute.
+- **`share`** (`[0, 1]`, default 1): the chance the device is in a given CPE's home at all, decided once per CPE. A fleet's homes then have different devices.
+- **`group`**: rows with the same group decide `share` together, so an extender and the devices behind it are in the same homes.
 
 ## uptime
 

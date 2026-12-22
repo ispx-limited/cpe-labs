@@ -3,8 +3,10 @@ package generators
 import (
 	"errors"
 	"fmt"
+	"math"
 	"math/rand" //nolint:gosec // behavior randomness, not security
 	"strconv"
+	"time"
 
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
 )
@@ -24,6 +26,12 @@ type CounterConfig struct {
 	Max    uint64
 	Step   uint64
 	Jitter float64
+	// Daily scales the step with the time of day; see paramtree.CounterParams.
+	Daily float64
+	// Vary scales the step once, by up to Vary either way.
+	Vary float64
+	// Now is the time source for Daily; nil is time.Now.
+	Now func() time.Time
 	// Ceiling is the target leaf type's largest value. Zero means
 	// xsd:unsignedInt.
 	Ceiling uint64
@@ -67,6 +75,8 @@ func NewCounter(cfg CounterConfig) (Generator, error) {
 
 type counterGen struct {
 	cfg CounterConfig
+	// scale is Vary's draw for this CPE, 0 until made.
+	scale float64
 }
 
 func (c *counterGen) Path() string { return c.cfg.Path }
@@ -97,6 +107,15 @@ func (c *counterGen) Tick(tree *paramtree.Tree, rng *rand.Rand) (string, error) 
 		}
 	}
 
+	if c.cfg.Vary > 0 && rng != nil && c.scale == 0 {
+		c.scale = 1 + c.cfg.Vary*(2*rng.Float64()-1)
+	}
+	if c.scale > 0 {
+		inc = uint64(math.Round(float64(inc) * c.scale))
+	}
+	if c.cfg.Daily > 0 {
+		inc = uint64(math.Round(float64(inc) * (1 + c.cfg.Daily*(2*evening(now(c.cfg.Now))-1))))
+	}
 	next := state + inc
 	if next > c.cfg.Max {
 		// Wrap from max+1 back to min (real CPE counter behavior at

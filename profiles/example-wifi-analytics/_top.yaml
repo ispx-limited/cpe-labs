@@ -1,0 +1,104 @@
+# A Wi-Fi 6 gateway that reports everything a WiFi analytics collector
+# reads, TR-181 (Device.*) profile.
+#
+# Standard TR-181 where the standard has the value: radio and client
+# statistics, the Wi-Fi Data Elements airtime split and channel scan, the
+# neighbouring Wi-Fi diagnostic, temperature sensors and the IP ping
+# diagnostic. What no standard object carries (a client's MCS and spatial
+# streams, its dropped and queued packets and disconnects, a radio's
+# channel history, glitches and chain counts, the bridge table) is under
+# the X_00005E_ vendor prefix, as a real gateway's extensions would be.
+#
+# Not a model of any real device. The OUI is the documentation OUI
+# (00005E): real OUIs belong to real hardware. The gauges are pulled
+# towards a typical level and follow the day, so a collector's charts show
+# evenings, not noise.
+
+deviceIdPaths:
+  manufacturer: Device.DeviceInfo.Manufacturer
+  oui:          Device.DeviceInfo.ManufacturerOUI
+  productClass: Device.DeviceInfo.ProductClass
+  serialNumber: Device.DeviceInfo.SerialNumber
+
+fleet:
+  count: 1
+  # The prefix has to differ from every other profile that shares the
+  # documentation OUI, because device identity at the ACS is OUI plus
+  # serial and two cohorts minting the same pattern would collide.
+  serialPattern: "WA1{cpe:ALNUM:9}"
+  pools:
+    wan_ipv4:
+      type: ipv4
+      cidr: "100.64.0.0/10"
+    wan_ipv6:
+      type: ipv6
+      cidr: "2001:db8:3::/64"
+    delegated_prefix:
+      type: ipv6prefix
+      super: "2001:db8:d000::/36"
+      sublen: 56
+
+periodicInformPaths:
+  interval: Device.ManagementServer.PeriodicInformInterval
+  enable:   Device.ManagementServer.PeriodicInformEnable
+
+# ACS auth identity read live from the tree, so credential rotation
+# via SetParameterValues lands on the next session. Empty values fall
+# back to --acs-username/--acs-password.
+acsCredentialPaths:
+  username: Device.ManagementServer.Username
+  password: Device.ManagementServer.Password
+
+# A Download with FileType "1 Firmware Upgrade Image" is applied for
+# real: the image is fetched, its declared version written to
+# versionPath after a dark window, and announced in a boot session. An
+# ACS campaign against this profile therefore changes what the device
+# reports, which is what a compliance finding or a catalogue count is
+# read against.
+transfer:
+  firmware:
+    versionPath: Device.DeviceInfo.SoftwareVersion
+    applyDelay: 60s
+    fetch: true
+
+informParameters:
+  bootstrap:
+    - Device.DeviceInfo.Manufacturer
+    - Device.DeviceInfo.ManufacturerOUI
+    - Device.DeviceInfo.ModelName
+    - Device.DeviceInfo.ProductClass
+    - Device.DeviceInfo.SerialNumber
+    - Device.DeviceInfo.HardwareVersion
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.ManagementServer.URL
+    - Device.ManagementServer.ParameterKey
+    - Device.IP.Interface.1.IPv4Address.1.IPAddress
+  boot:
+    # SoftwareVersion is a forced Inform parameter (TR-069 Annex A),
+    # and it is the boot after a firmware Download where it matters:
+    # without it the ACS learns the new build on the next periodic
+    # Inform, up to an interval later.
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.DeviceInfo.UpTime
+  periodic:
+    # Identity repeats on every periodic Inform, not just bootstrap.
+    # Model and firmware reach the device row through identity
+    # enrichment, which reads the Inform's own parameter list, so a
+    # device whose bootstrap the ACS missed (restart, re-registration,
+    # a fleet that predates the profile) would otherwise carry a blank
+    # model for the rest of its life. Real CPEs report these every
+    # session for the same reason.
+    - Device.DeviceInfo.ModelName
+    - Device.DeviceInfo.SoftwareVersion
+    - Device.DeviceInfo.UpTime
+    - Device.Ethernet.Interface.1.Stats.BytesSent
+    - Device.Ethernet.Interface.1.Stats.BytesReceived
+    - Device.Ethernet.Interface.1.Stats.ErrorsReceived
+    - Device.Ethernet.Interface.1.Stats.PacketsReceived
+  valueChange:
+    - Device.WiFi.AccessPoint.1.AssociatedDeviceNumberOfEntries
+    - Device.WiFi.AccessPoint.2.AssociatedDeviceNumberOfEntries
+    - Device.WiFi.SSID.1.Status
+    - Device.WiFi.SSID.2.Status
+  connectionRequest:
+    - Device.DeviceInfo.UpTime

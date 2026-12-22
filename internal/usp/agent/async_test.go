@@ -107,7 +107,7 @@ func TestHandleOperateSyncCommandStillWorks(t *testing.T) {
 		t.Errorf("output args = %v", result.GetReqOutputArgs().GetOutputArgs())
 	}
 	// A sync command creates no Request row.
-	if rows := childInstances(r.cfg.Tree, RequestTablePath); len(rows) != 0 {
+	if rows := r.cfg.Tree.Instances(RequestTablePath); len(rows) != 0 {
 		t.Errorf("sync command left request rows behind: %v", rows)
 	}
 }
@@ -303,7 +303,7 @@ func TestHandleOperateConcurrentRequestRejected(t *testing.T) {
 	if !aborted {
 		t.Error("the refused operation's Abort hook must run")
 	}
-	if rows := childInstances(r.cfg.Tree, RequestTablePath); len(rows) != 1 {
+	if rows := r.cfg.Tree.Instances(RequestTablePath); len(rows) != 1 {
 		t.Errorf("want exactly the first request row, got %v", rows)
 	}
 }
@@ -328,7 +328,7 @@ func TestOperateWithoutRespStillCreatesRequest(t *testing.T) {
 	}
 	r.handleRecord(payload)
 
-	if rows := childInstances(r.cfg.Tree, RequestTablePath); len(rows) != 1 {
+	if rows := r.cfg.Tree.Instances(RequestTablePath); len(rows) != 1 {
 		t.Fatalf("send_resp=false must still create the request row, got %v", rows)
 	}
 	for _, m := range tr.messages(t) {

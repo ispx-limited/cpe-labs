@@ -296,7 +296,7 @@ func TestIsMultiInstancePath(t *testing.T) {
 func TestExpandSearchPath(t *testing.T) {
 	tree := opsTree(t)
 
-	got := ExpandSearchPath(tree, "Device.WiFi.SSID.*.")
+	got := tree.ExpandSearchPath("Device.WiFi.SSID.*.")
 	if len(got) != 2 {
 		t.Fatalf("want 2 expansions, got %v", got)
 	}
@@ -305,13 +305,13 @@ func TestExpandSearchPath(t *testing.T) {
 	}
 
 	// A path with no wildcard passes through untouched.
-	if plain := ExpandSearchPath(tree, "Device.DeviceInfo."); len(plain) != 1 || plain[0] != "Device.DeviceInfo." {
+	if plain := tree.ExpandSearchPath("Device.DeviceInfo."); len(plain) != 1 || plain[0] != "Device.DeviceInfo." {
 		t.Errorf("non-wildcard path was altered: %v", plain)
 	}
 
 	// A wildcard over an empty or missing table expands to nothing, which the
 	// caller reports as an empty answer rather than an error.
-	if none := ExpandSearchPath(tree, "Device.Nope.*."); len(none) != 0 {
+	if none := tree.ExpandSearchPath("Device.Nope.*."); len(none) != 0 {
 		t.Errorf("expected no expansions for a missing table, got %v", none)
 	}
 }

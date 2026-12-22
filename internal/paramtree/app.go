@@ -90,6 +90,7 @@ func LoadAppManifest(r io.Reader, source string) (*AppManifest, error) {
 		"diagnostics":         len(lf.prof.Diagnostics) > 0,
 		"softwareModules":     lf.prof.SoftwareModules != nil,
 		"faults":              lf.prof.Faults != nil,
+		"hostNames":           lf.prof.HostNames != nil,
 	} {
 		if present {
 			return nil, invalid(fmt.Errorf("%s: %s is a profile block, not valid in an app manifest", source, key))

@@ -29,6 +29,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ispx-limited/cpe-labs/internal/bulkdata"
 	"github.com/ispx-limited/cpe-labs/internal/control"
 	"github.com/ispx-limited/cpe-labs/internal/cpeconfig"
 	"github.com/ispx-limited/cpe-labs/internal/cpelog"
@@ -71,6 +72,8 @@ func main() {
 // simulated CPE; Fleet.Count instances of these run in parallel
 // against the shared scheduler / CR listener / RNG source.
 type cpeStack struct {
+	// bulk sends the device's Bulk Data reports.
+	bulk         *bulkdata.Scheduler
 	id           string
 	serial       string
 	tree         *paramtree.Tree
@@ -80,6 +83,7 @@ type cpeStack struct {
 	runOpts      *cwmp.RunSessionOptions
 	runner       *sessionRunner
 	genRunner    *generators.Runner
+	genConfigs   []paramtree.GeneratorConfig
 	hasScheduler bool
 
 	// crEndpointPath is the listener path this CPE's connection-request
@@ -171,8 +175,11 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 		return err
 	}
 
-	if cfg.ACSURL == "" && cfg.USPBroker == "" {
-		return fmt.Errorf("--acs-url is required unless --usp-broker is set (TR-369 / USP-only mode)")
+	if cfg.Standalone && (cfg.ACSURL != "" || cfg.USPBroker != "") {
+		return fmt.Errorf("--standalone runs with no ACS and no USP controller: drop --acs-url and --usp-broker")
+	}
+	if cfg.ACSURL == "" && cfg.USPBroker == "" && !cfg.Standalone {
+		return fmt.Errorf("--acs-url is required unless --usp-broker is set (TR-369 / USP-only mode) or --standalone")
 	}
 	if cfg.CRBindAddr != "" && cfg.ACSURL == "" {
 		return fmt.Errorf("--cr-bind-addr requires --acs-url: connection requests are a CWMP (TR-069) mechanism")
@@ -250,6 +257,9 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 	}
 
 	rngSource := cperng.New(cfg.Seed)
+	if cfg.History > 0 {
+		generators.BootedAt = time.Now().Add(-cfg.History)
+	}
 	logger.Info("rng initialized",
 		"seed_supplied", cfg.Seed != 0,
 		"root_seed", rngSource.RootSeed())
@@ -402,6 +412,32 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 			return fmt.Errorf("scheduler.Start: %w", startErr)
 		}
 	}
+	// Bulk Data, for every CPE: one scheduler per device sends each enabled
+	// profile's reports through the transport its Protocol names, HTTP
+	// here and USP once the agent registers. A device without a profile
+	// pays a one-second look at its BulkData table.
+	bulkClient := bulkdata.NewHTTPClient()
+	for _, st := range stacks {
+		st.bulk = bulkdata.NewScheduler(st.tree, logger.With("cpe_id", st.id))
+		st.bulk.Handle(bulkdata.ProtocolHTTP, bulkdata.HTTPSender(bulkClient))
+	}
+
+	// --history: each CPE runs through the span on a simulated clock,
+	// recording the reports its profiles would have sent, delivered once
+	// every transport is up.
+	histories := map[*cpeStack]*bulkdata.History{}
+	if cfg.History > 0 {
+		end := time.Now()
+		for _, st := range stacks {
+			hist := bulkdata.NewHistory(st.tree)
+			if err := generators.WarmStart(st.tree, st.genConfigs, rngSource.ForCPE(st.id+":history"), end.Add(-cfg.History), end, 15*time.Second, hist.Collect); err != nil {
+				return fmt.Errorf("history (cpe=%s): %w", st.id, err)
+			}
+			histories[st] = hist
+		}
+		logger.Info("history run", "span", cfg.History.String(), "cpes", len(stacks))
+	}
+
 	if hasAnyGenerators {
 		if startErr := genSched.Start(ctx); startErr != nil {
 			return fmt.Errorf("generators.Scheduler.Start: %w", startErr)
@@ -459,6 +495,13 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 		logger.Info("usp agents started", "count", uspAgents, "broker", cfg.USPBroker)
 	}
 
+	for _, st := range stacks {
+		go st.bulk.Run(ctx)
+		if hist := histories[st]; hist != nil {
+			go hist.Send(ctx, st.bulk, logger.With("cpe_id", st.id))
+		}
+	}
+
 	// An uplink outage is armed only when the profile declares one, and
 	// even then nothing happens until the process is signalled. See
 	// linkfault.go for why the trigger is out of band.
@@ -505,13 +548,15 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 //	{cpe:ipv6prefix:SUPER,SUBLEN}, Nth /SUBLEN prefix from SUPER (DHCPv6-PD style)
 //	{cpe:pick:a,b,c}, deterministic per-instance choice from the list (wraps)
 //	{cpe:rpick:a,b,c}, deterministic per-device random choice (binomial counts)
+//	{cpe:ago:SECONDS}, the UTC time that long before the simulator started (RFC 3339)
+//	{cpe:hostname:KIND}, a host name for a device of KIND from the profile's hostNames, stable per device
 //	{cpe_id}, assigned CPE ID (e.g. "cpe-3")
 //	{<named-pool>}, value resolved from fleet.pools[<named-pool>]
 //
 // Existing path-template {i} (table-instance index) is unrelated and
 // is fully resolved at profile-load time before this runs.
-func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, pools map[string]paramtree.FleetPool, rng *cperng.Source) error {
-	resolved, err := resolveFleetPools(pools, instance)
+func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, fleet paramtree.FleetConfig, rng *cperng.Source) error {
+	resolved, err := resolveFleetPools(fleet.Pools, instance)
 	if err != nil {
 		return err
 	}
@@ -522,7 +567,7 @@ func applyFleetPlaceholders(tree *paramtree.Tree, instance int, cpeID string, po
 		if !hasFleetPlaceholder(v.Raw, resolved) {
 			return nil
 		}
-		next, sErr := substituteFleetPlaceholders(v.Raw, instance, cpeID, resolved, rng)
+		next, sErr := substituteFleetPlaceholders(v.Raw, instance, cpeID, resolved, fleet.HostNames, rng)
 		if sErr != nil {
 			return fmt.Errorf("substitute %q: %w", path, sErr)
 		}
@@ -574,13 +619,13 @@ func hasFleetPlaceholder(s string, resolved map[string]string) bool {
 // serial-material identity bytes, and stampSerial routes through this
 // same function, so the same form in a leaf value reproduces the same
 // token the serial pattern drew.
-func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved map[string]string, rng *cperng.Source) (string, error) {
+func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved map[string]string, names *paramtree.HostNames, rng *cperng.Source) (string, error) {
 	out := strings.ReplaceAll(s, "{cpe_id}", cpeID)
 	out = strings.ReplaceAll(out, "{cpe}", strconv.Itoa(instance))
 	for name, v := range resolved {
 		out = strings.ReplaceAll(out, "{"+name+"}", v)
 	}
-	return expandCPEFormPlaceholders(out, instance, func() *rand.Rand {
+	return expandCPEFormPlaceholders(out, instance, names, func() *rand.Rand {
 		return rng.ForCPE(cpeID + ":serial")
 	}, func(spec string) *rand.Rand {
 		// Salted per spec so two different rpick lists on one device
@@ -611,7 +656,7 @@ func substituteFleetPlaceholders(s string, instance int, cpeID string, resolved 
 // independent of tree-walk order and means the same form at the same
 // position reproduces the same token for a given CPE wherever it
 // appears.
-func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, error) {
+func expandCPEFormPlaceholders(s string, instance int, names *paramtree.HostNames, newAlnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, error) {
 	var stream *rand.Rand
 	alnumRNG := func() *rand.Rand {
 		if stream == nil {
@@ -634,7 +679,7 @@ func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.
 		}
 		j += i
 		spec := s[i+len(marker) : j]
-		expanded, ok, err := evalCPEForm(spec, instance, alnumRNG, newSpecRNG)
+		expanded, ok, err := evalCPEForm(spec, instance, names, alnumRNG, newSpecRNG)
 		if err != nil {
 			return "", fmt.Errorf("{cpe:%s}: %w", spec, err)
 		}
@@ -653,7 +698,7 @@ func expandCPEFormPlaceholders(s string, instance int, newAlnumRNG func() *rand.
 // recognized=false means the spec didn't match any known form so the
 // caller leaves it literal; err is non-nil only when a recognized form
 // has invalid arguments (bad CIDR, sublen out of range, etc.).
-func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, bool, error) {
+func evalCPEForm(spec string, instance int, names *paramtree.HostNames, alnumRNG func() *rand.Rand, newSpecRNG func(string) *rand.Rand) (string, bool, error) {
 	// Plain decimal width: {cpe:N}.
 	if w, err := strconv.Atoi(spec); err == nil && w >= 0 {
 		return fmt.Sprintf("%0*d", w, instance), true, nil
@@ -665,6 +710,22 @@ func evalCPEForm(spec string, instance int, alnumRNG func() *rand.Rand, newSpecR
 	}
 	kind, arg := spec[:colon], spec[colon+1:]
 	switch kind {
+	case "hostname":
+		// A device's own name, as a phone or a smart plug would give it:
+		// stable per device and per spec, so each row keeps its name.
+		if newSpecRNG == nil {
+			return "", true, fmt.Errorf("hostname %q: no per-device stream available", arg)
+		}
+		name, err := hostName(names, arg, newSpecRNG(spec))
+		return name, true, err
+	case "ago":
+		// A time that stays recent whenever the fleet starts: when a
+		// client associated, when a radio last changed channel.
+		n, err := strconv.ParseInt(arg, 10, 64)
+		if err != nil || n < 0 {
+			return "", true, fmt.Errorf("ago %q: want a whole number of seconds", arg)
+		}
+		return time.Now().UTC().Add(-time.Duration(n) * time.Second).Format(time.RFC3339), true, nil
 	case "rpick":
 		// Per-device random choice, unlike pick's striding: a fleet's
 		// counts land binomially spread around list-share times fleet
@@ -814,7 +875,7 @@ func stampSerial(pattern, baseSerial string, instance int, cpeID string, pools m
 		if err != nil {
 			return "", err
 		}
-		out, err = substituteFleetPlaceholders(out, instance, cpeID, resolved, rng)
+		out, err = substituteFleetPlaceholders(out, instance, cpeID, resolved, nil, rng)
 		if err != nil {
 			return "", err
 		}
@@ -1013,7 +1074,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 	// across the fleet either via inline forms ({cpe}, {cpe:hex:N},
 	// {cpe:ipv4:CIDR}, ...) or named pools ({wan_ipv4}) declared in
 	// fleet.pools.
-	if subErr := applyFleetPlaceholders(prof.Tree, in.instance, in.id, prof.Fleet.Pools, in.rngSource); subErr != nil {
+	if subErr := applyFleetPlaceholders(prof.Tree, in.instance, in.id, prof.Fleet, in.rngSource); subErr != nil {
 		return nil, fmt.Errorf("fleet placeholder substitution: %w", subErr)
 	}
 
@@ -1408,6 +1469,7 @@ func buildCPEStack(cfg cpeconfig.Config, template *paramtree.Profile, in cpeStac
 		runOpts:        runOpts,
 		runner:         runner,
 		genRunner:      genRunner,
+		genConfigs:     prof.Generators,
 		hasScheduler:   hasScheduler,
 		crEndpointPath: crEndpointPath,
 		crPublishPath:  crPublishPath,

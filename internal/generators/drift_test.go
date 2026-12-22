@@ -4,6 +4,7 @@ import (
 	"math/rand"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/ispx-limited/cpe-labs/internal/paramtree"
 )
@@ -81,5 +82,34 @@ func TestDriftValidation(t *testing.T) {
 				t.Errorf("expected error for %s", tc.name)
 			}
 		})
+	}
+}
+
+// A pulled drift settles about its centre rather than reaching a bound,
+// and Daily moves that centre up into the evening.
+func TestDriftIsPulledToItsCentreAndFollowsTheDay(t *testing.T) {
+	for _, tc := range []struct {
+		hour int
+		low  int64
+		high int64
+	}{{14, -64, -56}, {20, -44, -36}} {
+		at := time.Date(2026, 1, 1, tc.hour, 0, 0, 0, time.Local)
+		g, err := NewDrift(DriftConfig{Path: "Device.X.Gauge", Min: -80, Max: -20, StepMax: 1, Center: -60, Pull: 0.3, Daily: 0.66,
+			Now: func() time.Time { return at }})
+		if err != nil {
+			t.Fatal(err)
+		}
+		tree := newIntTree(t, "Device.X.Gauge", -80)
+		rng := rand.New(rand.NewSource(1)) //nolint:gosec
+		var v string
+		for range 200 {
+			if v, err = g.Tick(tree, rng); err != nil {
+				t.Fatal(err)
+			}
+		}
+		n, _ := strconv.ParseInt(v, 10, 64)
+		if n < tc.low || n > tc.high {
+			t.Errorf("at %02d:00 it settled at %d, want %d to %d", tc.hour, n, tc.low, tc.high)
+		}
 	}
 }

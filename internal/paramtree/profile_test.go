@@ -1318,7 +1318,7 @@ generators:
   - path: Device.X
     type: bogus
     interval: 1s
-`, "want counter|drift|enum|uptime|wallclock"},
+`, "want counter|drift|enum|presence|uptime|wallclock"},
 		{"bad interval", `parameters:
   - path: Device.X
     type: xsd:unsignedInt

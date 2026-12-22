@@ -194,7 +194,7 @@ func HandleGet(tree *paramtree.Tree, msgID string, req *usp.Get) *usp.Msg {
 		// them report under the ONE requested path, which is what the
 		// controller asked about.
 		if strings.Contains(requested, "*") {
-			concrete := ExpandSearchPath(tree, requested)
+			concrete := tree.ExpandSearchPath(requested)
 			if len(concrete) == 0 {
 				// Nothing matched. That is an empty answer, not an error: a
 				// table with no instances is a legitimate state, and a 7026

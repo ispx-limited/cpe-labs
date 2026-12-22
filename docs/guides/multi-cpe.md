@@ -56,6 +56,8 @@ Recognized in **any leaf value** when `fleet.count > 1`:
 | `{cpe:ipv4:CIDR}` | Nth host in the IPv4 CIDR | `203.0.113.7` for `{cpe:ipv4:203.0.113.0/24}` |
 | `{cpe:ipv6:CIDR}` | Nth host in the IPv6 CIDR | `2001:db8::7` for `{cpe:ipv6:2001:db8::/64}` |
 | `{cpe:ipv6prefix:SUPER,SUBLEN}` | Nth /SUBLEN prefix from SUPER | `2001:db8:cafe:700::/56` for `{cpe:ipv6prefix:2001:db8:cafe::/48,56}` |
+| `{cpe:ago:SECONDS}` | The UTC time that long before the simulator started, RFC 3339, so a client's association time or a channel change stays recent whenever the fleet starts | `2026-12-22T08:00:00Z` for `{cpe:ago:3600}` at 09:00 |
+| `{cpe:hostname:KIND}` | A host name for a device of KIND, drawn from the profile's [`hostNames`](../reference/profile-yaml.md#hostnames) block, stable per device; anything after a dot only tells rows apart | `Leo-s-S23` for `{cpe:hostname:android.1}` |
 | `{cpe_id}` | Assigned CPE ID | `cpe-7` |
 
 ### Named pools (referenced from many leaves)
