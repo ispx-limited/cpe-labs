@@ -123,10 +123,23 @@ RDK-B builds for its reference board as published, except:
   RDK's apps layer sets (`INCLUDE_LCM_DATAMODEL`), without which it
   reads `Device.SoftwareModules.` but never hands `InstallDU()` or
   `Uninstall()` to `dsm`.
-- **`dsm`, by a patch.** At this revision it never publishes
+- **`dsm`, by two patches.** At this revision it never publishes
   `DUStateChange!`, ignores the UUID an install names, leaves an
-  installed app stopped and refuses to uninstall one that runs. The
-  patch, in `meta-cpe-labs`, makes each behave as TR-181 describes.
+  installed app stopped, refuses to uninstall one that runs, never
+  answers `Update()`, and takes `ExecutionEnvRef` as an environment's
+  name where TR-181 gives its path, failing an install that names the
+  path without reporting anything. The patches, in `meta-cpe-labs`,
+  make each behave as TR-181 describes. `Update()` stops the app,
+  removes the package installed from the old URL and installs the new
+  one into the same environment; since `dsm` keeps a package by its
+  URL, the deployment unit comes back as a new instance.
+- **PandM's parental control tables**, by a source patch. A row added
+  to them reaches syscfg only when its parameters commit, and deleting
+  a row asked syscfg to delete it too, which fails for one syscfg has
+  never seen. So a row whose parameters were refused could not be
+  deleted by anyone, not even the USP agent rolling back the refused
+  Add, and stayed for good. A row never committed is now only taken out
+  of memory.
 - **`strace`** is added to the image, for looking inside from the
   console.
 - **Container networking that survives the firewall.** Dobby routes a
@@ -144,8 +157,9 @@ RDK-B builds for its reference board as published, except:
 - **The parental control tables over USP.** The USP agent's config
   exposes `ManagedSites` and `ManagedServices` with only their `Enable`
   switches and entry counts, so nothing could add a blocked site or
-  service over USP. The harness lists `BlockedSite.{i}.` and
-  `Service.{i}.` with their parameters.
+  service over USP. The build lists `BlockedSite.{i}.` and
+  `Service.{i}.` with their parameters, and the harness adds them at
+  boot to an image built before that.
 
 ## Installing apps
 
@@ -163,9 +177,11 @@ harness/rdkb/app-bundle.sh apps/oriel-home.yaml oriel-home.tar
 Serve it over HTTP under a dotted name: `dsm` refuses a URL whose host
 has no domain, such as a bare Docker service name. An IP address does
 not work either: the request stays `Requested` in
-`Device.LocalAgent.Request.` and nothing is fetched. The execution
-environments are named `default`, `test` and `user`, and an install
-names one:
+`Device.LocalAgent.Request.` and nothing is fetched. It fetches over
+plain HTTP only: an `https://` URL fails with "Local install not
+implemented". The execution environments are named `default`, `test`
+and `user`, and an install names one, by its name or its path
+(`Device.SoftwareModules.ExecEnv.1`):
 
 ```
 Device.SoftwareModules.InstallDU(
@@ -180,7 +196,7 @@ then registers its objects with the Broker like any USP Service (see
 [USP Services](usp-services.md)). `Uninstall()` stops a running app
 before removing it.
 
-Four things `dsm` does that an install has to allow for:
+Three things `dsm` does that an install has to allow for:
 
 - It keeps a package by its URL. Installing again from the same URL
   uses the package it already has, not what the URL serves now, so a
@@ -189,8 +205,6 @@ Four things `dsm` does that an install has to allow for:
   execution unit. Check that the execution unit exists and is `Active`.
 - An execution unit is sometimes left `Idle` after an install.
   `SetRequestedState(RequestedState=Active)` starts it.
-- `DeploymentUnit.Update()` is not implemented: the request is never
-  answered. Uninstall and install again from a new URL.
 
 An app that sends the home's DNS through XDNS sets
 `Device.DeviceInfo.X_RDKCENTRAL-COM_EnableXDNS` first, then

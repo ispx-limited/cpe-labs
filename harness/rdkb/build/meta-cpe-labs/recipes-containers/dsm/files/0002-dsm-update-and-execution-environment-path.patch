@@ -1,0 +1,190 @@
+dsm: Update() installs the new URL, and an install takes the TR-181 path of its environment
+
+Update() was registered but never answered: the request stayed
+Requested for good. It now stops the unit's container, removes the
+package installed from the old URL and installs the new URL into the
+same execution environment, then answers. dsm keeps a package by its
+URL, so the deployment unit comes back as a new instance.
+
+InstallDU() took ExecutionEnvRef as an environment's name, where TR-181
+gives the environment's path, and an install naming the path found no
+environment and failed with nothing reported. Either is now taken.
+
+diff --git a/src/rbus/dsm_rbus_provider.cpp b/src/rbus/dsm_rbus_provider.cpp
+index 701cf48..186b18f 100644
+--- a/src/rbus/dsm_rbus_provider.cpp
++++ b/src/rbus/dsm_rbus_provider.cpp
+@@ -216,7 +216,9 @@ void dsm_rbus_provider::installDU(rbusObject_t inParams, rbusMethodAsyncHandle_t
+                const char* ee_ref = rbusValue_GetString(eeref_val,nullptr);
+                if (ee_ref != nullptr)
+                {
+-                  params["ee_name"] = std::string(ee_ref);
++                  // TR-181 names the environment by its path; dsm by its
++                  // name. Either is taken.
++                  params["ee_name"] = ee_name_of(std::string(ee_ref));
+                }
+             }
+             else /*use default if argument not given */ {
+@@ -278,29 +280,12 @@ void dsm_rbus_provider::uninstall(rbusObject_t inParams, rbusMethodAsyncHandle_t
+                std::mutex uninstallDU_Mutex;
+                std::lock_guard<std::mutex> lock (uninstallDU_Mutex);
+ 
+-               //convert the inParams to the json format expected by DSMController
+-               // dsm refuses to uninstall a deployment unit whose
+-               // execution unit runs, where TR-181's Uninstall() stops
+-               // it first. So it is stopped here and given time to stop.
+-               auto du = DSM_ref->find_deployment_unit(key);
+-               if (du != nullptr) {
+-                  auto detail = du->get_detail();
+-                  if (detail.contains("eu") && detail["eu"].is_string()) {
+-                     std::string eu_uid = detail["eu"];
+-                     auto stop = nlohmann::json::parse("{}", nullptr, false);
+-                     stop["uid"] = eu_uid;
+-                     DSM_ref->eu_stop(stop);
+-                     for (int i = 0; i < 100; i++) {
+-                        auto eu = DSM_ref->find_execution_unit(eu_uid);
+-                        if (eu == nullptr || eu->get_state() != ContainerRuntime::Active) break;
+-                        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+-                     }
+-                  }
++               auto dsm_ret_val = nlohmann::json::parse("{}", nullptr, false);
++               if (!stop_and_remove(key)) {
++                  dsm_ret_val["error"] = "uninstall failed";
++               } else {
++                  dsm_ret_val["response"] = "Uninstalled";
+                }
+-
+-               auto params = nlohmann::json::parse("{}", nullptr, false);
+-               params["uuid"] = key;
+-               auto dsm_ret_val = DSM_ref->du_uninstall( params);
+                auto ret_json_str = dsm_ret_val.dump();
+                rbusValue_SetString(ret,ret_json_str.c_str());
+                rbusObject_SetValue(outParams,"Ret",ret);
+@@ -540,20 +525,93 @@ void dsm_rbus_provider::stateChangeHandler(UNUSED_CHECK rbusHandle_t handle, rbu
+ }
+ 
+ 
+-void dsm_rbus_provider::updateDU(rbusObject_t inParams, rbusMethodAsyncHandle_t asyncHandle,table_row & DU_row) {
+-   rbusError_t ec = rbusError_t::RBUS_ERROR_BUS_ERROR;
++std::string dsm_rbus_provider::ee_name_of(const std::string& ref) {
++   std::string r = ref;
++   const std::string prefix = "Device.SoftwareModules.ExecEnv.";
++   if (r.compare(0, prefix.size(), prefix) != 0) {
++      return r;
++   }
++   r.erase(0, prefix.size());
++   if (!r.empty() && r.back() == '.') r.pop_back();
++   try {
++      uint32_t inst = static_cast<uint32_t>(std::stoul(r));
++      auto row = tables["ExecEnv"].rows.find(inst);
++      if (row != tables["ExecEnv"].rows.end()) {
++         return row->second["Name"].rbus_string;
++      }
++   } catch (...) {}
++   return ref;
++}
++
++// dsm refuses to uninstall a deployment unit whose execution unit runs,
++// where TR-181's Uninstall() stops it first. So it is stopped here and
++// given time to stop, then removed.
++bool dsm_rbus_provider::stop_and_remove(const std::string& key) {
++   std::mutex uninstallDU_Mutex;
++   std::lock_guard<std::mutex> lock (uninstallDU_Mutex);
++   auto du = DSM_ref->find_deployment_unit(key);
++   if (du != nullptr) {
++      auto detail = du->get_detail();
++      if (detail.contains("eu") && detail["eu"].is_string()) {
++         std::string eu_uid = detail["eu"];
++         auto stop = nlohmann::json::parse("{}", nullptr, false);
++         stop["uid"] = eu_uid;
++         DSM_ref->eu_stop(stop);
++         for (int i = 0; i < 300; i++) {
++            auto eu = DSM_ref->find_execution_unit(eu_uid);
++            if (eu == nullptr || eu->get_state() != ContainerRuntime::Active) break;
++            std::this_thread::sleep_for(std::chrono::milliseconds(100));
++         }
++      }
++   }
++   auto params = nlohmann::json::parse("{}", nullptr, false);
++   params["uuid"] = key;
++   auto ret = DSM_ref->du_uninstall(params);
++   return !ret.contains("error");
++}
++
++// Update() as dsm can do it: a package is kept by its URL, so the unit
++// installed from the old URL is stopped and removed and the new URL is
++// installed into the same execution environment. The deployment unit
++// comes back as a new instance.
++void dsm_rbus_provider::updateDU(rbusObject_t inParams, rbusMethodAsyncHandle_t asyncHandle, uint32_t index) {
++   rbusError_t ec = RBUS_ERROR_SUCCESS;
+    rbusObject_t outParams;
+    rbusObject_Init(&outParams,nullptr);
+ 
+-   //TODO DSM Update 
++   std::string old_key, new_url, ee_name = "default";
++   for (const auto& ref : rbus_du_instance_map) {
++      if (ref.second == index) { old_key = ref.first; }
++   }
++   rbusValue_t urlval = rbusObject_GetValue(inParams,"URL");
++   if (urlval != nullptr && rbusValue_GetType(urlval) == RBUS_STRING) {
++      const char* u = rbusValue_GetString(urlval, nullptr);
++      if (u != nullptr) new_url = u;
++   }
++   auto row = tables["DeploymentUnit"].rows.find(index);
++   if (row != tables["DeploymentUnit"].rows.end()) {
++      ee_name = ee_name_of(row->second["ExecutionEnvRef"].rbus_string);
++   }
++   if (new_url.empty()) new_url = old_key;
+ 
++   if (old_key.empty() || !isValidURL(new_url.c_str())) {
++      ec = RBUS_ERROR_INVALID_INPUT;
++   } else if (!stop_and_remove(old_key)) {
++      ec = RBUS_ERROR_BUS_ERROR;
++   } else {
++      auto params = nlohmann::json::parse("{}", nullptr, false);
++      params["uri"] = new_url;
++      params["ee_name"] = ee_name;
++      auto ret = DSM_ref->du_install(params);
++      if (ret.contains("error")) ec = RBUS_ERROR_BUS_ERROR;
++   }
+ 
+    //async handle passthrough
+    rbusValue_t handle = rbusObject_GetValue(inParams,"uspasynchandle");
+    if(handle!=nullptr) { rbusObject_SetValue(outParams,"uspasynchandle",handle); }
+ 
+    rbusError_t sent = rbusMethod_SendAsyncResponse(asyncHandle,ec,outParams);
+-   if(sent != RBUS_ERROR_SUCCESS) { std::cerr << "Failed to return result from async method\n"; } 
++   if(sent != RBUS_ERROR_SUCCESS) { std::cerr << "Failed to return result from async method\n"; }
+ 
+    rbusObject_Release(inParams);
+    rbusObject_Release(outParams);
+@@ -600,10 +658,10 @@ rbusError_t rbus_table::tableMethodHandler (UNUSED_CHECK rbusHandle_t handle, UN
+          }
+          else if (function_name == "Update()") {
+             rbusObject_Retain(inParams);
+-            try {   
+-               //TODO async call needs mutex or similar protection   
+-               //TODO thread to call Update in DSM
+-                rbusObject_Release(inParams);
++            try {
++               std::thread([inParams, asyncHandle, index]() {
++                  dsm_rbus_provider::updateDU(inParams, asyncHandle, static_cast<uint32_t>(index));
++               }).detach();
+             }
+             catch(...) {
+                std::cerr<<"Failed to spawn thread\n";
+diff --git a/src/rbus/dsm_rbus_provider.hpp b/src/rbus/dsm_rbus_provider.hpp
+index 8f3d1bc..e6dc20a 100644
+--- a/src/rbus/dsm_rbus_provider.hpp
++++ b/src/rbus/dsm_rbus_provider.hpp
+@@ -19,7 +19,9 @@ public:
+    //DU methods
+    static void installDU(rbusObject_t inParams, rbusMethodAsyncHandle_t aupdate_du_entrysyncHandle);
+    static void uninstall(rbusObject_t inParams, rbusMethodAsyncHandle_t asyncHandle, rbusObject_t& outParams);
+-   static void updateDU (rbusObject_t inParams, rbusMethodAsyncHandle_t asyncHandle, table_row& DU_row);
++   static void updateDU (rbusObject_t inParams, rbusMethodAsyncHandle_t asyncHandle, uint32_t index);
++   static std::string ee_name_of(const std::string& ref);
++   static bool stop_and_remove(const std::string& key);
+ 
+    //EE methods
+    static rbusError_t SetRunLevel(table_row& row, rbusObject_t inParams);
