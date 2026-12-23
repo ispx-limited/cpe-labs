@@ -645,6 +645,8 @@ objects:
         writable: true
         generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 6, center: 34, pull: 0.2, daily: 0.25, vary: 70}
 
+  # How busy each scanned channel is, of 255: a level of its own in each
+  # home (vary), following the day.
   - path: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan
     instances: 13
     parameters:
@@ -652,7 +654,7 @@ objects:
         type: xsd:unsignedInt
         value: "20"
         writable: true
-        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 45, pull: 0.2, daily: 0.25, vary: 40}
       - path: Noise
         type: xsd:unsignedInt
         value: "40"
@@ -668,7 +670,7 @@ objects:
         type: xsd:unsignedInt
         value: "20"
         writable: true
-        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 45, pull: 0.2, daily: 0.25, vary: 40}
       - path: Noise
         type: xsd:unsignedInt
         value: "40"
@@ -937,6 +939,10 @@ groups:
         value: "WPA3-Personal"
       - path: ModesSupported
         value: "None,WPA2-Personal,WPA3-Personal,WPA3-Personal-Transition"
+  # The last channel scan: how many neighbouring networks each channel
+  # carries, different in each home, busiest on the channels most
+  # networks use. A home whose radio sits on a crowded channel is one a
+  # collector's optimizer can find.
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.1
     parameters:
       - path: Channel
@@ -944,7 +950,7 @@ groups:
         value: "1"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "3"
+        value: "{cpe:rpick:1,2,3,4,6,9,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.2
     parameters:
       - path: Channel
@@ -952,7 +958,7 @@ groups:
         value: "2"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,1,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.3
     parameters:
       - path: Channel
@@ -960,7 +966,7 @@ groups:
         value: "3"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.4
     parameters:
       - path: Channel
@@ -968,7 +974,7 @@ groups:
         value: "4"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "1"
+        value: "{cpe:rpick:0,0,1,2}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.5
     parameters:
       - path: Channel
@@ -976,7 +982,7 @@ groups:
         value: "5"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,0,1}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.6
     parameters:
       - path: Channel
@@ -984,7 +990,7 @@ groups:
         value: "6"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "2"
+        value: "{cpe:rpick:9,0,1,2,3,4,6}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.7
     parameters:
       - path: Channel
@@ -992,7 +998,7 @@ groups:
         value: "7"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,1,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.8
     parameters:
       - path: Channel
@@ -1000,7 +1006,7 @@ groups:
         value: "8"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.9
     parameters:
       - path: Channel
@@ -1008,7 +1014,7 @@ groups:
         value: "9"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:1,0,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.10
     parameters:
       - path: Channel
@@ -1016,7 +1022,7 @@ groups:
         value: "10"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,0,1}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.11
     parameters:
       - path: Channel
@@ -1024,7 +1030,7 @@ groups:
         value: "11"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "4"
+        value: "{cpe:rpick:4,6,9,0,1,2,3}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.12
     parameters:
       - path: Channel
@@ -1032,7 +1038,7 @@ groups:
         value: "12"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,1,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan.13
     parameters:
       - path: Channel
@@ -1040,7 +1046,7 @@ groups:
         value: "13"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.1
     parameters:
       - path: Channel
@@ -1048,7 +1054,7 @@ groups:
         value: "36"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "2"
+        value: "{cpe:rpick:0,0,1,2,3,5}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.2
     parameters:
       - path: Channel
@@ -1056,7 +1062,7 @@ groups:
         value: "40"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,0,1}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.3
     parameters:
       - path: Channel
@@ -1064,7 +1070,7 @@ groups:
         value: "44"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "1"
+        value: "{cpe:rpick:1,2,3,5,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.4
     parameters:
       - path: Channel
@@ -1072,7 +1078,7 @@ groups:
         value: "48"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.5
     parameters:
       - path: Channel
@@ -1080,7 +1086,7 @@ groups:
         value: "52"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "1"
+        value: "{cpe:rpick:3,5,0,0,1,2}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.6
     parameters:
       - path: Channel
@@ -1088,7 +1094,7 @@ groups:
         value: "56"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,1,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.7
     parameters:
       - path: Channel
@@ -1096,7 +1102,7 @@ groups:
         value: "60"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,0,1}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.8
     parameters:
       - path: Channel
@@ -1104,7 +1110,7 @@ groups:
         value: "64"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:1,0,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.9
     parameters:
       - path: Channel
@@ -1112,7 +1118,7 @@ groups:
         value: "100"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "2"
+        value: "{cpe:rpick:3,5,0,0,1,2}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.10
     parameters:
       - path: Channel
@@ -1120,7 +1126,7 @@ groups:
         value: "104"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:1,0,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.11
     parameters:
       - path: Channel
@@ -1128,7 +1134,7 @@ groups:
         value: "108"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.12
     parameters:
       - path: Channel
@@ -1136,7 +1142,7 @@ groups:
         value: "112"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,1,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.13
     parameters:
       - path: Channel
@@ -1144,7 +1150,7 @@ groups:
         value: "116"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,1,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.14
     parameters:
       - path: Channel
@@ -1152,7 +1158,7 @@ groups:
         value: "132"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,1,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.15
     parameters:
       - path: Channel
@@ -1160,7 +1166,7 @@ groups:
         value: "149"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "3"
+        value: "{cpe:rpick:5,0,0,1,2,3}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.16
     parameters:
       - path: Channel
@@ -1168,7 +1174,7 @@ groups:
         value: "153"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,1,0,0,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.17
     parameters:
       - path: Channel
@@ -1176,7 +1182,7 @@ groups:
         value: "157"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "1"
+        value: "{cpe:rpick:0,1,2,3,5,0}"
   - prefix: Device.WiFi.DataElements.Network.Device.1.Radio.2.ScanResult.1.OpClassScan.1.ChannelScan.18
     parameters:
       - path: Channel
@@ -1184,7 +1190,7 @@ groups:
         value: "161"
       - path: NeighborBSSNumberOfEntries
         type: xsd:unsignedInt
-        value: "0"
+        value: "{cpe:rpick:0,0,0,1,0}"
   - prefix: Device.WiFi.Radio.1.X_00005E_ChannelChange.1
     parameters:
       - path: Time
