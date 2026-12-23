@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/ispx-limited/cpe-labs/compare/v0.21.0...v0.22.0) (2026-12-23)
+
+
+### Added
+
+* **profiles:** each home's channel scan hears its own neighbours ([#135](https://github.com/ispx-limited/cpe-labs/issues/135)) ([7113dab](https://github.com/ispx-limited/cpe-labs/commit/7113dab947a0d7e8531e946d859786a3cf3f2b07))
+
 ## [0.21.0](https://github.com/ispx-limited/cpe-labs/compare/v0.20.2...v0.21.0) (2026-12-22)
 
 
