@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/ispx-limited/cpe-labs/compare/v0.22.0...v0.23.0) (2026-12-23)
+
+
+### Added
+
+* **profiles:** channel airtime is busiest where networks sit ([#137](https://github.com/ispx-limited/cpe-labs/issues/137)) ([de339eb](https://github.com/ispx-limited/cpe-labs/commit/de339eb92303f5d87510437955f569a447427dd4))
+
 ## [0.22.0](https://github.com/ispx-limited/cpe-labs/compare/v0.21.0...v0.22.0) (2026-12-23)
 
 
