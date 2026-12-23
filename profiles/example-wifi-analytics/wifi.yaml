@@ -645,6 +645,8 @@ objects:
         writable: true
         generator: {type: drift, interval: 60s, min: 0, max: 200, stepMax: 6, center: 34, pull: 0.2, daily: 0.25, vary: 70}
 
+  # How busy each scanned channel is, of 255: a level of its own in each
+  # home (vary), following the day.
   - path: Device.WiFi.DataElements.Network.Device.1.Radio.1.ScanResult.1.OpClassScan.1.ChannelScan
     instances: 13
     parameters:
@@ -652,7 +654,7 @@ objects:
         type: xsd:unsignedInt
         value: "20"
         writable: true
-        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 45, pull: 0.2, daily: 0.25, vary: 40}
       - path: Noise
         type: xsd:unsignedInt
         value: "40"
@@ -668,7 +670,7 @@ objects:
         type: xsd:unsignedInt
         value: "20"
         writable: true
-        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 30, pull: 0.2, daily: 0.25}
+        generator: {type: drift, interval: 60s, min: 0, max: 250, stepMax: 6, center: 45, pull: 0.2, daily: 0.25, vary: 40}
       - path: Noise
         type: xsd:unsignedInt
         value: "40"
