@@ -63,6 +63,8 @@ Individual leaf declarations.
 | `instances` | int | (omitted) | When `path` contains `{i}`, materializes N instances (`Radio.1`, `Radio.2`, ...). |
 | `generator` | object | (omitted) | Inline value generator. See [Generators](../guides/generators.md). |
 
+In an instance's `value`, `{i}` is the instance number and `{i:N}` is the number zero-padded to N digits, for a value in which it has to keep a width: `"02:5e:00:00:00:{i:02}"` gives instance 3 the address `02:5e:00:00:00:03`.
+
 ```yaml
 parameters:
   - path: Device.WiFi.Radio.{i}.Channel

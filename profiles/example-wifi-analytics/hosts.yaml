@@ -33,7 +33,7 @@ groups:
   - prefix: Device.Hosts.Host.1
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:1"
+        value: "02:5e:{cpe:hex:2}:01:00:01"
       - path: HostName
         value: "{cpe:hostname:android.11}"
       - path: IPAddress
@@ -43,7 +43,7 @@ groups:
   - prefix: Device.Hosts.Host.2
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:2"
+        value: "02:5e:{cpe:hex:2}:01:00:02"
       - path: HostName
         value: "{cpe:hostname:doorbell.12}"
       - path: IPAddress
@@ -53,7 +53,7 @@ groups:
   - prefix: Device.Hosts.Host.3
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:3"
+        value: "02:5e:{cpe:hex:2}:01:00:03"
       - path: HostName
         value: "{cpe:hostname:smarthome.13}"
       - path: IPAddress
@@ -63,7 +63,7 @@ groups:
   - prefix: Device.Hosts.Host.4
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:4"
+        value: "02:5e:{cpe:hex:2}:01:00:04"
       - path: HostName
         value: "{cpe:hostname:smarthome.14}"
       - path: IPAddress
@@ -73,7 +73,7 @@ groups:
   - prefix: Device.Hosts.Host.5
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:5"
+        value: "02:5e:{cpe:hex:2}:01:00:05"
       - path: HostName
         value: "{cpe:hostname:speaker.15}"
       - path: IPAddress
@@ -83,7 +83,7 @@ groups:
   - prefix: Device.Hosts.Host.6
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:6"
+        value: "02:5e:{cpe:hex:2}:01:00:06"
       - path: HostName
         value: "{cpe:hostname:printer.16}"
       - path: IPAddress
@@ -93,7 +93,7 @@ groups:
   - prefix: Device.Hosts.Host.7
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:01:00:7"
+        value: "02:5e:{cpe:hex:2}:01:00:07"
       - path: HostName
         value: "{cpe:hostname:iphone.17}"
       - path: IPAddress
@@ -103,7 +103,7 @@ groups:
   - prefix: Device.Hosts.Host.8
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:1"
+        value: "02:5e:{cpe:hex:2}:02:00:01"
       - path: HostName
         value: "{cpe:hostname:iphone.21}"
       - path: IPAddress
@@ -113,7 +113,7 @@ groups:
   - prefix: Device.Hosts.Host.9
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:2"
+        value: "02:5e:{cpe:hex:2}:02:00:02"
       - path: HostName
         value: "{cpe:hostname:android.22}"
       - path: IPAddress
@@ -123,7 +123,7 @@ groups:
   - prefix: Device.Hosts.Host.10
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:3"
+        value: "02:5e:{cpe:hex:2}:02:00:03"
       - path: HostName
         value: "{cpe:hostname:tablet.23}"
       - path: IPAddress
@@ -133,7 +133,7 @@ groups:
   - prefix: Device.Hosts.Host.11
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:4"
+        value: "02:5e:{cpe:hex:2}:02:00:04"
       - path: HostName
         value: "{cpe:hostname:laptop.24}"
       - path: IPAddress
@@ -143,7 +143,7 @@ groups:
   - prefix: Device.Hosts.Host.12
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:5"
+        value: "02:5e:{cpe:hex:2}:02:00:05"
       - path: HostName
         value: "{cpe:hostname:tv.25}"
       - path: IPAddress
@@ -153,7 +153,7 @@ groups:
   - prefix: Device.Hosts.Host.13
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:6"
+        value: "02:5e:{cpe:hex:2}:02:00:06"
       - path: HostName
         value: "{cpe:hostname:stick.26}"
       - path: IPAddress
@@ -163,7 +163,7 @@ groups:
   - prefix: Device.Hosts.Host.14
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:7"
+        value: "02:5e:{cpe:hex:2}:02:00:07"
       - path: HostName
         value: "{cpe:hostname:console.27}"
       - path: IPAddress
@@ -173,7 +173,7 @@ groups:
   - prefix: Device.Hosts.Host.15
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:8"
+        value: "02:5e:{cpe:hex:2}:02:00:08"
       - path: HostName
         value: "{cpe:hostname:laptop.28}"
       - path: IPAddress
@@ -183,7 +183,7 @@ groups:
   - prefix: Device.Hosts.Host.16
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:02:00:9"
+        value: "02:5e:{cpe:hex:2}:02:00:09"
       - path: HostName
         value: "{cpe:hostname:watch.29}"
       - path: IPAddress
@@ -203,7 +203,7 @@ groups:
   - prefix: Device.Hosts.Host.18
     parameters:
       - path: PhysAddress
-        value: "02:5e:{cpe:hex:2}:03:00:1"
+        value: "02:5e:{cpe:hex:2}:03:00:01"
       - path: HostName
         value: "{cpe:hostname:extender.31}"
       - path: IPAddress

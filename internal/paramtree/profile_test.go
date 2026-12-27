@@ -1,6 +1,8 @@
 package paramtree_test
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -1674,5 +1676,52 @@ objects:
 	}
 	if v.Raw != "1" {
 		t.Errorf("counter = %q, want 1", v.Raw)
+	}
+}
+
+// A value may need its instance number at a fixed width: an octet of a
+// MAC address is two digits, and "{i}" writes instance 3 as one.
+func TestLoadProfileWritesAPaddedInstanceNumber(t *testing.T) {
+	t.Parallel()
+
+	path := filepath.Join(t.TempDir(), "profile.yaml")
+	if err := os.WriteFile(path, []byte(`deviceIdPaths:
+  manufacturer: Device.DeviceInfo.Manufacturer
+  oui:          Device.DeviceInfo.ManufacturerOUI
+  productClass: Device.DeviceInfo.ProductClass
+  serialNumber: Device.DeviceInfo.SerialNumber
+parameters:
+  - {path: Device.DeviceInfo.Manufacturer, value: "T"}
+  - {path: Device.DeviceInfo.ManufacturerOUI, value: "00005E"}
+  - {path: Device.DeviceInfo.ProductClass, value: "T"}
+  - {path: Device.DeviceInfo.SerialNumber, value: "T1"}
+objects:
+  - path: Device.Hosts.Host
+    instances: 12
+    parameters:
+      - {path: PhysAddress, value: "02:5e:00:00:00:{i:02}"}
+      - {path: HostName, value: "host-{i}"}
+      - {path: Alias, value: "{i:x}-{i:3}"}
+`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	tree, err := paramtree.LoadProfileTree(path)
+	if err != nil {
+		t.Fatalf("LoadProfileTree: %v", err)
+	}
+	for leaf, want := range map[string]string{
+		"Device.Hosts.Host.3.PhysAddress":  "02:5e:00:00:00:03",
+		"Device.Hosts.Host.12.PhysAddress": "02:5e:00:00:00:12",
+		"Device.Hosts.Host.3.HostName":     "host-3",
+		// A width that is not a number is left as written.
+		"Device.Hosts.Host.3.Alias": "{i:x}-003",
+	} {
+		v, err := tree.Get(leaf)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if v.Raw != want {
+			t.Errorf("%s = %q, want %q", leaf, v.Raw, want)
+		}
 	}
 }
