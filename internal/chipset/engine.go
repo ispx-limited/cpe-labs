@@ -212,10 +212,14 @@ func (e *Engine) advance(h *Home) {
 				e.spent[s.MAC] = sp
 			}
 			share := float64(max(s.AirtimeUse, 1)) / float64(total)
-			if e.started || s.Connected*1000 >= int(dt) {
-				sp.Tx += dt * 1000 * float64(r.Tx) / 100 * share
-				sp.Rx += dt * 1000 * float64(r.InBSS) / 100 * share
+			// On the first reading a client has counted only since it
+			// joined, not since the gateway started.
+			d := dt
+			if !e.started {
+				d = min(dt, float64(s.Connected)*1000)
 			}
+			sp.Tx += d * 1000 * float64(r.Tx) / 100 * share
+			sp.Rx += d * 1000 * float64(r.InBSS) / 100 * share
 		}
 		for _, b := range r.BSSes {
 			for _, s := range b.Stations {

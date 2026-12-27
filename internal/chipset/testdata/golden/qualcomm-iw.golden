@@ -84,9 +84,9 @@ Station 02:5e:01:01:00:01 (on phy0-ap0)
 	signal:  	-67 [-71, -67] dBm
 	signal avg:	-67 dBm
 	tx bitrate:	130.0 MBit/s MCS 14 short GI
-	tx duration:	0 us
+	tx duration:	720000000 us
 	rx bitrate:	115.5 MBit/s MCS 13 short GI
-	rx duration:	0 us
+	rx duration:	360000000 us
 	authorized:	yes
 	authenticated:	yes
 	associated:	yes
@@ -114,9 +114,9 @@ Station 02:5e:01:02:00:01 (on phy1-ap0)
 	signal:  	-52 [-53, -56, -52, -58] dBm
 	signal avg:	-52 dBm
 	tx bitrate:	1080.8 MBit/s 80MHz HE-MCS 10 HE-NSS 2 HE-GI 0 HE-DCM 0
-	tx duration:	0 us
+	tx duration:	493714285 us
 	rx bitrate:	864.7 MBit/s 80MHz HE-MCS 8 HE-NSS 2 HE-GI 0 HE-DCM 0
-	rx duration:	0 us
+	rx duration:	197485714 us
 	authorized:	yes
 	authenticated:	yes
 	associated:	yes
@@ -143,9 +143,9 @@ Station 02:5e:01:02:00:02 (on phy1-ap0)
 	signal:  	-71 [-71, -72, -71, -77] dBm
 	signal avg:	-71 dBm
 	tx bitrate:	260.0 MBit/s VHT-MCS 5 80MHz short GI VHT-NSS 1
-	tx duration:	0 us
+	tx duration:	123428571 us
 	rx bitrate:	195.0 MBit/s VHT-MCS 4 80MHz short GI VHT-NSS 1
-	rx duration:	0 us
+	rx duration:	49371428 us
 	authorized:	yes
 	authenticated:	yes
 	associated:	yes
@@ -173,9 +173,9 @@ Station 02:5e:01:03:00:01 (on phy1-ap1)
 	signal:  	-58 [-60, -59, -58, -65] dBm
 	signal avg:	-58 dBm
 	tx bitrate:	1921.5 MBit/s 80MHz HE-MCS 9 HE-NSS 4 HE-GI 0 HE-DCM 0
-	tx duration:	0 us
+	tx duration:	822857142 us
 	rx bitrate:	1729.4 MBit/s 80MHz HE-MCS 8 HE-NSS 4 HE-GI 0 HE-DCM 0
-	rx duration:	0 us
+	rx duration:	329142857 us
 	authorized:	yes
 	authenticated:	yes
 	associated:	yes
