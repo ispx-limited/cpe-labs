@@ -1,7 +1,7 @@
 # Chipset harness: a simulated gateway whose Wi-Fi is read through its
 # chipset's command line tools. cpe-sim simulates the home, and
-# chipset-tools answers as wl and acs_cli2 (Broadcom) or iw (Qualcomm on
-# ath11k) from the same home. Build from the repository root:
+# chipset-tools answers as wl and acs_cli2 (Broadcom) or iw and hostapd_cli
+# (Qualcomm on ath11k) from the same home. Build from the repository root:
 #
 #   docker build -f harness/chipset/Dockerfile -t chipset-harness .
 FROM golang:1.25-alpine AS build

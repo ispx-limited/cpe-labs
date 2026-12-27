@@ -7,7 +7,8 @@ import (
 )
 
 // What iw prints for a Qualcomm radio on the mainline ath11k driver, as
-// OpenWrt 24.10 runs it (iw 6.9, interfaces named phy0-ap0).
+// OpenWrt 24.10 runs it (iw 6.9, interfaces named phy0-ap0), and what
+// hostapd_cli prints for a network there.
 //
 // Nothing here is captured from a gateway. The text of each line is the
 // format string in iw's source (survey.c, station.c, interface.c, scan.c,
@@ -58,6 +59,47 @@ func (e *Engine) iw(h *Home, args []string) Result {
 		}
 	}
 	return fail(1, "Usage:\tiw [options] command\nDo NOT screenscrape this tool, we don't consider its output stable.")
+}
+
+// hostapd answers hostapd_cli get_config: what iw does not know of a
+// network, its security and its EasyMesh role. The lines are the ones
+// hostapd's control interface writes (hostapd/ctrl_iface.c). A network
+// with WPS configured would print its passphrase here as well; these
+// have none.
+func (e *Engine) hostapd(h *Home, args []string) Result {
+	ifname := ""
+	for len(args) >= 2 && (args[0] == "-i" || args[0] == "-p") {
+		if args[0] == "-i" {
+			ifname = args[1]
+		}
+		args = args[2:]
+	}
+	b := e.bss(h, ifname)
+	if b == nil {
+		return fail(255, "Failed to connect to hostapd - wpa_ctrl_open: No such file or directory")
+	}
+	if strings.Join(args, " ") != "get_config" {
+		return fail(255, "Unknown command '%s'", strings.Join(args, " "))
+	}
+	var w strings.Builder
+	fmt.Fprintf(&w, "bssid=%s\nssid=%s\nwps_state=disabled\n", b.BSSID, b.SSID)
+	// hostapd numbers the roles the other way round from the bits of
+	// the Multi-AP element: 1 is a backhaul network, 2 a fronthaul one.
+	switch {
+	case strings.HasPrefix(b.Role, "Backhaul"):
+		w.WriteString("multi_ap=1\n")
+	case strings.HasPrefix(b.Role, "Fronthaul"):
+		w.WriteString("multi_ap=2\n")
+	}
+	keys := map[string]string{
+		"WPA2-Personal":            "WPA-PSK ",
+		"WPA3-Personal-Transition": "WPA-PSK SAE ",
+		"WPA3-Personal":            "SAE ",
+	}[b.Security]
+	if keys != "" {
+		fmt.Fprintf(&w, "wpa=2\nkey_mgmt=%s\ngroup_cipher=CCMP\nrsn_pairwise_cipher=CCMP\n", keys)
+	}
+	return ok(w.String())
 }
 
 func (e *Engine) ifindex(h *Home, b *BSS) int {

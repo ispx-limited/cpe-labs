@@ -5,7 +5,7 @@ set -eu
 
 case "$CHIPSET" in
     broadcom-wl) tools="wl acs_cli2" ;;
-    qualcomm-iw) tools="iw" ;;
+    qualcomm-iw) tools="iw hostapd_cli" ;;
     *) echo "CHIPSET must be broadcom-wl or qualcomm-iw, not '$CHIPSET'" >&2; exit 2 ;;
 esac
 

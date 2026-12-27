@@ -224,6 +224,8 @@ func TestCommandOutput(t *testing.T) {
 			{"iw", "dev", "phy0-ap0", "station", "dump"}, {"iw", "dev", "phy1-ap0", "station", "dump"},
 			{"iw", "dev", "phy1-ap1", "station", "dump"}, {"iw", "dev", "phy0-ap0", "scan", "dump"},
 			{"iw", "dev", "phy1-ap0", "scan", "dump"}, {"iw", "phy", "phy1", "channels"}, {"iw", "phy", "phy0", "info"},
+			{"hostapd_cli", "-i", "phy1-ap0", "get_config"}, {"hostapd_cli", "-i", "phy1-ap1", "get_config"},
+			{"hostapd_cli", "-i", "phy0-ap0", "get_config"},
 		},
 	}
 	for _, f := range Families {
@@ -252,6 +254,8 @@ func TestAWrongInterfaceOrCommandFails(t *testing.T) {
 		{QualcommIW, []string{"iw", "dev", "wlan0", "info"}, 237},
 		{QualcommIW, []string{"iw", "dev", "phy0-ap0", "scan"}, 1},
 		{QualcommIW, []string{"wl", "-i", "wl0", "bss"}, 127},
+		{QualcommIW, []string{"hostapd_cli", "-i", "wlan0", "get_config"}, 255},
+		{QualcommIW, []string{"hostapd_cli", "-i", "phy0-ap0", "status"}, 255},
 	} {
 		e, _ := engine(c.f, tree(), nil)
 		r := e.Run(c.args[0], c.args[1:])

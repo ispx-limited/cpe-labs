@@ -15,7 +15,7 @@ Two families are answered:
 | `CHIPSET` | Tools | Stands for | Where the text comes from |
 | --- | --- | --- | --- |
 | `broadcom-wl` | `wl`, `acs_cli2` | Broadcom's proprietary driver, `wl` 17.10 | Output captured from gateways, published as the samples of [reflex's `broadcom-wl` pack](https://github.com/ispx-limited/reflex/tree/main/packs/broadcom-wl/samples) |
-| `qualcomm-iw` | `iw` | A Qualcomm radio on the mainline ath11k driver, as OpenWrt 24.10 runs it | `iw`'s source for each line, and the fields ath11k fills in the Linux source. Not captured: see the limitations |
+| `qualcomm-iw` | `iw`, `hostapd_cli` | A Qualcomm radio on the mainline ath11k driver, as OpenWrt 24.10 runs it | `iw`'s and hostapd's source for each line, and the fields ath11k fills in the Linux source. Not captured: see the limitations |
 
 ## Build and run
 
@@ -122,6 +122,7 @@ or `phy1`:
 | `iw dev <network> scan dump` | The neighbours the last scan heard |
 | `iw phy <phy> channels` | The band's channels, with radar detection and DFS state |
 | `iw phy <phy> info` | The radio's antennas |
+| `hostapd_cli -i <network> get_config` | The network's security and its EasyMesh role, which `iw` does not know |
 
 `/var/log/messages` gains hostapd's line each time a client leaves, in
 the format of the family's firmware.

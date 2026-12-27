@@ -30,7 +30,7 @@ func (f Family) Tools() []string {
 	if f == BroadcomWL {
 		return []string{"wl", "acs_cli2"}
 	}
-	return []string{"iw"}
+	return []string{"iw", "hostapd_cli"}
 }
 
 func (f Family) radioName(r *Radio) string {
@@ -128,6 +128,8 @@ func (e *Engine) Run(tool string, args []string) Result {
 		return e.acs(h, args)
 	case e.Family == QualcommIW && tool == "iw":
 		return e.iw(h, args)
+	case e.Family == QualcommIW && tool == "hostapd_cli":
+		return e.hostapd(h, args)
 	}
 	return fail(127, "%s: not found", tool)
 }

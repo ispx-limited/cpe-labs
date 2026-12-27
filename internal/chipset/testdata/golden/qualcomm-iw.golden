@@ -401,3 +401,30 @@ Wiphy phy0
 	wiphy index: 0
 	Available Antennas: TX 0x3 RX 0x3
 	Configured Antennas: TX 0x3 RX 0x3
+$ hostapd_cli -i phy1-ap0 get_config
+bssid=02:5e:3c:1e:e1:00
+ssid=Home
+wps_state=disabled
+multi_ap=2
+wpa=2
+key_mgmt=WPA-PSK SAE 
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+$ hostapd_cli -i phy1-ap1 get_config
+bssid=02:5e:3c:1e:e1:01
+ssid=Home-backhaul
+wps_state=disabled
+multi_ap=1
+wpa=2
+key_mgmt=SAE 
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
+$ hostapd_cli -i phy0-ap0 get_config
+bssid=02:5e:3c:1e:e0:00
+ssid=Home
+wps_state=disabled
+multi_ap=2
+wpa=2
+key_mgmt=WPA-PSK 
+group_cipher=CCMP
+rsn_pairwise_cipher=CCMP
