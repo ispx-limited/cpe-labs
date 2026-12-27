@@ -2062,7 +2062,7 @@ func applyRows(tree *Tree, rows []profileParam) error {
 		}
 		valueForValidate := row.Value
 		if hasI {
-			valueForValidate = strings.ReplaceAll(valueForValidate, "{i}", "1")
+			valueForValidate = instanceValue(valueForValidate, 1)
 		}
 		// {cpe:pick:...} resolves per fleet instance at boot, after
 		// this validation has run, so validate the shape it will take:
@@ -2115,7 +2115,7 @@ func applyRows(tree *Tree, rows []profileParam) error {
 		for instance := 1; instance <= g.instances; instance++ {
 			for _, row := range g.rows {
 				concretePath := strings.ReplaceAll(row.Path, "{i}", strconv.Itoa(instance))
-				concreteValue := strings.ReplaceAll(row.Value, "{i}", strconv.Itoa(instance))
+				concreteValue := instanceValue(row.Value, instance)
 				if prevSrc, exists := mountedFrom[concretePath]; exists {
 					return profileErrAt(row.Source, concretePath,
 						fmt.Errorf("duplicate path; already declared in %s", prevSrc))
@@ -2272,4 +2272,34 @@ func samplePickPlaceholders(s string) string {
 		s = s[:i] + "2026-01-01T00:00:00Z" + s[i+j+1:]
 	}
 	return s
+}
+
+// instanceValue writes an instance number into a templated value: {i} as
+// it is, and {i:N} zero-padded to N digits, for a value in which the
+// number has to keep a width, such as an octet of a MAC address. A
+// {i:...} that is not a width is left as written.
+func instanceValue(v string, instance int) string {
+	const marker = "{i:"
+	var b strings.Builder
+	for {
+		at := strings.Index(v, marker)
+		if at < 0 {
+			break
+		}
+		end := strings.IndexByte(v[at:], '}')
+		if end < 0 {
+			break
+		}
+		end += at
+		width, err := strconv.Atoi(v[at+len(marker) : end])
+		if err != nil || width < 0 || width > 32 {
+			b.WriteString(v[:end+1])
+		} else {
+			b.WriteString(v[:at])
+			fmt.Fprintf(&b, "%0*d", width, instance)
+		}
+		v = v[end+1:]
+	}
+	b.WriteString(v)
+	return strings.ReplaceAll(b.String(), "{i}", strconv.Itoa(instance))
 }

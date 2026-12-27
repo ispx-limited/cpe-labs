@@ -174,7 +174,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "6/20"
       - path: MACAddress
-        value: "02:5e:{cpe:hex:2}:01:00:{i}"
+        value: "02:5e:{cpe:hex:2}:01:00:{i:02}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
@@ -322,7 +322,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "100/80"
       - path: MACAddress
-        value: "02:5e:{cpe:hex:2}:02:00:{i}"
+        value: "02:5e:{cpe:hex:2}:02:00:{i:02}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
@@ -470,7 +470,7 @@ objects:
       - path: X_00005E_Chanspec
         value: "100/80"
       - path: MACAddress
-        value: "02:5e:{cpe:hex:2}:03:00:{i}"
+        value: "02:5e:{cpe:hex:2}:03:00:{i:02}"
       - path: AuthenticationState
         type: xsd:boolean
         value: "true"
