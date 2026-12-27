@@ -20,7 +20,7 @@
  	mv config.json config_orig.json
  	json_init
  	json_load_file "config_orig.json"
-@@ -196,10 +203,46 @@
+@@ -196,10 +203,52 @@
  		json_select ..
  	fi
  
@@ -58,7 +58,13 @@
 +	done
 +	case " ${K} " in
 +	*" net.ipv4.ping_group_range "*) ;;
-+	*) json_add_string "net.ipv4.ping_group_range" "0 2147483647" ;;
++	*)
++		# Not for an app on the gateway's own network, whose bundle has
++		# no network namespace: crun refuses the container.
++		if [ -n "$(jsonfilter -q -i config_image.json -e '@.linux.namespaces[@.type="network"].type')" ]; then
++			json_add_string "net.ipv4.ping_group_range" "0 2147483647"
++		fi
++		;;
 +	esac
 +	json_close_object
  	network_ns_updated=0
@@ -67,7 +73,7 @@
  	json_dump >config.json
  
  	nginx_hack
-@@ -234,6 +277,12 @@
+@@ -234,6 +283,12 @@
  		INSPECT_OPT="--creds ${LOGIN}"
  	fi
  
@@ -80,7 +86,7 @@
  	if ! skopeo --command-timeout ${TIMEOUT:-10}m copy ${OPTS} ${REGURL} oci:${NAME}_tmp:latest >/dev/null 2>&1; then
  		log "Failed to download image: $?"
  		cd -
-@@ -284,7 +333,8 @@
+@@ -284,7 +339,8 @@
  PERM=""
  ENVLIST=""
  
