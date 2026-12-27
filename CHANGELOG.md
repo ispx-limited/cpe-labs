@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.24.0](https://github.com/ispx-limited/cpe-labs/compare/v0.23.0...v0.24.0) (2026-12-27)
+
+
+### Added
+
+* **harness:** a gateway whose Wi-Fi is read through its chipset's tools ([#139](https://github.com/ispx-limited/cpe-labs/issues/139)) ([ae2316b](https://github.com/ispx-limited/cpe-labs/commit/ae2316bfbca8922a1d243a551438d71516b04a37))
+
+
+### Fixed
+
+* **profiles:** the Wi-Fi analytics profile's clients have whole MAC addresses ([#140](https://github.com/ispx-limited/cpe-labs/issues/140)) ([c965b8d](https://github.com/ispx-limited/cpe-labs/commit/c965b8d8a4fbbcf3b0335dabc68cd9ecc9793500))
+
 ## [0.23.0](https://github.com/ispx-limited/cpe-labs/compare/v0.22.0...v0.23.0) (2026-12-23)
 
 
