@@ -10,11 +10,11 @@ Measured with the `scale-tr098` profile shipped in `profiles/`, 385 parameters a
 
 | | Per CPE |
 | --- | --- |
-| Heap | roughly 105 KB |
+| Heap | roughly 32 KB at start |
 | Goroutines | under 0.05, the process holds a fixed pool rather than a goroutine per CPE |
 | File descriptors | 1 outbound socket while a session is running, plus 1 inbound if the connection-request listener is enabled |
 
-Heap is dominated by the parameter tree, which is the part that must not shrink: those are the leaves the ACS reads, stores and queries. At 105 KB a CPE, a 16 GB process tops out somewhere near 100k CPEs on memory alone, and other limits arrive first.
+The parameter tree is what a CPE's heap goes on, and the fleet shares it: a CPE holds its own copy only of the leaves it changes (its identity, the values its generators move, whatever an ACS writes to it) and reads the rest from the profile's one tree. Nothing the ACS can see is trimmed by that. A CPE's heap therefore grows as it diverges from the profile, so a fleet an ACS has been configuring for a while costs more than one just started. At these sizes memory is rarely the first limit to arrive; the ones below are.
 
 `cmd/cpe-sim`'s `TestFleetGeneratorFootprint` measures both numbers and fails if a goroutine per generator ever comes back, so the figures above stay honest.
 

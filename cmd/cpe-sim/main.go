@@ -174,6 +174,9 @@ func run(ctx context.Context, args []string, stdout, stderr *os.File) error {
 	if err != nil {
 		return err
 	}
+	if cfg.PprofAddr != "" {
+		servePprof(cfg.PprofAddr, logger)
+	}
 
 	if cfg.Standalone && (cfg.ACSURL != "" || cfg.USPBroker != "") {
 		return fmt.Errorf("--standalone runs with no ACS and no USP controller: drop --acs-url and --usp-broker")
