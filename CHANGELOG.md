@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/ispx-limited/cpe-labs/compare/v0.24.0...v0.25.0) (2026-12-27)
+
+
+### Added
+
+* **cpe-sim:** a simulated CPE costs a third of the memory it did, and --pprof-addr profiles a running fleet ([#70](https://github.com/ispx-limited/cpe-labs/issues/70)) ([a2fa58f](https://github.com/ispx-limited/cpe-labs/commit/a2fa58f2a0c32ec9a7bb4a6c4910045dc9b78d4a))
+
 ## [0.24.0](https://github.com/ispx-limited/cpe-labs/compare/v0.23.0...v0.24.0) (2026-12-27)
 
 
