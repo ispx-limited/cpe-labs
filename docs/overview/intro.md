@@ -7,7 +7,7 @@ cpe-labs is a CPE simulator for **TR-069 (CWMP)** and **TR-369 (USP)**. Point it
 cpe-labs models the **wire-level management plane**, full stop:
 
 - TR-069 SOAP envelopes, RPC dispatch, session lifecycle.
-- TR-369 USP record framing over MQTT, WebSocket, and STOMP MTPs.
+- TR-369 USP record framing over MQTT.
 - TR-181 (`Device.*`) and TR-098 (`InternetGatewayDevice.*`) parameter trees.
 - Periodic Informs / Notifications with jittered cadence.
 - ACS-initiated Connection Requests (HTTP Basic / Digest auth + throttling).
@@ -15,6 +15,8 @@ cpe-labs models the **wire-level management plane**, full stop:
 - Multi-CPE fleets per process with named CIDR pools for IPv4 / IPv6 / IPv6 delegated prefix.
 
 It does **not** model the operating system, kernel timers, NAT tables, radio physics, or anything visible only via SSH or a serial console. If a feature isn't observable in an Inform, a GetParameterValues response, a USP Notify, or a connection-request callback, it doesn't belong in the simulator.
+
+For those there are harnesses beside the simulator, each a container: real firmware ([prplOS](../guides/prplos.md), [OpenWrt](../guides/openwrt.md), [RDK-B](../guides/rdkb.md)), a real TR-069 client ([icwmp](../guides/icwmp.md)), and a gateway that answers its Wi-Fi chipset's own tools ([chipset tools](../guides/chipset.md)).
 
 ## Why it exists
 
@@ -40,7 +42,7 @@ A YAML (or JSON) document that describes one CPE model. It carries:
 - Fleet metadata (how many CPEs to spawn, serial pattern, named address pools).
 - Connection-request auth (Basic / Digest, throttle window).
 
-Reference profiles ship under `profiles/` for two real vendor shapes (Sagemcom Fast 5598 on TR-181, ARRIS NVG578LX on TR-098).
+Example profiles ship under `profiles/`, on TR-181 and TR-098, for gateways, cable and GPON units, a mesh extender and fleets built for scale. The [profiles index](https://github.com/ispx-limited/cpe-labs/blob/main/profiles/README.md) says what each is for.
 
 ### Fleet
 
