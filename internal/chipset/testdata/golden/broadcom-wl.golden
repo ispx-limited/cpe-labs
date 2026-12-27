@@ -1,0 +1,389 @@
+$ wl -i wl1 sta_info all
+[VER 8] STA 02:5E:01:02:00:01:
+	 chanspec 100/80 (0xe06a)
+	 aid:1 
+	 rateset [ 6 9 12 18 24 36 48 54 ]
+	 idle 3 seconds
+	 in network 7200 seconds
+	 state: AUTHENTICATED ASSOCIATED AUTHORIZED
+	 connection: SECURED
+	 auth: WPA3-SAE-PSK
+	 crypto: AES_CCM
+	 flags 0x51e03a: WME N_CAP VHT_CAP HE_CAP AMPDU AMSDU
+	 flags2 0x0:
+	 HT caps 0x6f: LDPC 40MHz SGI20 SGI40
+	 VHT caps 0x63: LDPC SGI80 SU-BFR SU-BFE
+	 HE caps 0xf639: LDPC HE-HTC SU-BFR SU&MU-BFE
+	 OMI 0x12a1: 80Mhz rx=2ss tx=2ss ER_SU_DISABLE UL_MU_DISABLE 
+	 tx total pkts: 3200
+	 tx total bytes: 4000000
+	 tx ucast pkts: 3040
+	 tx ucast bytes: 3920000
+	 tx mcast/bcast pkts: 160
+	 tx mcast/bcast bytes: 80000
+	 tx failures: 1
+	 rx data pkts: 900
+	 rx data bytes: 700000
+	 rx data dur: 0
+	 rx ucast pkts: 900
+	 rx ucast bytes: 700000
+	 rx mcast/bcast pkts: 0
+	 rx mcast/bcast bytes: 0
+	 rate of last tx pkt: 1080880 kbps - 720590 kbps
+	 rate of last rx pkt: 864710 kbps
+	 median tx rate: 0 kbps
+	 median rx rate: 0 kbps
+	 rx decrypt succeeds: 900
+	 rx decrypt failures: 0
+	 tx data pkts retried: 0
+	 per antenna rssi of last rx data frame: -54 -57 -53 -59
+	 per antenna average rssi of rx data frames: -53 -56 -52 -58
+	 per antenna noise floor: -93 -99 -100 -99
+	 tx total pkts sent: 3040
+	 tx pkts retries: 160
+	 tx pkts retry exhausted: 2
+	 rx total pkts retried: 20
+	 tx acked pkts: 3038
+MCS SET : [ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 ]
+VHT SET : 0x1 1x1 2x1 3x1 4x1 5x1 6x1 7x1 8x1 9x1 
+        : 0x2 1x2 2x2 3x2 4x2 5x2 6x2 7x2 8x2 9x2 
+HE SET  :
+            20/40/80 MHz:
+                NSS1 Tx: 0-11        Rx: 0-11
+                NSS2 Tx: 0-11        Rx: 0-11
+smoothed rssi: -52
+tx nrate
+he mcs 10 Nss 2 Tx Exp 1 bw80 txbf ldpc 2xLTF GI 0.8us auto
+rx nrate
+he mcs 8 Nss 2 Tx Exp 1 bw80 txbf ldpc 2xLTF GI 0.8us auto
+wnm
+0x1:  BSS-Transition
+VENDOR OUI VALUE[0] 00:50:F2 
+VENDOR OUI VALUE[1] 00:17:F2 
+link bandwidth = 80 MHZ 
+Max Rate = 1200 Mbps
+RRM capability = 0x0 
+Frequency Bands Supported: 2.4G 5G 
+eml capabilities : 0x0
+[VER 8] STA 02:5E:01:02:00:02:
+	 chanspec 100/80 (0xe06a)
+	 aid:2 
+	 rateset [ 6 9 12 18 24 36 48 54 ]
+	 idle 3 seconds
+	 in network 7200 seconds
+	 state: AUTHENTICATED ASSOCIATED AUTHORIZED
+	 connection: SECURED
+	 auth: WPA2-PSK
+	 crypto: AES_CCM
+	 flags 0x11e03a: WME N_CAP VHT_CAP AMPDU AMSDU
+	 flags2 0x0:
+	 HT caps 0x6f: LDPC 40MHz SGI20 SGI40
+	 VHT caps 0x63: LDPC SGI80 SU-BFR SU-BFE
+	 tx total pkts: 3200
+	 tx total bytes: 4000000
+	 tx ucast pkts: 3040
+	 tx ucast bytes: 3920000
+	 tx mcast/bcast pkts: 160
+	 tx mcast/bcast bytes: 80000
+	 tx failures: 1
+	 rx data pkts: 900
+	 rx data bytes: 700000
+	 rx data dur: 0
+	 rx ucast pkts: 900
+	 rx ucast bytes: 700000
+	 rx mcast/bcast pkts: 0
+	 rx mcast/bcast bytes: 0
+	 rate of last tx pkt: 260000 kbps - 97500 kbps
+	 rate of last rx pkt: 195000 kbps
+	 median tx rate: 0 kbps
+	 median rx rate: 0 kbps
+	 rx decrypt succeeds: 900
+	 rx decrypt failures: 0
+	 tx data pkts retried: 0
+	 per antenna rssi of last rx data frame: -72 -73 -72 -78
+	 per antenna average rssi of rx data frames: -71 -72 -71 -77
+	 per antenna noise floor: -93 -98 -95 -98
+	 tx total pkts sent: 3040
+	 tx pkts retries: 160
+	 tx pkts retry exhausted: 2
+	 rx total pkts retried: 20
+	 tx acked pkts: 3038
+MCS SET : [ 0 1 2 3 4 5 6 7 ]
+VHT SET : 0x1 1x1 2x1 3x1 4x1 5x1 6x1 7x1 8x1 9x1 
+smoothed rssi: -71
+tx nrate
+vht mcs 5 Nss 1 Tx Exp 2 bw80 txbf ldpc sgi auto
+rx nrate
+vht mcs 4 Nss 1 Tx Exp 2 bw80 txbf ldpc sgi auto
+wnm
+0x1:  BSS-Transition
+VENDOR OUI VALUE[0] 00:50:F2 
+VENDOR OUI VALUE[1] 00:0C:E7 
+link bandwidth = 80 MHZ 
+Max Rate = 433 Mbps
+RRM capability = 0x0 
+Frequency Bands Supported: 5G 
+eml capabilities : 0x0
+$ wl -i wl0 sta_info all
+[VER 8] STA 02:5E:01:01:00:01:
+	 chanspec 6 (0x1006)
+	 aid:1 
+	 rateset [ 1 2 5.5 6 9 11 12 18 24 36 48 54 ]
+	 idle 3 seconds
+	 in network 7200 seconds
+	 state: AUTHENTICATED ASSOCIATED AUTHORIZED
+	 connection: SECURED
+	 auth: WPA2-PSK
+	 crypto: AES_CCM
+	 flags 0x1e03a: WME N_CAP AMPDU AMSDU
+	 flags2 0x0:
+	 HT caps 0x6f: LDPC 40MHz SGI20 SGI40
+	 tx total pkts: 3200
+	 tx total bytes: 4000000
+	 tx ucast pkts: 3040
+	 tx ucast bytes: 3920000
+	 tx mcast/bcast pkts: 160
+	 tx mcast/bcast bytes: 80000
+	 tx failures: 1
+	 rx data pkts: 900
+	 rx data bytes: 700000
+	 rx data dur: 0
+	 rx ucast pkts: 900
+	 rx ucast bytes: 700000
+	 rx mcast/bcast pkts: 0
+	 rx mcast/bcast bytes: 0
+	 rate of last tx pkt: 130000 kbps - 57780 kbps
+	 rate of last rx pkt: 115560 kbps
+	 median tx rate: 0 kbps
+	 median rx rate: 0 kbps
+	 rx decrypt succeeds: 900
+	 rx decrypt failures: 0
+	 tx data pkts retried: 0
+	 per antenna rssi of last rx data frame: -72 -68 0 0
+	 per antenna average rssi of rx data frames: -71 -67 0 0
+	 per antenna noise floor: -95 -89 0 0
+	 tx total pkts sent: 3040
+	 tx pkts retries: 160
+	 tx pkts retry exhausted: 2
+	 rx total pkts retried: 20
+	 tx acked pkts: 3038
+MCS SET : [ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 ]
+smoothed rssi: -67
+tx nrate
+mcs index 14 stf mode 3 auto
+rx nrate
+mcs index 13 stf mode 3 auto
+wnm
+0x1:  BSS-Transition
+VENDOR OUI VALUE[0] 00:50:F2 
+VENDOR OUI VALUE[1] 00:0C:E7 
+link bandwidth = 20 MHZ 
+Max Rate = 144 Mbps
+RRM capability = 0x0 
+Frequency Bands Supported: 2.4G 
+eml capabilities : 0x0
+$ wl -i wl1.1 sta_info all
+[VER 8] STA 02:5E:01:03:00:01:
+	 chanspec 100/80 (0xe06a)
+	 aid:1 
+	 rateset [ 6 9 12 18 24 36 48 54 ]
+	 idle 3 seconds
+	 in network 7200 seconds
+	 state: AUTHENTICATED ASSOCIATED AUTHORIZED
+	 connection: SECURED
+	 auth: WPA3-SAE-PSK
+	 crypto: AES_CCM
+	 flags 0x751e03a: WME N_CAP VHT_CAP HE_CAP AMPDU AMSDU DWDS_CAP DWDS_ACTIVE MAP
+	 flags2 0x0:
+	 HT caps 0x6f: LDPC 40MHz SGI20 SGI40
+	 VHT caps 0x63: LDPC SGI80 SU-BFR SU-BFE
+	 HE caps 0xf639: LDPC HE-HTC SU-BFR SU&MU-BFE
+	 OMI 0x12a1: 80Mhz rx=4ss tx=4ss ER_SU_DISABLE UL_MU_DISABLE 
+	 tx total pkts: 3200
+	 tx total bytes: 4000000
+	 tx ucast pkts: 3040
+	 tx ucast bytes: 3920000
+	 tx mcast/bcast pkts: 160
+	 tx mcast/bcast bytes: 80000
+	 tx failures: 1
+	 rx data pkts: 900
+	 rx data bytes: 700000
+	 rx data dur: 0
+	 rx ucast pkts: 900
+	 rx ucast bytes: 700000
+	 rx mcast/bcast pkts: 0
+	 rx mcast/bcast bytes: 0
+	 rate of last tx pkt: 1921570 kbps - 1297060 kbps
+	 rate of last rx pkt: 1729410 kbps
+	 median tx rate: 0 kbps
+	 median rx rate: 0 kbps
+	 rx decrypt succeeds: 900
+	 rx decrypt failures: 0
+	 tx data pkts retried: 0
+	 per antenna rssi of last rx data frame: -61 -60 -59 -66
+	 per antenna average rssi of rx data frames: -60 -59 -58 -65
+	 per antenna noise floor: -97 -96 -100 -93
+	 tx total pkts sent: 3040
+	 tx pkts retries: 160
+	 tx pkts retry exhausted: 2
+	 rx total pkts retried: 20
+	 tx acked pkts: 3038
+MCS SET : [ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 ]
+VHT SET : 0x1 1x1 2x1 3x1 4x1 5x1 6x1 7x1 8x1 9x1 
+        : 0x2 1x2 2x2 3x2 4x2 5x2 6x2 7x2 8x2 9x2 
+        : 0x3 1x3 2x3 3x3 4x3 5x3 6x3 7x3 8x3 9x3 
+        : 0x4 1x4 2x4 3x4 4x4 5x4 6x4 7x4 8x4 9x4 
+HE SET  :
+            20/40/80 MHz:
+                NSS1 Tx: 0-11        Rx: 0-11
+                NSS2 Tx: 0-11        Rx: 0-11
+                NSS3 Tx: 0-11        Rx: 0-11
+                NSS4 Tx: 0-11        Rx: 0-11
+smoothed rssi: -58
+tx nrate
+he mcs 9 Nss 4 Tx Exp 0 bw80 txbf ldpc 2xLTF GI 0.8us auto
+rx nrate
+he mcs 8 Nss 4 Tx Exp 0 bw80 txbf ldpc 2xLTF GI 0.8us auto
+wnm
+0x1:  BSS-Transition
+VENDOR OUI VALUE[0] 00:90:4C 
+VENDOR OUI VALUE[1] 00:10:18 
+VENDOR OUI VALUE[2] 00:50:F2 
+VENDOR OUI VALUE[3] 50:6F:9A 
+link bandwidth = 80 MHZ 
+Max Rate = 2401 Mbps
+RRM capability = 0x0 
+Frequency Bands Supported: 2.4G 5G 
+eml capabilities : 0x0
+$ wl -i wl1.1 map
+0x2:  Backhaul-BSS
+$ wl -i wl1.1 ssid
+Current SSID: "Home-backhaul"
+$ wl -i wl1 wpa_auth
+0x40080 WPA2-PSK SAE
+$ wl -i wl1 bss
+up
+$ wl -i wl1 bs_data
+  Station Address   PHY Mbps  Data Mbps    Air Use   Data Use    Retries    bw   mcs   Nss   ofdma mu-mimo 
+02:5E:01:02:00:01        0.0        0.0       0.0%       0.0%       0.0%     -     -     -    0.0%    0.0% 
+02:5E:01:02:00:02        0.0        0.0       0.0%       0.0%       0.0%     -     -     -    0.0%    0.0% 
+02:5E:01:03:00:01        0.0        0.0       0.0%       0.0%       0.0%     -     -     -    0.0%    0.0% 
+        (overall)          -        0.0       0.0%         -         -
+$ wl -i wl1 chanim_stats
+version: 4 
+chspec  tx      inbss   obss    nocat   nopkt   doze    txop    goodtx  badtx   glitch  badplcp knoise  idle    busy    timestamps
+100/80  20      8       10      1       16      0       61      15      0       150     7       -93     61      19      86400000 
+$ wl -i wl1 dfs_status_all
+version: 1, num_sub_status: 2
+@0: state: In-Service Monitoring(ISM), time elapsed: 3150ms, chanspec: 100/80 (0xE06A), chanspec last cleared: 100/80 (0xE06A), sub type: 0x00
+@1: state: IDLE, time elapsed: 0ms, chanspec: none, chanspec last cleared: none, sub type: 0x01
+$ wl -i wl0 dfs_status_all
+version: 1, num_sub_status: 2
+@0: state: IDLE, time elapsed: 0ms, chanspec: none, chanspec last cleared: none, sub type: 0x00
+@1: state: IDLE, time elapsed: 0ms, chanspec: none, chanspec last cleared: none, sub type: 0x01
+$ wl -i wl1 counters
+counters_version 30
+datalen 1340
+Slice_index: 0
+reinitreason_counts: 
+reinit 0 reset 0 pciereset 0 cfgrestore 0 dma_hang 0 ampdu_wds 0 
+txframe 70000 txbyte 90000000 txretrans 2100 txlost 0 txfail 5 txchanrej 0 
+txdatamcast 0 txdatabcast 0 
+tbtt 8750 p2p_tbtt 0 p2p_tbtt_miss 0 
+rxframe 21000 rxbyte 12000000 rxerror 14 
+txdropped 0 txprshort 0 txdmawar 0 txnobuf 0 txnoassoc 0 txchit 70000 txcmiss 0 
+txserr 0 txphyerr 0 txphycrs 0 txerror 5 txexptime 0 
+d11_txfrag 70000 d11_txmulti 0 d11_txbcast 0 d11_txretry 0 d11_txretrie 0 
+d11_txrts 0 d11_txnocts 0 d11_txnoack 0 d11_txfrmsnt 70000 
+rxdropped 0 rxcrc 150 rxnobuf 0 rxnondata 0 rxbadds 0 rxbadcm 0 rxdup 0 rxfragerr 0 
+rxrunt 0 rxgiant 0 rxnoscb 0 rxbadproto 0 rxbadsrcmac 0 rxrtry 0 
+d11_rxfrag 21000 d11_rxmulti 0 d11_rxbcast 0 d11_rxundec 0 
+rxctl 0 rxbadda 0 rxfilter 0 rxuflo: 0 0 0 0 0 0 
+
+tkipmicfaill 0 tkipicverr 0 tkipcntrmsr 0 
+tkipreplay 0 ccmpfmterr 0 ccmpreplay 0 
+ccmpundec 0 fourwayfail 0 wepundec 0 
+wepicverr 0 decsuccess 21000 rxundec 0 
+
+txbar 0 txpspoll 0 rxbar 0 rxpspoll 0 
+txnull 0 txqosnull 0 rxnull 0 rxqosnull 0 
+txassocreq 0 txreassocreq 0 txdisassoc 0 txassocrsp 3 txreassocrsp 0 
+txauth 3 txdeauth 0 txprobereq 0 txprobersp 0 txaction 0 
+rxassocreq 3 rxreassocreq 0 rxdisassoc 0 rxassocrsp 0 rxreassocrsp 0 
+rxauth 3 rxauth_req_ignored 0 rxauth_req_denied 0 rxdeauth 0 rxprobereq 0 rxprobersp 0 rxaction 0 
+txallfrm 70000 txbcnfrm 0 txrtsfrm 0 txctsfrm 0 txackfrm 0 txback 0 txdnlfrm 0 
+txampdu 0 txmpdu 70000 txucast 70000 rxrsptmout 0 txinrtstxop 0 txrtsfail 0 
+txper_ucastdt 2.9% txper_rts 0.0%
+txfunfl: 0 0 0 0 0 0 txtplunfl: 0 txphyerror 0 
+
+rxstrt 21150 rxbadplcp 40 rxcrsglitch 300 rxtoolate 0 rxnodelim 0 
+rxbadfcs 150 rxfrmtoolong 0 rxfrmtooshrt 0 rxanyerr 0 
+$ wl -i wl1 phy_tempsense
+56 (0x38)
+$ wl -i wl1 txchain
+15 (0xf)
+$ wl -i wl0 rxchain
+3 (0x3)
+$ wl -i wl1 chan_info
+Channel 36	5G Band
+Channel 40	5G Band
+Channel 44	5G Band
+Channel 48	5G Band
+Channel 52	5G Band, RADAR Sensitive, Passive
+Channel 56	5G Band, RADAR Sensitive, Passive
+Channel 60	5G Band, RADAR Sensitive, Passive
+Channel 64	5G Band, RADAR Sensitive, Passive
+Channel 100	5G Band, RADAR Sensitive
+Channel 104	5G Band, RADAR Sensitive
+Channel 108	5G Band, RADAR Sensitive
+Channel 112	5G Band, RADAR Sensitive
+$ acs_cli2 -i wl1 -R
+[ info ]
+time: Thu Dec  3 12:00:00 2026
+ 
+acsd version: 2
+acsd ticks: 180000
+acsd poll_interval: 1 seconds
+ifname: wl1, mode: auto
+ifname: wl0, mode: auto
+
+[ wl1: dump acs_record ]
+Ticks(s)  Timestamp(s)  ACS-Trigger  ChanSpec    BG-Noise  CCA-Count  Idle
+       0    1796119200         INIT  36/80              0          0  0
+   90900    1796210100  DFS-REENTRY  100/80           -93          1  61
+[ wl1: dump acsd_stats ]
+ACSD stats:
+Total cmd: 60000, Valid cmd: 60000
+Total events: 10000, Valid events: 10000
+$ acs_cli2 -i wl0 dump scanresults
+SSID: "NEIGHBOUR-01"
+BSSID: 02:00:00:00:01:01        chanspec: 0x1001
+RSSI: -55 dBm   Type: 802.11G
+timestamp: 1796299175
+SSID: "NEIGHBOUR-02"
+BSSID: 02:00:00:00:01:02        chanspec: 0x1001
+RSSI: -74 dBm   Type: 802.11G
+timestamp: 1796298932
+SSID: "NEIGHBOUR-03"
+BSSID: 02:00:00:00:01:03        chanspec: 0x1001
+RSSI: -58 dBm   Type: 802.11G
+timestamp: 1796299113
+SSID: "NEIGHBOUR-04"
+BSSID: 02:00:00:00:01:04        chanspec: 0x1001
+RSSI: -77 dBm   Type: 802.11G
+timestamp: 1796299170
+SSID: "NEIGHBOUR-05"
+BSSID: 02:00:00:00:06:01        chanspec: 0x1006
+RSSI: -59 dBm   Type: 802.11G
+timestamp: 1796298934
+SSID: "NEIGHBOUR-06"
+BSSID: 02:00:00:00:06:02        chanspec: 0x1006
+RSSI: -75 dBm   Type: 802.11G
+timestamp: 1796299053
+do_dump_scan_results ifname:wl0 bss count is:6
+$ acs_cli2 -i wl0 dump chanim
+Chanim Stats: version: 4, count: 3
+chanspec tx   inbss   obss   nocat   nopkt   doze   txop   goodtx  badtx  glitch   badplcp  knoise  timestamp
+0x1001  0       0       33      2       20      0       65      0       0       374     16      -89     86343769
+0x1006  10      5       30      4       6       0       51      7       0       430     21      -89     86396626
+0x100b  0       0       4       1       50      0       95      0       0       102     6       -89     86360438
