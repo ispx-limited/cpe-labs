@@ -1,0 +1,403 @@
+$ iw dev
+phy#1
+	Interface phy1-ap0
+		ifindex 11
+		wdev 0x100000001
+		addr 02:5e:3c:1e:e1:00
+		ssid Home
+		type AP
+		channel 100 (5500 MHz), width: 80 MHz, center1: 5530 MHz
+		txpower 30.00 dBm
+	Interface phy1-ap1
+		ifindex 12
+		wdev 0x100000002
+		addr 02:5e:3c:1e:e1:01
+		ssid Home-backhaul
+		type AP
+		channel 100 (5500 MHz), width: 80 MHz, center1: 5530 MHz
+		txpower 30.00 dBm
+phy#0
+	Interface phy0-ap0
+		ifindex 10
+		wdev 0x1
+		addr 02:5e:3c:1e:e0:00
+		ssid Home
+		type AP
+		channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+		txpower 20.00 dBm
+$ iw dev phy1-ap0 info
+Interface phy1-ap0
+	ifindex 11
+	wdev 0x100000001
+	addr 02:5e:3c:1e:e1:00
+	ssid Home
+	type AP
+	wiphy 1
+	channel 100 (5500 MHz), width: 80 MHz, center1: 5530 MHz
+	txpower 30.00 dBm
+$ iw dev phy1-ap0 survey dump
+Survey data from phy1-ap0
+	frequency:			5180 MHz
+	noise:				-92 dBm
+	channel active time:		109 ms
+	channel busy time:		17 ms
+Survey data from phy1-ap0
+	frequency:			5200 MHz
+Survey data from phy1-ap0
+	frequency:			5220 MHz
+Survey data from phy1-ap0
+	frequency:			5240 MHz
+Survey data from phy1-ap0
+	frequency:			5260 MHz
+	noise:				-92 dBm
+	channel active time:		111 ms
+	channel busy time:		3 ms
+Survey data from phy1-ap0
+	frequency:			5280 MHz
+Survey data from phy1-ap0
+	frequency:			5300 MHz
+Survey data from phy1-ap0
+	frequency:			5320 MHz
+Survey data from phy1-ap0
+	frequency:			5500 MHz [in use]
+	noise:				-93 dBm
+	channel active time:		86400000 ms
+	channel busy time:		33696000 ms
+	channel receive time:		15552000 ms
+	channel transmit time:		17280000 ms
+Survey data from phy1-ap0
+	frequency:			5520 MHz
+Survey data from phy1-ap0
+	frequency:			5540 MHz
+Survey data from phy1-ap0
+	frequency:			5560 MHz
+$ iw dev phy0-ap0 station dump
+Station 02:5e:01:01:00:01 (on phy0-ap0)
+	inactive time:	3076 ms
+	rx bytes:	700000
+	rx packets:	900
+	tx bytes:	4000000
+	tx packets:	3200
+	tx retries:	160
+	tx failed:	2
+	rx drop misc:	0
+	signal:  	-67 [-71, -67] dBm
+	signal avg:	-67 dBm
+	tx bitrate:	130.0 MBit/s MCS 14 short GI
+	tx duration:	0 us
+	rx bitrate:	115.5 MBit/s MCS 13 short GI
+	rx duration:	0 us
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	7200 seconds
+	associated at [boottime]:	79200.000s
+	associated at:	1796292000000 ms
+	current time:	1796299200000 ms
+$ iw dev phy1-ap0 station dump
+Station 02:5e:01:02:00:01 (on phy1-ap0)
+	inactive time:	3241 ms
+	rx bytes:	700000
+	rx packets:	900
+	tx bytes:	4000000
+	tx packets:	3200
+	tx retries:	160
+	tx failed:	2
+	rx drop misc:	0
+	signal:  	-52 [-53, -56, -52, -58] dBm
+	signal avg:	-52 dBm
+	tx bitrate:	1080.8 MBit/s 80MHz HE-MCS 10 HE-NSS 2 HE-GI 0 HE-DCM 0
+	tx duration:	0 us
+	rx bitrate:	864.7 MBit/s 80MHz HE-MCS 8 HE-NSS 2 HE-GI 0 HE-DCM 0
+	rx duration:	0 us
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		yes
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	7200 seconds
+	associated at [boottime]:	79200.000s
+	associated at:	1796292000000 ms
+	current time:	1796299200000 ms
+Station 02:5e:01:02:00:02 (on phy1-ap0)
+	inactive time:	3384 ms
+	rx bytes:	700000
+	rx packets:	900
+	tx bytes:	4000000
+	tx packets:	3200
+	tx retries:	160
+	tx failed:	2
+	rx drop misc:	0
+	signal:  	-71 [-71, -72, -71, -77] dBm
+	signal avg:	-71 dBm
+	tx bitrate:	260.0 MBit/s VHT-MCS 5 80MHz short GI VHT-NSS 1
+	tx duration:	0 us
+	rx bitrate:	195.0 MBit/s VHT-MCS 4 80MHz short GI VHT-NSS 1
+	rx duration:	0 us
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		no
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	7200 seconds
+	associated at [boottime]:	79200.000s
+	associated at:	1796292000000 ms
+	current time:	1796299200000 ms
+$ iw dev phy1-ap1 station dump
+Station 02:5e:01:03:00:01 (on phy1-ap1)
+	inactive time:	3562 ms
+	rx bytes:	700000
+	rx packets:	900
+	tx bytes:	4000000
+	tx packets:	3200
+	tx retries:	160
+	tx failed:	2
+	rx drop misc:	0
+	signal:  	-58 [-60, -59, -58, -65] dBm
+	signal avg:	-58 dBm
+	tx bitrate:	1921.5 MBit/s 80MHz HE-MCS 9 HE-NSS 4 HE-GI 0 HE-DCM 0
+	tx duration:	0 us
+	rx bitrate:	1729.4 MBit/s 80MHz HE-MCS 8 HE-NSS 4 HE-GI 0 HE-DCM 0
+	rx duration:	0 us
+	authorized:	yes
+	authenticated:	yes
+	associated:	yes
+	preamble:	long
+	WMM/WME:	yes
+	MFP:		yes
+	TDLS peer:	no
+	DTIM period:	2
+	beacon interval:100
+	short slot time:yes
+	connected time:	7200 seconds
+	associated at [boottime]:	79200.000s
+	associated at:	1796292000000 ms
+	current time:	1796299200000 ms
+$ iw dev phy0-ap0 scan dump
+BSS 02:00:00:00:01:01(on phy0-ap0)
+	last seen: 86397.875s [boottime]
+	TSF: 1175708315000 usec (13d, 14:35:08)
+	freq: 2412
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -55.00 dBm
+	last seen: 2125 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-01
+	DS Parameter set: channel 1
+	BSS Load:
+		 * station count: 7
+		 * channel utilisation: 89/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+BSS 02:00:00:00:01:02(on phy0-ap0)
+	last seen: 86398.732s [boottime]
+	TSF: 873166720000 usec (10d, 02:32:46)
+	freq: 2412
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -74.00 dBm
+	last seen: 1268 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-02
+	DS Parameter set: channel 1
+	BSS Load:
+		 * station count: 7
+		 * channel utilisation: 89/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+BSS 02:00:00:00:01:03(on phy0-ap0)
+	last seen: 86397.113s [boottime]
+	TSF: 974082697000 usec (11d, 06:34:42)
+	freq: 2412
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -58.00 dBm
+	last seen: 2887 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-03
+	DS Parameter set: channel 1
+	BSS Load:
+		 * station count: 7
+		 * channel utilisation: 89/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+BSS 02:00:00:00:01:04(on phy0-ap0)
+	last seen: 86397.970s [boottime]
+	TSF: 1208424910000 usec (13d, 23:40:24)
+	freq: 2412
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -77.00 dBm
+	last seen: 2030 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-04
+	DS Parameter set: channel 1
+	BSS Load:
+		 * station count: 2
+		 * channel utilisation: 89/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 1
+		 * secondary channel offset: no secondary
+BSS 02:00:00:00:06:01(on phy0-ap0)
+	last seen: 86397.834s [boottime]
+	TSF: 1481711686000 usec (17d, 03:35:11)
+	freq: 2437
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -59.00 dBm
+	last seen: 2166 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-05
+	DS Parameter set: channel 6
+	BSS Load:
+		 * station count: 5
+		 * channel utilisation: 61/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 6
+		 * secondary channel offset: no secondary
+BSS 02:00:00:00:06:02(on phy0-ap0)
+	last seen: 86395.453s [boottime]
+	TSF: 1515119829000 usec (17d, 12:51:59)
+	freq: 2437
+	beacon interval: 100 TUs
+	capability: ESS Privacy ShortSlotTime (0x0411)
+	signal: -75.00 dBm
+	last seen: 4547 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-06
+	DS Parameter set: channel 6
+	BSS Load:
+		 * station count: 5
+		 * channel utilisation: 61/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 6
+		 * secondary channel offset: no secondary
+$ iw dev phy1-ap0 scan dump
+BSS 02:00:00:01:24:01(on phy1-ap0)
+	last seen: 86398.443s [boottime]
+	TSF: 1129590067000 usec (13d, 01:46:30)
+	freq: 5180
+	beacon interval: 100 TUs
+	capability: ESS Privacy SpectrumMgmt (0x0111)
+	signal: -58.00 dBm
+	last seen: 1557 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-01
+	BSS Load:
+		 * station count: 9
+		 * channel utilisation: 40/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 36
+		 * secondary channel offset: above
+BSS 02:00:00:01:64:01(on phy1-ap0)
+	last seen: 86395.623s [boottime]
+	TSF: 3248087767000 usec (37d, 14:14:47)
+	freq: 5500
+	beacon interval: 100 TUs
+	capability: ESS Privacy SpectrumMgmt (0x0111)
+	signal: -78.00 dBm
+	last seen: 4377 ms ago
+	Information elements from Probe Response frame:
+	SSID: NEIGHBOUR-02
+	BSS Load:
+		 * station count: 2
+		 * channel utilisation: 30/255
+		 * available admission capacity: 0 [*32us]
+	HT operation:
+		 * primary channel: 100
+		 * secondary channel offset: above
+$ iw phy phy1 channels
+Band 2:
+	* 5180 MHz [36] 
+	  Maximum TX power: 23.0 dBm
+	  Channel widths: 20MHz HT40+ VHT80
+	* 5200 MHz [40] 
+	  Maximum TX power: 23.0 dBm
+	  Channel widths: 20MHz HT40- VHT80
+	* 5220 MHz [44] 
+	  Maximum TX power: 23.0 dBm
+	  Channel widths: 20MHz HT40+ VHT80
+	* 5240 MHz [48] 
+	  Maximum TX power: 23.0 dBm
+	  Channel widths: 20MHz HT40- VHT80
+	* 5260 MHz [52] 
+	  Maximum TX power: 23.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40+ VHT80
+	  DFS state: usable (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5280 MHz [56] 
+	  Maximum TX power: 23.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40- VHT80
+	  DFS state: usable (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5300 MHz [60] 
+	  Maximum TX power: 23.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40+ VHT80
+	  DFS state: usable (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5320 MHz [64] 
+	  Maximum TX power: 23.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40- VHT80
+	  DFS state: usable (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5500 MHz [100] 
+	  Maximum TX power: 30.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40+ VHT80
+	  DFS state: available (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5520 MHz [104] 
+	  Maximum TX power: 30.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40- VHT80
+	  DFS state: available (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5540 MHz [108] 
+	  Maximum TX power: 30.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40+ VHT80
+	  DFS state: available (for 86400 sec)
+	  DFS CAC time: 60000 ms
+	* 5560 MHz [112] 
+	  Maximum TX power: 30.0 dBm
+	  Radar detection
+	  Channel widths: 20MHz HT40- VHT80
+	  DFS state: available (for 86400 sec)
+	  DFS CAC time: 60000 ms
+$ iw phy phy0 info
+Wiphy phy0
+	wiphy index: 0
+	Available Antennas: TX 0x3 RX 0x3
+	Configured Antennas: TX 0x3 RX 0x3
