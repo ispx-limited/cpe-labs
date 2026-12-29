@@ -47,6 +47,7 @@ extra_css:
 extra_javascript:
   - assets/js/hero-tree.js
   - assets/js/arch-topology.js
+  - assets/js/mermaid.js
   - assets/js/copy-code.js
   - assets/js/powered-by.js
 

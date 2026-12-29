@@ -147,6 +147,19 @@ article .codehilite:hover .cpelabs-copy-btn {
   height: 13px;
 }
 
+/* Diagrams drawn by assets/js/mermaid.js. A wide one shrinks to the text
+   width, and scrolls on a small screen. */
+.ispx-mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.ispx-mermaid svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+
 /* ============================================================
    Heading polish — make h2 / h3 visually punchier than the
    default shadcn typography. Accent bar on h2, accent dot on
