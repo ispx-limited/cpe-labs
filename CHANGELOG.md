@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.1](https://github.com/ispx-limited/cpe-labs/compare/v0.25.0...v0.25.1) (2027-01-01)
+
+
+### Fixed
+
+* **openwrt:** an app on the gateway's own network starts ([#144](https://github.com/ispx-limited/cpe-labs/issues/144)) ([1430206](https://github.com/ispx-limited/cpe-labs/commit/14302064a65e5decf512a6d4dbc564282e0c5ba0))
+
 ## [0.25.0](https://github.com/ispx-limited/cpe-labs/compare/v0.24.0...v0.25.0) (2026-12-27)
 
 
